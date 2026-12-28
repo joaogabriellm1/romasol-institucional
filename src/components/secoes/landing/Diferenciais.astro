@@ -1,0 +1,8 @@
+---
+import Pendente from '@/components/ui/Pendente.astro';
+import type { SecaoFigma } from '@/lib/figma';
+
+interface Props { secao: SecaoFigma }
+const { secao } = Astro.props;
+---
+<Pendente secao={secao} />

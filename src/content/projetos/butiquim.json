@@ -1,0 +1,10 @@
+{
+  "ordem": 1,
+  "nome": "Butiquim",
+  "tipo": "Rural",
+  "potencia": "27,82 kWp",
+  "imagem": "/src/assets/projetos/butiquim.jpg",
+  "imagemAlt": "Usina solar rural instalada no Butiquim",
+  "ajusteMobile": "fill",
+  "publicado": true
+}

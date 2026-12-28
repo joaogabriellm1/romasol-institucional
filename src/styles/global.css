@@ -1,0 +1,44 @@
+@import "./fontes.css";
+@import "./tokens.css";
+@import "./movimento.css";
+
+:root {
+  --margem: clamp(35px, calc(35px + 205 * (100vw - 480px) / 1440), 240px);
+  --conteudo: 1440px;
+  --altura-cabecalho: clamp(90px, calc(90px + 40 * (100vw - 480px) / 1440), 130px);
+  --breakpoint-layout: 1024px; /* referência; media queries não aceitam var() */
+}
+
+/* em layer para não sobrepor as utilidades do Tailwind */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+}
+body {
+  font-family: var(--fonte-principal);
+  color: var(--cor-azul-marinho);
+  background: var(--cor-branco);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+@layer base {
+  img, svg, video { display: block; max-width: 100%; }
+  picture { display: contents; } /* art direction: a caixa continua sendo a do <img> */
+  input, button, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--conteudo) + 2 * var(--margem));
+  margin-inline: auto;
+  padding-inline: var(--margem);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

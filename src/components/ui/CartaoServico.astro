@@ -1,0 +1,66 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import Seta from './Seta.astro';
+import marca from '@/assets/imagens/home-servicos-romasol12-1.png';
+
+export interface Servico {
+  titulo: string; texto: string; href: string; img: ImageMetadata;
+  ajuste: 'fill' | 'cover';
+  ih?: number;
+  pt?: number;
+  tx: number; ty: number; dx: number; dy: number; dw: number; bx?: number;
+}
+interface Props {
+  s: Servico; ordem?: number;
+  /** largura exibida da foto, para o navegador baixar o tamanho certo (depende da escala --cu do pai) */
+  sizes: string;
+  sizesMarca: string;
+}
+const { s, ordem, sizes, sizesMarca } = Astro.props;
+const linhas = s.titulo.split('\n');
+const estilo = `--ih:${s.ih ?? 393};--pt:${s.pt ?? 314};--tx:${s.tx};--ty:${s.ty};--dx:${s.dx};--dy:${s.dy};--dw:${s.dw};--bx:${s.bx ?? 46}${ordem ? `;--om:${ordem}` : ''}`;
+---
+<li class="card" style={estilo}>
+  <Imagem class="card__img" src={s.img} alt="" widths={[320, 640, 960]} sizes={sizes} proporcao={s.ajuste === 'cover' ? 453 / (s.ih ?? 393) : undefined} style={`object-fit:${s.ajuste}`} />
+  <Imagem class="card__marca" src={marca} alt="" widths={[48, 106]} sizes={sizesMarca} quality={90} />
+  <div class="card__painel"></div>
+  <h3 class="card__titulo">{linhas.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h3>
+  <p class="card__texto">{s.texto}</p>
+  <a class="card__botao" href={s.href} aria-label={`Saiba mais sobre ${s.titulo.replace('\n', ' ')}`}>
+    Saiba mais <span class="card__circulo"><Seta largura="calc(10.42 * var(--cu))" /></span>
+  </a>
+</li>
+
+<style>
+  .card { position: relative; flex: none; list-style: none; width: calc(453 * var(--cu)); height: calc(662 * var(--cu)); overflow: hidden; border-radius: calc(38.5 * var(--cu)); text-align: left; color: var(--cor-branco); }
+  .card :global(.card__img) { position: absolute; inset: 0 0 auto; width: 100%; height: calc(var(--ih) * var(--cu)); border-radius: calc(38.5 * var(--cu)) calc(38.5 * var(--cu)) 0 0; }
+  .card :global(.card__marca) { position: absolute; left: calc(42.18 * var(--cu)); top: calc(51.82 * var(--cu)); width: calc(53.13 * var(--cu)); height: auto; }
+  .card__painel { position: absolute; inset: calc(var(--pt) * var(--cu)) 0 0; background: var(--cor-azul-marinho); border-radius: calc(38.5 * var(--cu)); }
+  .card__titulo { position: absolute; left: calc(var(--tx) * var(--cu)); top: calc(var(--ty) * var(--cu)); font: 700 calc(27 * var(--cu))/calc(32.29 * var(--cu)) var(--fonte-principal); }
+  .card__texto {
+    position: absolute; left: calc(var(--dx) * var(--cu)); top: calc(var(--dy) * var(--cu));
+    width: calc(var(--dw) / 19 * 1em); /* largura em em: a quebra de linha acompanha a fonte */
+    font: 400 var(--cartao-texto, calc(19 * var(--cu)))/calc(22 * var(--cu)) var(--fonte-principal);
+  }
+  .card__botao {
+    position: absolute; left: calc(var(--bx) * var(--cu)); top: calc(553 * var(--cu));
+    display: flex; align-items: center; justify-content: center; gap: calc(9.4 * var(--cu));
+    width: calc(361.45 * var(--cu)); height: calc(67 * var(--cu)); border: calc(0.7 * var(--cu)) solid var(--cor-azul); border-radius: var(--raio-pill);
+    background: var(--cor-branco); color: var(--cor-azul); font: 700 calc(18.75 * var(--cu))/calc(16.28 * var(--cu)) var(--fonte-principal);
+    padding-left: calc(9.1 * var(--cu));
+  }
+  .card__botao:hover { filter: brightness(.97); }
+  .card__botao:focus-visible { outline: 2px solid var(--cor-branco); outline-offset: 3px; }
+  .card__circulo { display: grid; place-items: center; width: calc(20.28 * var(--cu)); height: calc(20.28 * var(--cu)); border-radius: 50%; background: var(--cor-azul); color: var(--cor-branco); }
+  .card { transition: translate var(--dur) var(--ease-suave); }
+  .card:hover { translate: 0 -8px; }
+  .card :global(.card__img) { transition: scale 1.1s var(--ease-suave); }
+  .card:hover :global(.card__img) { scale: 1.06; }
+  .card__painel { transition: box-shadow var(--dur) var(--ease-suave); }
+  .card:hover .card__painel { box-shadow: 0 24px 40px -18px #020854B3; }
+  .card__botao { transition: background-color var(--dur-rapida) ease, color var(--dur-rapida) ease, scale var(--dur) var(--ease-mola); }
+  .card__botao:hover { filter: none; background: var(--cor-azul); color: var(--cor-branco); }
+  .card__botao:active { scale: .97; }
+  .card__circulo { transition: background-color var(--dur-rapida) ease, color var(--dur-rapida) ease, scale var(--dur) var(--ease-mola); }
+  .card__botao:hover .card__circulo { background: var(--cor-branco); color: var(--cor-azul); scale: 1.18; }
+</style>

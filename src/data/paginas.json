@@ -1,0 +1,2337 @@
+{
+ "paginas": [
+  {
+   "rota": "/",
+   "nome": "Home",
+   "desktop": "2:208",
+   "mobile": "360:2",
+   "ocultaNoFigma": false,
+   "specDesktop": "home__2-208",
+   "specMobile": "mobile-home__360-2",
+   "secoes": [
+    {
+     "figma": "Banner 1",
+     "componente": "home/HeroHome",
+     "desktop": {
+      "id": "2:226",
+      "h": 900
+     },
+     "mobile": {
+      "id": "360:3",
+      "nome": "Banner 1",
+      "h": 844
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Um projeto bem planejado para\nvocê economizar com segurança",
+      "A Romasol desenvolve soluções de energia solar de acordo com o seu consumo, a estrutura do local e as necessidades do seu projeto.",
+      "Arraste ou digite",
+      "Simular Economia",
+      "Média mensal de gasto com energia:",
+      "R$"
+     ]
+    },
+    {
+     "figma": "Serviços",
+     "componente": "compartilhadas/Servicos",
+     "desktop": {
+      "id": "9:606",
+      "h": 1116
+     },
+     "mobile": {
+      "id": "360:241",
+      "nome": "Serviços",
+      "h": 543
+     },
+     "textos": [
+      "Energia pensada para a sua realidade",
+      "Energia Solar",
+      "Projetos personalizados para reduzir a conta de energia, aumentar a eficiência do imóvel e gerar economia para sua residência, empresa ou campo.",
+      "Saiba mais",
+      "Kits de Energia Solar",
+      "Kits completos com painéis solares, inversores, estruturas, proteções e todos os equipamentos necessários para a instalação do sistema.",
+      "Saiba mais",
+      "Sistema Solar On-Grid",
+      "Sistema conectado à rede elétrica que utiliza a geração solar para reduzir o consumo de energia fornecida pela concessionária.",
+      "Saiba mais",
+      "Sistema Solar On-Grid",
+      "Sistema conectado à rede elétrica que utiliza a geração solar para reduzir o consumo de energia fornecida pela concessionária.",
+      "Saiba mais",
+      "Sistema Solar On-Grid",
+      "Sistema conectado à rede elétrica que utiliza a geração solar para reduzir o consumo de energia fornecida pela concessionária.",
+      "Saiba mais",
+      "Ver todos os serviços"
+     ]
+    },
+    {
+     "figma": "Como funciona",
+     "componente": "home/PorQueRomasol",
+     "desktop": {
+      "id": "28:46",
+      "h": 700
+     },
+     "mobile": {
+      "id": "360:62",
+      "nome": "Como funciona",
+      "h": 1064
+     },
+     "textos": [
+      "Por que escolher a Romasol?",
+      "1.",
+      "Entendemos sua necessidade",
+      "A equipe analisa seu consumo, o tipo de imóvel e o que você espera alcançar com o projeto.",
+      "2.",
+      "Avaliamos a melhor solução",
+      "O sistema é dimensionado considerando o consumo e as características do local. Quando necessário, a estrutura também passa por avaliação técnica.",
+      "3.",
+      "Desenvolvemos o projeto",
+      "A Romasol organiza as etapas técnicas, os equipamentos e os processos necessários para a execução.",
+      "4.",
+      "Acompanhamos depois\nda entrega",
+      "O pós-venda permanece disponível para orientar o cliente e auxiliar no funcionamento do sistema.",
+      "Quero iniciar meu projeto"
+     ]
+    },
+    {
+     "figma": "Soluções",
+     "componente": "compartilhadas/ProjetosGaleria",
+     "desktop": {
+      "id": "41:16",
+      "h": 1273
+     },
+     "mobile": {
+      "id": "360:96",
+      "nome": "Soluções",
+      "h": 1001
+     },
+     "textos": [
+      "Veja algumas soluções desenvolvidas pela Romasol",
+      "Rural",
+      "Butiquim",
+      "27,82 kWk",
+      "Rural",
+      "Supermercado Tigrão",
+      "27,82 kWk",
+      "Empresarial",
+      "Academia Nexus",
+      "27,82 kWk",
+      "Rural",
+      "Sattva Controladora",
+      "27,82 kWk",
+      "Ver todos os projetos"
+     ]
+    },
+    {
+     "figma": "Depoimentos",
+     "componente": "compartilhadas/Depoimentos",
+     "desktop": {
+      "id": "41:31",
+      "h": 700
+     },
+     "mobile": {
+      "id": "360:132",
+      "nome": "Depoimentos",
+      "h": 432
+     },
+     "textos": [
+      "A experiência de quem já escolheu a Romasol"
+     ]
+    },
+    {
+     "figma": "Section",
+     "componente": "home/VideoInstitucional",
+     "desktop": {
+      "id": "243:258",
+      "h": 626
+     },
+     "mobile": {
+      "id": "363:47",
+      "nome": "Section",
+      "h": 549
+     },
+     "textos": [
+      ">",
+      "Muito além da economia: porque a Romasol é a escolha certa!",
+      "Assistir Vídeo"
+     ]
+    },
+    {
+     "figma": "WEG",
+     "componente": "compartilhadas/Weg",
+     "desktop": {
+      "id": "41:32",
+      "h": 700
+     },
+     "mobile": {
+      "id": "360:147",
+      "nome": "WEG",
+      "h": 375
+     },
+     "textos": [
+      "somos uma",
+      "Integradora\nAutorizada WEG"
+     ]
+    },
+    {
+     "figma": "Sobre",
+     "componente": "home/SobreResumo",
+     "desktop": {
+      "id": "42:62",
+      "h": 626
+     },
+     "mobile": {
+      "id": "360:164",
+      "nome": "Sobre",
+      "h": 765
+     },
+     "textos": [
+      "Sobre a Romasol",
+      "A trajetória da Romasol no setor de energia solar começou em 2015, com o objetivo de oferecer mais do que a instalação de painéis fotovoltaicos.",
+      "Consultar possibilidades"
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "home/CtaSimulador",
+     "desktop": {
+      "id": "53:117",
+      "h": 700
+     },
+     "mobile": {
+      "id": "360:178",
+      "nome": "CTA Final",
+      "h": 449
+     },
+     "textos": [
+      "Vamos encontrar uma solução para o seu consumo?",
+      "Use a calculadora para calcular quanto você economizaria por mês com a Romasol!",
+      "Arraste ou digite",
+      "Simular Economia",
+      "Média mensal de gasto com energia:",
+      "R$"
+     ]
+    }
+   ]
+  },
+  {
+   "rota": "/landing",
+   "nome": "Landing Page",
+   "desktop": "2:3",
+   "mobile": null,
+   "ocultaNoFigma": true,
+   "specDesktop": "landing-page__2-3",
+   "specMobile": null,
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "landing/HeroLanding",
+     "desktop": {
+      "id": "2:4",
+      "h": 703
+     },
+     "mobile": null,
+     "textos": [
+      "Reduza sua conta de energia com um projeto solar feito para o seu consumo.",
+      "Soluções para residências, empresas e propriedades rurais, com engenharia especializada, equipamentos confiáveis e suporte após a instalação.",
+      "Arraste ou digite",
+      "Simular Economia",
+      "Média mensal de gasto com energia:",
+      "R$"
+     ]
+    },
+    {
+     "figma": "Section",
+     "componente": "landing/Secao",
+     "desktop": {
+      "id": "2:29",
+      "h": 1200
+     },
+     "mobile": null,
+     "textos": [
+      "Experiência que acompanha o seu projeto por muitos anos",
+      "+100",
+      "Cidades atendidas",
+      "+4.000",
+      "Clientes atendidos",
+      "+6.000",
+      "kWp instalados",
+      "+25",
+      "Anos de experiência"
+     ]
+    },
+    {
+     "figma": "Diferenciais",
+     "componente": "landing/Diferenciais",
+     "desktop": {
+      "id": "2:57",
+      "h": 992
+     },
+     "mobile": null,
+     "textos": [
+      ">",
+      "Seu sistema solar precisa de suporte hoje e daqui a muitos anos",
+      "Energia solar é um investimento de longo prazo. Por isso, não basta instalar os equipamentos: é importante contar com uma empresa que conheça o seu projeto e continue disponível quando você precisar.",
+      "Engenharia especializada",
+      "Seu projeto é analisado e dimensionado por profissionais preparados para avaliar consumo, estrutura e necessidades específicas.",
+      "Equipamentos confiáveis",
+      "A Romasol trabalha com soluções selecionadas para oferecer desempenho, segurança e confiabilidade ao projeto.",
+      "Pós-venda interno",
+      "Depois da instalação, você continua contando com uma equipe preparada para orientar e acompanhar o funcionamento do sistema.",
+      "Projeto personalizado",
+      "Cada solução é desenvolvida de acordo com o perfil de consumo, as condições do local e os objetivos do cliente, evitando projetos genéricos ou mal dimensionados."
+     ]
+    },
+    {
+     "figma": "WEG",
+     "componente": "compartilhadas/Weg",
+     "desktop": {
+      "id": "2:86",
+      "h": 750
+     },
+     "mobile": null,
+     "textos": [
+      ">",
+      "Romasol: integradora\noficial autorizada WEG",
+      "A união entre equipamentos confiáveis, aplicação adequada e conhecimento técnico ajuda a construir um sistema mais seguro e preparado para as necessidades do seu consumo.\n\nA Romasol é integradora oficial autorizada, conta com uma equipe técnica especializada e oferece soluções desenvolvidas para diferentes perfis de consumo e necessidades energéticas."
+     ]
+    },
+    {
+     "figma": "Section",
+     "componente": "landing/Secao",
+     "desktop": {
+      "id": "2:105",
+      "h": 626
+     },
+     "mobile": null,
+     "textos": [
+      ">",
+      "Muito além da economia: porque a Romasol é a escolha certa!",
+      "Assistir Vídeo"
+     ]
+    },
+    {
+     "figma": "Formulário",
+     "componente": "landing/FormularioLanding",
+     "desktop": {
+      "id": "2:123",
+      "h": 650
+     },
+     "mobile": null,
+     "textos": [
+      ">",
+      "Descubra o projeto solar ideal para o seu consumo",
+      "NOME",
+      "Digite seu nome",
+      "WHATSAPP",
+      "Digite seu número com DDD",
+      "PERFIL",
+      "Qual é o seu perfil?",
+      "VALOR MÉDIO",
+      "Qual é a média da sua conta de energia?",
+      "ENVIAR",
+      "Preencha os dados do formulário. Nossa equipe analisa as informações e entra em contato para entender melhor a sua necessidade."
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "landing/CtaLanding",
+     "desktop": {
+      "id": "2:150",
+      "h": 700
+     },
+     "mobile": null,
+     "textos": [
+      "Diminua sua conta de energia!",
+      "Use a calculadora para calcular quanto você economizaria por mês com a Romasol!",
+      "Arraste ou digite",
+      "Simular Economia",
+      "Média mensal de gasto com energia:",
+      "R$"
+     ]
+    }
+   ]
+  },
+  {
+   "rota": "/solucoes-e-produtos",
+   "nome": "Soluções e Produtos",
+   "desktop": "65:159",
+   "mobile": "365:80",
+   "ocultaNoFigma": false,
+   "specDesktop": "solucoes-e-produtos__65-159",
+   "specMobile": "mobile-solucoes-e-produtos__365-80",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "65:160",
+      "h": 600
+     },
+     "mobile": {
+      "id": "365:81",
+      "nome": "Hero",
+      "h": 283
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Soluções e Produtos",
+      "Encontre a opção mais adequada para sua casa, empresa, propriedade rural ou veículo elétrico."
+     ]
+    },
+    {
+     "figma": "Serviços",
+     "componente": "compartilhadas/Servicos",
+     "desktop": {
+      "id": "66:645",
+      "h": 2448
+     },
+     "mobile": {
+      "id": "365:129",
+      "nome": "Serviços",
+      "h": 5099
+     },
+     "textos": [
+      "Energia pensada para a sua realidade",
+      "Energia Solar",
+      "Projetos personalizados para reduzir a conta de energia, aumentar a eficiência do imóvel e gerar economia para sua residência, empresa ou campo.",
+      "Saiba mais",
+      "Kits de Energia Solar",
+      "Kits completos com painéis solares, inversores, estruturas, proteções e todos os equipamentos necessários para a instalação do sistema.",
+      "Saiba mais",
+      "Sistema Solar On-Grid",
+      "Sistema conectado à rede elétrica que utiliza a geração solar para reduzir o consumo de energia fornecida pela concessionária.",
+      "Saiba mais",
+      "Sistema Solar Híbrido",
+      "Solução que integra painéis solares, rede elétrica e baterias, proporcionando economia, autonomia e maior segurança energética.",
+      "Saiba mais",
+      "Sistema Solar Off-Grid",
+      "Sistema independente da rede elétrica, indicado para propriedades rurais, locais isolados e regiões sem acesso à concessionária.",
+      "Saiba mais",
+      "BESS - Armazenamento\nde Energia",
+      "Sistema inteligente de baterias que armazena energia para utilização em horários estratégicos, períodos sem geração solar ou durante interrupções da rede elétrica.",
+      "Saiba mais",
+      "Carregadores para\nVeículos Elétricos",
+      "Soluções de carregamento para veículos elétricos em residências, empresas, condomínios e estabelecimentos comerciais.",
+      "Saiba mais",
+      "Monitoramento de Energia",
+      "Tecnologia para acompanhar, em tempo real, a geração, o consumo e o desempenho do sistema de energia solar.",
+      "Saiba mais",
+      "Bicicletas Elétricas",
+      "Mobilidade prática, econômica e sustentável para seus deslocamentos diários, com mais conforto, autonomia e liberdade.",
+      "Saiba mais"
+     ]
+    },
+    {
+     "figma": "FAQ",
+     "componente": "solucoes/Faq",
+     "desktop": {
+      "id": "68:30",
+      "h": 808
+     },
+     "mobile": {
+      "id": "365:297",
+      "nome": "FAQ",
+      "h": 399
+     },
+     "textos": [
+      "Perguntas Frequentes",
+      "Qual é o melhor tipo de sistema para mim?",
+      "Um sistema on-grid funciona quando falta energia?",
+      "O sistema híbrido mantém todo o imóvel funcionando?",
+      "A Romasol trabalha com financiamento?",
+      "A Romasol oferece pós-venda?",
+      "A Romasol vende e instala carregadores veiculares?"
+     ]
+    }
+   ]
+  },
+  {
+   "rota": "/projetos",
+   "nome": "Projetos",
+   "desktop": "92:1166",
+   "mobile": "371:1159",
+   "ocultaNoFigma": false,
+   "specDesktop": "projetos__92-1166",
+   "specMobile": "mobile-solucoes-e-produtos__371-1159",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "92:1167",
+      "h": 600
+     },
+     "mobile": {
+      "id": "371:1160",
+      "nome": "Hero",
+      "h": 283
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Projetos",
+      "Conheça alguns projetos de energia solar e mobilidade elétrica realizados pela Romasol."
+     ]
+    },
+    {
+     "figma": "Seção 1",
+     "componente": "compartilhadas/ProjetosGaleria",
+     "desktop": {
+      "id": "92:1421",
+      "h": 1322
+     },
+     "mobile": {
+      "id": "371:1426",
+      "nome": "Soluções",
+      "h": 989
+     },
+     "textos": [
+      "Cada projeto começa com uma necessidade diferente",
+      "Uma residência, uma empresa e uma propriedade rural não consomem energia da mesma forma.",
+      "Rural",
+      "Butiquim",
+      "27,82 kWk",
+      "Rural",
+      "Supermercado Tigrão",
+      "27,82 kWk",
+      "Empresarial",
+      "Academia Nexus",
+      "27,82 kWk",
+      "Rural",
+      "Sattva Controladora",
+      "27,82 kWk"
+     ]
+    },
+    {
+     "figma": "Depoimentos",
+     "componente": "compartilhadas/Depoimentos",
+     "desktop": {
+      "id": "96:1498",
+      "h": 700
+     },
+     "mobile": {
+      "id": "371:1462",
+      "nome": "Depoimentos",
+      "h": 432
+     },
+     "textos": [
+      "A experiência de quem já escolheu a Romasol"
+     ]
+    }
+   ]
+  },
+  {
+   "rota": "/sobre",
+   "nome": "Sobre",
+   "desktop": "112:7",
+   "mobile": "371:1508",
+   "ocultaNoFigma": false,
+   "specDesktop": "sobre__112-7",
+   "specMobile": "mobile-sobre__371-1508",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "112:8",
+      "h": 570
+     },
+     "mobile": {
+      "id": "371:1509",
+      "nome": "Hero",
+      "h": 356
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Sobre",
+      "A Romasol desenvolve soluções de energia solar e mobilidade elétrica para residências, empresas, indústrias e propriedades rurais."
+     ]
+    },
+    {
+     "figma": "Seção 1",
+     "componente": "sobre/Historia",
+     "desktop": {
+      "id": "112:38",
+      "h": 1300
+     },
+     "mobile": {
+      "id": "371:1524",
+      "nome": "Seção 1",
+      "h": 1617
+     },
+     "textos": [
+      "Há mais de uma década ajudando pessoas e empresas a produzir a própria energia",
+      "A trajetória da Romasol no setor de energia solar começou em 2015, com o objetivo de oferecer mais do que a instalação de painéis fotovoltaicos.\n\nDesde o início, o trabalho foi desenvolvido para reunir atendimento, análise técnica, projeto, instalação e acompanhamento. Cada solução é pensada de acordo com o consumo, a estrutura e as necessidades do cliente.\n\nAo longo dessa história, a Romasol ampliou sua atuação para atender residências, empresas, indústrias e propriedades rurais, além de incorporar soluções de armazenamento e mobilidade elétrica.",
+      "Missão",
+      "Desenvolver soluções de energia que ajudem pessoas e empresas a reduzir custos, utilizar recursos de forma mais eficiente e avançar para um futuro mais sustentável.",
+      "Valores",
+      "Excelência, Inovação, Transparência, Compromisso com o cliente, Sustentabilidade",
+      "Visão",
+      "Ser reconhecida como uma empresa de referência em energia solar e mobilidade elétrica, acompanhando a evolução da tecnologia e as novas necessidades do mercado."
+     ]
+    },
+    {
+     "figma": "Porque escolher",
+     "componente": "sobre/Diferenciais",
+     "desktop": {
+      "id": "113:115",
+      "h": 650
+     },
+     "mobile": {
+      "id": "371:1543",
+      "nome": "Porque escolher",
+      "h": 969
+     },
+     "textos": [
+      "Estrutura para acompanhar todas as etapas do projeto",
+      "Engenharia especializada",
+      "Seu projeto é analisado e dimensionado por profissionais preparados para avaliar consumo, estrutura e necessidades específicas.",
+      "Solução feita para o seu consumo",
+      "A indicação considera como a energia é utilizada\nno local. Assim, o projeto não é tratado como uma solução pronta e igual para todos.",
+      "Equipamentos confiáveis",
+      "A Romasol trabalha com soluções selecionadas\npara oferecer desempenho, segurança e confiabilidade ao projeto.",
+      "Pós-venda interno",
+      "Depois da instalação, você continua contando\ncom uma equipe preparada para orientar e acompanhar o funcionamento do sistema."
+     ]
+    },
+    {
+     "figma": "WEG",
+     "componente": "compartilhadas/Weg",
+     "desktop": {
+      "id": "268:672",
+      "h": 700
+     },
+     "mobile": {
+      "id": "371:1697",
+      "nome": "WEG",
+      "h": 375
+     },
+     "textos": [
+      "somos uma",
+      "Integradora\nAutorizada WEG"
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "sobre/Lideranca",
+     "desktop": {
+      "id": "112:70",
+      "h": 650
+     },
+     "mobile": {
+      "id": "371:1580",
+      "nome": "Seção 2",
+      "h": 693
+     },
+     "textos": [
+      "Experiência e participação direta no desenvolvimento da empresa",
+      "Marcos Prado está à frente da Romasol e acompanha a trajetória da empresa no mercado de energia solar.\n\nSua atuação está ligada ao crescimento da operação, ao desenvolvimento de novas soluções e à expansão da Romasol para áreas como armazenamento de energia e mobilidade elétrica."
+     ]
+    },
+    {
+     "figma": "WEG",
+     "componente": "sobre/Unidade",
+     "desktop": {
+      "id": "115:149",
+      "h": 800
+     },
+     "mobile": {
+      "id": "371:1560",
+      "nome": "WEG",
+      "h": 913
+     },
+     "textos": [
+      "Uma estrutura preparada para receber clientes e novas tecnologias",
+      "A unidade da Romasol está localizada na Avenida Fernando Vilela, nº 940, no bairro Martins, em Uberlândia.\n\nO espaço também reúne iniciativas relacionadas à mobilidade elétrica, com estrutura para carregamento de veículos.",
+      "Endereço:\n\n     Avenida Fernando Vilela, 940, Bairro Martins,          \n     Uberlândia - MG,  CEP: 38400-456\n     (34) 9 9778-3777\n     (34) 3227-3777"
+     ]
+    }
+   ]
+  },
+  {
+   "rota": "/blog",
+   "nome": "Blog",
+   "desktop": "103:2",
+   "mobile": "371:1746",
+   "ocultaNoFigma": false,
+   "specDesktop": "blog__103-2",
+   "specMobile": "mobile-blog__371-1746",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "103:3",
+      "h": 600
+     },
+     "mobile": {
+      "id": "371:1747",
+      "nome": "Hero",
+      "h": 362
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Blog",
+      "Conteúdos para ajudar você a entender energia solar, armazenamento, economia e mobilidade elétrica."
+     ]
+    },
+    {
+     "figma": "Blog",
+     "componente": "blog/ListaPosts",
+     "desktop": {
+      "id": "103:257",
+      "h": 2200
+     },
+     "mobile": {
+      "id": "371:1795",
+      "nome": "Blog",
+      "h": 1477
+     },
+     "textos": [
+      "Pesquisar",
+      "Últimas notícias",
+      "Filtrar",
+      "12/08/2026",
+      "15h48",
+      "Energia Solar: como reduzir sua conta de luz com um projeto pensado para você",
+      "Entenda como o dimensionamento correto, equipamentos adequados e uma análise técnica podem transformar a energia solar em uma solução eficiente para sua residência, empresa ou propriedade rural.",
+      "Ler completo",
+      "16/08/2026",
+      "12h03",
+      "Energia solar vale a pena? Veja o que avaliar antes de instalar um sistema fotovoltaico",
+      "Descubra quais fatores influenciam na economia, segurança e desempenho de um projeto solar e saiba por que cada instalação deve ser planejada de acordo com o seu consumo.",
+      "Ler completo",
+      "22/08/2026",
+      "17h16",
+      "Além da economia: como a tecnologia está transformando o futuro da energia",
+      "Conheça soluções como armazenamento de energia, monitoramento inteligente e mobilidade elétrica que tornam o uso da energia mais eficiente, seguro e sustentável.",
+      "Ler completo",
+      "12/08/2026",
+      "15h48",
+      "Energia Solar: como reduzir sua conta de luz com um projeto pensado para você",
+      "Entenda como o dimensionamento correto, equipamentos adequados e uma análise técnica podem transformar a energia solar em uma solução eficiente para sua residência, empresa ou propriedade rural.",
+      "Ler completo",
+      "16/08/2026",
+      "12h03",
+      "Energia solar vale a pena? Veja o que avaliar antes de instalar um sistema fotovoltaico",
+      "Descubra quais fatores influenciam na economia, segurança e desempenho de um projeto solar e saiba por que cada instalação deve ser planejada de acordo com o seu consumo.",
+      "Ler completo",
+      "22/08/2026",
+      "17h16",
+      "Além da economia: como a tecnologia está transformando o futuro da energia",
+      "Conheça soluções como armazenamento de energia, monitoramento inteligente e mobilidade elétrica que tornam o uso da energia mais eficiente, seguro e sustentável.",
+      "Ler completo",
+      "12/08/2026",
+      "15h48",
+      "Energia Solar: como reduzir sua conta de luz com um projeto pensado para você",
+      "Entenda como o dimensionamento correto, equipamentos adequados e uma análise técnica podem transformar a energia solar em uma solução eficiente para sua residência, empresa ou propriedade rural.",
+      "Ler completo",
+      "16/08/2026",
+      "12h03",
+      "Energia solar vale a pena? Veja o que avaliar antes de instalar um sistema fotovoltaico",
+      "Descubra quais fatores influenciam na economia, segurança e desempenho de um projeto solar e saiba por que cada instalação deve ser planejada de acordo com o seu consumo.",
+      "Ler completo",
+      "22/08/2026",
+      "17h16",
+      "Além da economia: como a tecnologia está transformando o futuro da energia",
+      "Conheça soluções como armazenamento de energia, monitoramento inteligente e mobilidade elétrica que tornam o uso da energia mais eficiente, seguro e sustentável.",
+      "Ler completo"
+     ]
+    },
+    {
+     "figma": "Newsletter",
+     "componente": "blog/Newsletter",
+     "desktop": {
+      "id": "110:6",
+      "h": 502
+     },
+     "mobile": {
+      "id": "371:2015",
+      "nome": "Newsletter",
+      "h": 256
+     },
+     "textos": [
+      "Se inscreva na nossa newsletter",
+      "Insira seu e-mail",
+      "Digite seu e-mail aqui",
+      "ENVIAR"
+     ]
+    }
+   ]
+  },
+  {
+   "rota": "/contato",
+   "nome": "Contato",
+   "desktop": "118:191",
+   "mobile": "371:2114",
+   "ocultaNoFigma": false,
+   "specDesktop": "contato__118-191",
+   "specMobile": "mobile-contato__371-2114",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "118:192",
+      "h": 570
+     },
+     "mobile": {
+      "id": "371:2115",
+      "nome": "Hero",
+      "h": 362
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Contato",
+      "Entre em contato com a Romasol"
+     ]
+    },
+    {
+     "figma": "Frame 45",
+     "componente": "compartilhadas/Formulario",
+     "desktop": {
+      "id": "118:351",
+      "h": 1050
+     },
+     "mobile": {
+      "id": "371:2130",
+      "nome": "Frame 45",
+      "h": 748
+     },
+     "textos": [
+      "Formulário de Contato",
+      "Nome completo",
+      "Digite seu nome",
+      "WhatsApp",
+      "Informe um número para contato",
+      "E-mail",
+      "Exemplo: nome@empresa.com",
+      "Qual solução você procura?",
+      "Selecione a solução",
+      "Valor médio da conta de energia",
+      "R$",
+      "Mensagem",
+      "Conte brevemente o que você precisa",
+      "ENVIAR"
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "118:354",
+      "h": 500
+     },
+     "mobile": {
+      "id": "371:2262",
+      "nome": "CTA Final",
+      "h": 258
+     },
+     "textos": [
+      "Prefere conversar agora?",
+      "Fale com a equipe pelo WhatsApp.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "rota": "/trabalhe-conosco",
+   "nome": "Trabalhe Conosco",
+   "desktop": "120:386",
+   "mobile": "371:2304",
+   "ocultaNoFigma": false,
+   "specDesktop": "trabalhe-conosco__120-386",
+   "specMobile": "mobile-trabalhe-conosco__371-2304",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "120:387",
+      "h": 570
+     },
+     "mobile": {
+      "id": "371:2305",
+      "nome": "Hero",
+      "h": 397
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Trabalhe Conosco",
+      "Estamos sempre abertos a conhecer profissionais que desejam trabalhar com energia, tecnologia e atendimento ao cliente."
+     ]
+    },
+    {
+     "figma": "Frame 45",
+     "componente": "compartilhadas/Formulario",
+     "desktop": {
+      "id": "120:437",
+      "h": 1236
+     },
+     "mobile": {
+      "id": "371:2320",
+      "nome": "Frame 45",
+      "h": 891
+     },
+     "textos": [
+      "Formulário",
+      "Nome completo",
+      "Digite seu nome",
+      "WhatsApp",
+      "Informe um número para contato",
+      "E-mail",
+      "Exemplo: nome@empresa.com",
+      "Cidade / Estado",
+      "Informe sua cidade e estado aqui",
+      "Área de interesse",
+      "Informe a área de interesse",
+      "LinkedIn",
+      "Cole o link do seu perfil no LinkedIn aqui",
+      "Anexar currículo",
+      "Selecionar arquivo (PDF/Word)",
+      "Mensagem",
+      "Conte brevemente o que você precisa",
+      "ENVIAR"
+     ]
+    }
+   ]
+  }
+ ],
+ "produtos": [
+  {
+   "slug": "energia-solar-residencial",
+   "rota": "/solucoes-e-produtos/energia-solar-residencial",
+   "nome": "Energia Solar Residencial",
+   "molde": "A",
+   "desktop": "68:53",
+   "mobile": "365:443",
+   "ocultaNoFigma": false,
+   "specDesktop": "solucoes-e-produtos-energia-solar-residencial__68-53",
+   "specMobile": "mobile-solucoes-e-produtos-energia-solar-residencial__365-443",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "68:54",
+      "h": 570
+     },
+     "mobile": {
+      "id": "365:559",
+      "nome": "Hero",
+      "h": 283
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Energia Solar"
+     ]
+    },
+    {
+     "figma": "Seção 1",
+     "componente": "produtos/Apresentacao",
+     "desktop": {
+      "id": "70:13",
+      "h": 650
+     },
+     "mobile": {
+      "id": "365:492",
+      "nome": "Seção 1",
+      "h": 650
+     },
+     "textos": [
+      "Energia Solar",
+      "Projetos personalizados de energia solar desenvolvidos de acordo com o consumo, a estrutura e as necessidades de residências, empresas e propriedades rurais.",
+      "Falar com um especialista"
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "70:22",
+      "h": 906
+     },
+     "mobile": {
+      "id": "365:503",
+      "nome": "Seção 2",
+      "h": 1041
+     },
+     "textos": [
+      "Como funciona?",
+      "Os painéis solares captam a energia do sol e o sistema a transforma em eletricidade para utilização no imóvel ou empreendimento. Cada projeto é dimensionado considerando o perfil de consumo, as características do local e as necessidades específicas de cada cliente.",
+      "Descrição",
+      "A Energia Solar é indicada para residências, empresas e propriedades do agronegócio que buscam reduzir a dependência da energia fornecida pela concessionária, aumentar a eficiência energética e diminuir os gastos mensais com eletricidade.\n\nA Romasol desenvolve cada projeto de forma personalizada, considerando consumo, estrutura, área disponível e requisitos técnicos para entregar uma solução segura, eficiente e adequada a cada aplicação."
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "70:23",
+      "h": 700
+     },
+     "mobile": {
+      "id": "365:512",
+      "nome": "CTA Final",
+      "h": 350
+     },
+     "textos": [
+      "Quer produzir sua\nprópria energia?",
+      "Converse com a equipe da Romasol e conheça uma solução adequada para sua residência, empresa ou campo.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "energia-solar-empresarial",
+   "rota": "/solucoes-e-produtos/energia-solar-empresarial",
+   "nome": "Energia Solar Empresarial",
+   "molde": "A",
+   "desktop": "72:34",
+   "mobile": null,
+   "ocultaNoFigma": true,
+   "specDesktop": "solucoes-e-produtos-energia-solar-empresarial__72-34",
+   "specMobile": null,
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "72:35",
+      "h": 570
+     },
+     "mobile": null,
+     "textos": [
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Trabalhe Conosco",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Energia Solar Empresarial"
+     ]
+    },
+    {
+     "figma": "Seção 1",
+     "componente": "produtos/Apresentacao",
+     "desktop": {
+      "id": "72:66",
+      "h": 650
+     },
+     "mobile": null,
+     "textos": [
+      "Energia Solar Empresarial",
+      "Reduza custos com energia e aumente a eficiência da sua operação.\n\nSoluções de energia solar desenvolvidas para comércios, empresas e indústrias.",
+      "Falar com um especialista"
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "72:98",
+      "h": 1000
+     },
+     "mobile": null,
+     "textos": [
+      "Como funciona?",
+      "A Romasol analisa o consumo e as características da operação para dimensionar um sistema de geração solar compatível com a necessidade energética da empresa.\n\nA energia gerada pelo sistema passa a ser utilizada para reduzir o consumo proveniente da concessionária.",
+      "Descrição",
+      "A Energia Solar Empresarial é uma solução para negócios que possuem gastos recorrentes com eletricidade e buscam maior eficiência energética.\n\nO projeto pode ser desenvolvido para diferentes estruturas e níveis de consumo, sempre considerando as características de cada operação."
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "72:107",
+      "h": 700
+     },
+     "mobile": null,
+     "textos": [
+      "Energia pode deixar de ser apenas um custo.",
+      "Fale com a Romasol e entenda como a energia solar pode ser aplicada à sua empresa.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "energia-solar-para-o-agronegocio",
+   "rota": "/solucoes-e-produtos/energia-solar-para-o-agronegocio",
+   "nome": "Energia Solar para o Agronegócio",
+   "molde": "A",
+   "desktop": "72:119",
+   "mobile": null,
+   "ocultaNoFigma": true,
+   "specDesktop": "solucoes-e-produtos-energia-solar-para-o-agronegocio__72-119",
+   "specMobile": null,
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "72:120",
+      "h": 570
+     },
+     "mobile": null,
+     "textos": [
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Trabalhe Conosco",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Energia Solar para o Agronegócio"
+     ]
+    },
+    {
+     "figma": "Seção 1",
+     "componente": "produtos/Apresentacao",
+     "desktop": {
+      "id": "72:150",
+      "h": 650
+     },
+     "mobile": null,
+     "textos": [
+      "Energia Solar para o Agronegócio",
+      "Energia para manter o campo produzindo com mais eficiência.\n\nSoluções desenvolvidas para propriedades rurais, produção, irrigação, refrigeração e outras atividades do agronegócio.",
+      "Falar com um especialista"
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "72:202",
+      "h": 1000
+     },
+     "mobile": null,
+     "textos": [
+      "Como funciona?",
+      "O sistema é dimensionado de acordo com o consumo e as necessidades da propriedade rural.\n\nA geração solar pode ser utilizada para atender diferentes equipamentos e atividades da operação, de acordo com a estrutura disponível e o projeto desenvolvido.",
+      "Descrição",
+      "A Energia Solar para o Agronegócio atende propriedades que buscam reduzir gastos com eletricidade e utilizar a geração solar em atividades essenciais do campo.\n\nCada projeto considera as características da propriedade, o consumo e a aplicação necessária."
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "72:191",
+      "h": 700
+     },
+     "mobile": null,
+     "textos": [
+      "Energia preparada para a rotina do campo.",
+      "Converse com a Romasol para encontrar a solução adequada para sua propriedade.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "kits-para-energia-solar",
+   "rota": "/solucoes-e-produtos/kits-para-energia-solar",
+   "nome": "Kits para Energia Solar",
+   "molde": "B",
+   "desktop": "88:2",
+   "mobile": "366:781",
+   "ocultaNoFigma": false,
+   "specDesktop": "solucoes-e-produtos-kits-para-energia-solar__88-2",
+   "specMobile": "mobile-solucoes-e-produtos-energia-solar-residencial__366-781",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "88:3",
+      "h": 570
+     },
+     "mobile": {
+      "id": "366:782",
+      "nome": "Hero",
+      "h": 283
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Kits de Energia Solar"
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "88:76",
+      "h": 479
+     },
+     "mobile": {
+      "id": "366:697",
+      "nome": "Seção 2",
+      "h": 438
+     },
+     "textos": [
+      "Como funciona?",
+      "O kit reúne os equipamentos que fazem parte de um sistema fotovoltaico em uma solução integrada.\n\nA configuração pode variar de acordo com a potência necessária, o consumo e as características do local onde o sistema será instalado.",
+      "Descrição",
+      "Os Kits de Energia Solar são indicados para quem busca reunir os componentes necessários para desenvolver um projeto de geração fotovoltaica.\n\nA definição dos equipamentos deve considerar as necessidades específicas de cada instalação."
+     ]
+    },
+    {
+     "figma": "Kits",
+     "componente": "produtos/Kits",
+     "desktop": {
+      "id": "271:973",
+      "h": 1600
+     },
+     "mobile": {
+      "id": "366:734",
+      "nome": "Kits",
+      "h": 1998
+     },
+     "textos": [
+      "Kits de Energia Solar",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui"
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "88:65",
+      "h": 700
+     },
+     "mobile": {
+      "id": "366:838",
+      "nome": "CTA Final",
+      "h": 350
+     },
+     "textos": [
+      "Precisa encontrar o kit ideal?",
+      "Fale com a equipe da Romasol e informe as características do seu projeto.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "sistema-solar-on-grid",
+   "rota": "/solucoes-e-produtos/sistema-solar-on-grid",
+   "nome": "Sistema Solar On-Grid",
+   "molde": "B",
+   "desktop": "88:85",
+   "mobile": "366:888",
+   "ocultaNoFigma": false,
+   "specDesktop": "solucoes-e-produtos-sistema-solar-on-grid__88-85",
+   "specMobile": "mobile-solucoes-e-produtos-sistema-solar-on-grid__366-888",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "88:86",
+      "h": 570
+     },
+     "mobile": {
+      "id": "366:1055",
+      "nome": "Hero",
+      "h": 283
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Sistema Solar On-Grid"
+     ]
+    },
+    {
+     "figma": "Seção 3",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "271:974",
+      "h": 513
+     },
+     "mobile": {
+      "id": "366:978",
+      "nome": "Seção 3",
+      "h": 512
+     },
+     "textos": [
+      "Como funciona?",
+      "Durante o dia, os painéis solares geram energia para utilização no imóvel.\n\nO sistema trabalha conectado à rede elétrica e utiliza a geração solar para reduzir o consumo de energia fornecida pela concessionária.",
+      "Descrição",
+      "O sistema On-Grid é indicado para residências, empresas e propriedades que possuem acesso à rede elétrica e desejam utilizar a energia solar para reduzir seu consumo.\n\nPor permanecer conectado à concessionária, não depende de baterias para operar em sua configuração convencional."
+     ]
+    },
+    {
+     "figma": "Kits",
+     "componente": "produtos/Kits",
+     "desktop": {
+      "id": "271:982",
+      "h": 1600
+     },
+     "mobile": {
+      "id": "367:1099",
+      "nome": "Kits",
+      "h": 1998
+     },
+     "textos": [
+      "Kits On-Grid",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui"
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "88:148",
+      "h": 700
+     },
+     "mobile": {
+      "id": "367:1126",
+      "nome": "CTA Final",
+      "h": 420
+     },
+     "textos": [
+      "Quer entender se o On-Grid é indicado para você?",
+      "Converse com a Romasol para encontrar a solução adequada para você.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "sistema-solar-hibrido",
+   "rota": "/solucoes-e-produtos/sistema-solar-hibrido",
+   "nome": "Sistema Solar Híbrido",
+   "molde": "B",
+   "desktop": "88:169",
+   "mobile": "368:1312",
+   "ocultaNoFigma": false,
+   "specDesktop": "solucoes-e-produtos-sistema-solar-hibrido__88-169",
+   "specMobile": "mobile-solucoes-e-produtos-sistema-solar-on-grid__368-1312",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "88:170",
+      "h": 570
+     },
+     "mobile": {
+      "id": "368:1322",
+      "nome": "Hero",
+      "h": 283
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Sistema Solar Híbrido"
+     ]
+    },
+    {
+     "figma": "Seção 3",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "273:1103",
+      "h": 513
+     },
+     "mobile": {
+      "id": "368:1313",
+      "nome": "Seção 3",
+      "h": 512
+     },
+     "textos": [
+      "Como funciona?",
+      "Os painéis solares geram energia para o imóvel, enquanto o sistema também pode armazenar parte dela em baterias. \n\nEssa energia armazenada pode ser utilizada de acordo com a configuração do projeto, inclusive para manter cargas primárias em funcionamento  quando necessário.",
+      "Descrição",
+      "O Sistema Solar Híbrido é indicado para quem busca unir economia, armazenamento de energia e maior autonomia.\n\nA capacidade das baterias e os equipamentos que serão atendidos são definidos de acordo com as necessidades de cada projeto."
+     ]
+    },
+    {
+     "figma": "Kits",
+     "componente": "produtos/Kits",
+     "desktop": {
+      "id": "273:1111",
+      "h": 1600
+     },
+     "mobile": {
+      "id": "368:1364",
+      "nome": "Kits",
+      "h": 1998
+     },
+     "textos": [
+      "Kits Híbridos",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui"
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "88:232",
+      "h": 700
+     },
+     "mobile": {
+      "id": "368:1440",
+      "nome": "CTA Final",
+      "h": 350
+     },
+     "textos": [
+      "Mais autonomia para sua energia.",
+      "Fale com a Romasol e descubra como configurar um sistema híbrido para sua necessidade.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "sistema-solar-off-grid",
+   "rota": "/solucoes-e-produtos/sistema-solar-off-grid",
+   "nome": "Sistema Solar Off-Grid",
+   "molde": "B",
+   "desktop": "88:252",
+   "mobile": "368:1596",
+   "ocultaNoFigma": false,
+   "specDesktop": "solucoes-e-produtos-sistema-solar-off-grid__88-252",
+   "specMobile": "mobile-solucoes-e-produtos-sistema-solar-on-grid__368-1596",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "88:253",
+      "h": 570
+     },
+     "mobile": {
+      "id": "368:1606",
+      "nome": "Hero",
+      "h": 283
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Sistema Solar Off-Grid"
+     ]
+    },
+    {
+     "figma": "Seção 3",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "273:1151",
+      "h": 513
+     },
+     "mobile": {
+      "id": "368:1597",
+      "nome": "Seção 3",
+      "h": 512
+     },
+     "textos": [
+      "Como funciona?",
+      "Os painéis solares geram a energia necessária para o local e baterias armazenam parte dessa geração para utilização quando não houver produção solar suficiente.\n\nDiferentemente do sistema conectado à rede, o Off-Grid pode operar de forma independente da concessionária.",
+      "Descrição",
+      "O Sistema Solar Off-Grid é indicado principalmente para propriedades rurais, locais isolados e regiões onde não existe acesso adequado à rede elétrica.\n\nO sistema é dimensionado conforme os equipamentos que precisam ser alimentados e a necessidade de autonomia do local."
+     ]
+    },
+    {
+     "figma": "Kits",
+     "componente": "produtos/Kits",
+     "desktop": {
+      "id": "273:1159",
+      "h": 1600
+     },
+     "mobile": {
+      "id": "368:1648",
+      "nome": "Kits",
+      "h": 1998
+     },
+     "textos": [
+      "Kits Off-Grid",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui",
+      "Kit Fotovoltaico Exemplo",
+      "Descrição do produto aqui"
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "88:315",
+      "h": 700
+     },
+     "mobile": {
+      "id": "368:1705",
+      "nome": "CTA Final",
+      "h": 325
+     },
+     "textos": [
+      "Precisa de energia em um local afastado?",
+      "Converse com a equipe da Romasol.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bess-armazenamento-de-energia",
+   "rota": "/solucoes-e-produtos/bess-armazenamento-de-energia",
+   "nome": "BESS - Armazenamento de Energia",
+   "molde": "A",
+   "desktop": "88:335",
+   "mobile": "368:1840",
+   "ocultaNoFigma": false,
+   "specDesktop": "solucoes-e-produtos-bess-armazenamento-de-energia__88-335",
+   "specMobile": "mobile-solucoes-e-produtos-energia-solar-residencial__368-1840",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "88:336",
+      "h": 570
+     },
+     "mobile": {
+      "id": "368:1841",
+      "nome": "Hero",
+      "h": 360
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "SOLUÇÕES  E  PRODUTOS",
+      "BESS - Armazenamento de Energia"
+     ]
+    },
+    {
+     "figma": "Seção 1",
+     "componente": "produtos/Apresentacao",
+     "desktop": {
+      "id": "88:366",
+      "h": 650
+     },
+     "mobile": {
+      "id": "368:1875",
+      "nome": "Seção 1",
+      "h": 715
+     },
+     "textos": [
+      "BESS - Armazenamento de Energia",
+      "Armazene energia para utilizar quando sua operação precisar.\n\nSistemas de baterias desenvolvidos para ampliar o controle e a disponibilidade de energia.",
+      "Conhecer o BESS"
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "88:409",
+      "h": 1000
+     },
+     "mobile": {
+      "id": "368:1795",
+      "nome": "Seção 2",
+      "h": 1020
+     },
+     "textos": [
+      "Como funciona?",
+      "O BESS armazena energia em baterias para que ela possa ser utilizada posteriormente.\n\nDependendo da configuração do projeto, essa energia pode ser aproveitada em horários estratégicos, períodos sem geração solar ou situações de interrupção da rede.",
+      "Descrição",
+      "O BESS é uma solução de armazenamento indicada para projetos que precisam gerenciar melhor quando e como a energia será utilizada.\n\nA capacidade do sistema é definida conforme o consumo, a estrutura e as necessidades da operação."
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "88:398",
+      "h": 700
+     },
+     "mobile": {
+      "id": "368:1897",
+      "nome": "CTA Final",
+      "h": 350
+     },
+     "textos": [
+      "Transforme energia armazenada em disponibilidade.",
+      "Fale com a Romasol para avaliar uma solução BESS para seu projeto.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "baterias-para-energia-solar",
+   "rota": "/solucoes-e-produtos/baterias-para-energia-solar",
+   "nome": "Baterias para Energia Solar",
+   "molde": "A",
+   "desktop": "88:419",
+   "mobile": null,
+   "ocultaNoFigma": true,
+   "specDesktop": "solucoes-e-produtos-baterias-para-energia-solar__88-419",
+   "specMobile": null,
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "88:420",
+      "h": 570
+     },
+     "mobile": null,
+     "textos": [
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Trabalhe Conosco",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Baterias para Energia Solar"
+     ]
+    },
+    {
+     "figma": "Seção 1",
+     "componente": "produtos/Apresentacao",
+     "desktop": {
+      "id": "88:450",
+      "h": 650
+     },
+     "mobile": null,
+     "textos": [
+      "Baterias para Energia Solar",
+      "Armazene a energia gerada pelo seu sistema para utilizar quando precisar.\n\nSoluções de armazenamento para projetos residenciais, empresariais, rurais, híbridos e Off-Grid.",
+      "Conhecer as baterias"
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "88:493",
+      "h": 1000
+     },
+     "mobile": null,
+     "textos": [
+      "Como funciona?",
+      "As baterias recebem e armazenam energia para disponibilizá-la posteriormente, conforme a configuração do sistema.\n\nElas podem fazer parte de soluções híbridas, Off-Grid e outros projetos que necessitam de armazenamento.",
+      "Descrição",
+      "As baterias para energia solar permitem acrescentar armazenamento ao projeto e ampliar as possibilidades de utilização da energia gerada.\n\nO tipo e a capacidade necessários dependem do consumo, da autonomia desejada e dos equipamentos que deverão ser atendidos."
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "88:482",
+      "h": 700
+     },
+     "mobile": null,
+     "textos": [
+      "Encontre a bateria adequada para seu sistema.",
+      "Converse com a Romasol e informe as características do seu projeto.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "inversores-solares",
+   "rota": "/solucoes-e-produtos/inversores-solares",
+   "nome": "Inversores Solares",
+   "molde": "A",
+   "desktop": "89:502",
+   "mobile": null,
+   "ocultaNoFigma": true,
+   "specDesktop": "solucoes-e-produtos-inversores-solares__89-502",
+   "specMobile": null,
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "89:503",
+      "h": 570
+     },
+     "mobile": null,
+     "textos": [
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Trabalhe Conosco",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Inversores Solares"
+     ]
+    },
+    {
+     "figma": "Seção 1",
+     "componente": "produtos/Apresentacao",
+     "desktop": {
+      "id": "89:533",
+      "h": 650
+     },
+     "mobile": null,
+     "textos": [
+      "Inversores Solares",
+      "O equipamento que transforma a energia gerada pelos painéis solares em energia pronta para ser utilizada no imóvel.\n\nO inversor é uma das principais partes de um sistema fotovoltaico. Ele realiza a conversão da energia produzida pelos painéis para que possa ser utilizada em residências, empresas, indústrias e propriedades rurais.\n",
+      "Consultar inversores"
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "89:576",
+      "h": 1000
+     },
+     "mobile": null,
+     "textos": [
+      "Como funciona?",
+      "Os painéis solares produzem energia e o inversor realiza a conversão necessária para que ela possa ser utilizada pelo sistema elétrico do imóvel.\n\nEle trabalha integrado aos demais componentes da instalação fotovoltaica.",
+      "Descrição",
+      "O inversor solar é um equipamento essencial no funcionamento do sistema fotovoltaico.\n\nA escolha do modelo deve considerar as características do projeto, a quantidade de geração prevista e os demais equipamentos que fazem parte da instalação."
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "89:565",
+      "h": 700
+     },
+     "mobile": null,
+     "textos": [
+      "Precisa de um inversor para\nseu projeto?",
+      "Fale com a equipe da Romasol.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "paineis-solares",
+   "rota": "/solucoes-e-produtos/paineis-solares",
+   "nome": "Painéis Solares",
+   "molde": "A",
+   "desktop": "89:668",
+   "mobile": null,
+   "ocultaNoFigma": true,
+   "specDesktop": "solucoes-e-produtos-paineis-solares__89-668",
+   "specMobile": null,
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "89:669",
+      "h": 570
+     },
+     "mobile": null,
+     "textos": [
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Trabalhe Conosco",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Painéis Solares"
+     ]
+    },
+    {
+     "figma": "Seção 1",
+     "componente": "produtos/Apresentacao",
+     "desktop": {
+      "id": "89:699",
+      "h": 650
+     },
+     "mobile": null,
+     "textos": [
+      "Painéis Solares",
+      "Transforme a luz do sol em energia para sua casa, empresa ou propriedade.\n\nMódulos fotovoltaicos desenvolvidos para gerar energia limpa e renovável.",
+      "Consultar painéis solares"
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "89:742",
+      "h": 1000
+     },
+     "mobile": null,
+     "textos": [
+      "Como funciona?",
+      "Os painéis solares captam a luz do sol e produzem energia que será utilizada pelo sistema fotovoltaico.\n\nEles trabalham em conjunto com inversores e outros componentes para formar uma solução completa de geração solar.",
+      "Descrição",
+      "Os painéis são responsáveis pela geração de energia do sistema e podem ser utilizados em projetos residenciais, empresariais, industriais e rurais.\n\nA quantidade e a configuração dos módulos são definidas conforme a necessidade de geração de cada projeto."
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "89:731",
+      "h": 700
+     },
+     "mobile": null,
+     "textos": [
+      "Procurando painéis para\nseu projeto?",
+      "Fale com a Romasol e encontre uma solução adequada à sua necessidade.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "carregadores-para-veiculos-eletricos",
+   "rota": "/solucoes-e-produtos/carregadores-para-veiculos-eletricos",
+   "nome": "Carregadores para Veículos Elétricos",
+   "molde": "A",
+   "desktop": "89:751",
+   "mobile": "369:282",
+   "ocultaNoFigma": false,
+   "specDesktop": "solucoes-e-produtos-carregadores-para-veiculos-eletricos__89-751",
+   "specMobile": "mobile-solucoes-e-produtos-energia-solar-residencial__369-282",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "89:752",
+      "h": 570
+     },
+     "mobile": {
+      "id": "369:283",
+      "nome": "Hero",
+      "h": 360
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Carregadores para Veículos Elétricos"
+     ]
+    },
+    {
+     "figma": "Seção 1",
+     "componente": "produtos/Apresentacao",
+     "desktop": {
+      "id": "89:782",
+      "h": 650
+     },
+     "mobile": {
+      "id": "369:317",
+      "nome": "Seção 1",
+      "h": 715
+     },
+     "textos": [
+      "Carregadores para Veículos Elétricos",
+      "Tenha um ponto de carregamento preparado para o seu veículo elétrico.\n\nSoluções para residências, empresas, condomínios e estabelecimentos comerciais.",
+      "Conhecer os carregadores"
+     ]
+    },
+    {
+     "figma": "Frame 47",
+     "componente": "produtos/Eletropostos",
+     "desktop": {
+      "id": "273:1042",
+      "h": 1105
+     },
+     "mobile": {
+      "id": "369:119",
+      "nome": "Frame 47",
+      "h": 1182
+     },
+     "textos": [
+      "Eletroponto Residencial",
+      "O eletroponto residencial é uma solução preparada para oferecer recarga de veículos elétricos com segurança, praticidade e comodidade no dia a dia.\n\nO projeto é dimensionado de acordo com a instalação elétrica da residência, o veículo utilizado, a potência disponível e a necessidade de carregamento, garantindo uma solução adequada para o uso doméstico.",
+      "Eletroposto",
+      "O eletroposto é uma estrutura desenvolvida para oferecer recarga de veículos elétricos em locais com maior circulação ou demanda de utilização.\n\nA solução pode ser implantada em empresas, condomínios, estacionamentos, estabelecimentos comerciais e outros espaços, considerando a infraestrutura disponível, a potência necessária e a quantidade de veículos atendidos."
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "89:825",
+      "h": 784
+     },
+     "mobile": {
+      "id": "369:131",
+      "nome": "Seção 2",
+      "h": 938
+     },
+     "textos": [
+      "Como funciona?",
+      "O carregador é instalado em um ponto preparado para fornecer energia ao veículo elétrico de forma adequada às características do equipamento e da instalação.\n\nA solução pode ser dimensionada conforme o local, o veículo e a necessidade de carregamento.",
+      "Descrição",
+      "Os carregadores podem atender desde aplicações residenciais até estruturas empresariais e comerciais que desejam disponibilizar pontos de recarga."
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "89:814",
+      "h": 700
+     },
+     "mobile": {
+      "id": "369:339",
+      "nome": "CTA Final",
+      "h": 350
+     },
+     "textos": [
+      "Leve o carregamento elétrico para o seu espaço.",
+      "Converse com a Romasol para encontrar\na solução adequada.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "eletropostos",
+   "rota": "/solucoes-e-produtos/eletropostos",
+   "nome": "Eletropostos",
+   "molde": "A",
+   "desktop": "90:917",
+   "mobile": null,
+   "ocultaNoFigma": true,
+   "specDesktop": "solucoes-e-produtos-eletropostos__90-917",
+   "specMobile": null,
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "90:918",
+      "h": 570
+     },
+     "mobile": null,
+     "textos": [
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "Trabalhe Conosco",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Eletropostos"
+     ]
+    },
+    {
+     "figma": "Seção 1",
+     "componente": "produtos/Apresentacao",
+     "desktop": {
+      "id": "90:948",
+      "h": 650
+     },
+     "mobile": null,
+     "textos": [
+      "Eletropostos",
+      "Estrutura de recarga para acompanhar o crescimento da mobilidade elétrica.\n\nSoluções de carregamento para empresas, estacionamentos, rodovias e pontos comerciais.",
+      "Conhecer os eletropostos"
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "90:991",
+      "h": 784
+     },
+     "mobile": null,
+     "textos": [
+      "Como funciona?",
+      "O eletroposto reúne a estrutura necessária para disponibilizar pontos de carregamento para veículos elétricos.\n\nO projeto considera o local, a demanda prevista e os equipamentos de recarga que serão instalados.",
+      "Descrição",
+      "Os eletropostos são indicados para locais que desejam oferecer uma estrutura dedicada ao carregamento de veículos elétricos."
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "90:980",
+      "h": 700
+     },
+     "mobile": null,
+     "textos": [
+      "Quer instalar um ponto\nde recarga?",
+      "Fale com a equipe da Romasol e apresente as necessidades do seu projeto.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "monitoramento-de-energia",
+   "rota": "/solucoes-e-produtos/monitoramento-de-energia",
+   "nome": "Monitoramento de Energia",
+   "molde": "A",
+   "desktop": "90:1000",
+   "mobile": "370:516",
+   "ocultaNoFigma": false,
+   "specDesktop": "solucoes-e-produtos-monitoramento-de-energia__90-1000",
+   "specMobile": "mobile-solucoes-e-produtos-energia-solar-residencial__370-516",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "90:1001",
+      "h": 570
+     },
+     "mobile": {
+      "id": "370:517",
+      "nome": "Hero",
+      "h": 283
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Monitoramento de Energia"
+     ]
+    },
+    {
+     "figma": "Seção 1",
+     "componente": "produtos/Apresentacao",
+     "desktop": {
+      "id": "90:1031",
+      "h": 650
+     },
+     "mobile": {
+      "id": "370:551",
+      "nome": "Seção 1",
+      "h": 733
+     },
+     "textos": [
+      "Monitoramento de Energia",
+      "Acompanhe de perto a geração e o desempenho da sua instalação fotovoltaica.\n\nTecnologia para visualizar informações importantes sobre a produção de energia e o funcionamento dos equipamentos.",
+      "Conhecer o monitoramento"
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "90:1074",
+      "h": 1000
+     },
+     "mobile": {
+      "id": "370:563",
+      "nome": "Seção 2",
+      "h": 973
+     },
+     "textos": [
+      "Como funciona?",
+      "O monitoramento de energia reúne dados da instalação para acompanhar a geração, o consumo e o desempenho da produção de energia.\n\nEssas informações permitem visualizar o funcionamento dos equipamentos ao longo do tempo e identificar possíveis variações na geração.",
+      "Descrição",
+      "O Monitoramento de Energia é indicado para quem deseja ter mais controle e visibilidade sobre sua instalação fotovoltaica.\n\nPor meio dos dados disponíveis, o cliente pode acompanhar a produção de energia, analisar o desempenho dos equipamentos e entender melhor o comportamento da geração ao longo do tempo."
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "90:1063",
+      "h": 700
+     },
+     "mobile": {
+      "id": "370:573",
+      "nome": "CTA Final",
+      "h": 350
+     },
+     "textos": [
+      "Acompanhe de perto a\nsua energia.",
+      "Converse com a equipe da Romasol para saber mais sobre as possibilidades de monitoramento de energia.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bicicletas-eletricas",
+   "rota": "/solucoes-e-produtos/bicicletas-eletricas",
+   "nome": "Bicicletas Elétricas",
+   "molde": "B",
+   "desktop": "90:1083",
+   "mobile": "371:899",
+   "ocultaNoFigma": false,
+   "specDesktop": "solucoes-e-produtos-bicicletas-eletricas__90-1083",
+   "specMobile": "mobile-solucoes-e-produtos-sistema-solar-on-grid__371-899",
+   "secoes": [
+    {
+     "figma": "Hero",
+     "componente": "compartilhadas/HeroPagina",
+     "desktop": {
+      "id": "90:1084",
+      "h": 570
+     },
+     "mobile": {
+      "id": "371:909",
+      "nome": "Hero",
+      "h": 283
+     },
+     "textos": [
+      "Indique e Ganhe",
+      "Início",
+      "Soluções e Produtos",
+      "Projetos",
+      "Sobre",
+      "Blog",
+      "Contato",
+      "SOLUÇÕES  E  PRODUTOS",
+      "Bicicletas Elétricas"
+     ]
+    },
+    {
+     "figma": "Seção 2",
+     "componente": "compartilhadas/ComoFunciona",
+     "desktop": {
+      "id": "90:1157",
+      "h": 513
+     },
+     "mobile": {
+      "id": "371:900",
+      "nome": "Seção 3",
+      "h": 512
+     },
+     "textos": [
+      "Como funciona?",
+      "Descrição",
+      "As bicicletas elétricas utilizam um motor elétrico para auxiliar a pedalada, tornando os deslocamentos mais leves e confortáveis.\n\nA assistência elétrica ajuda em trajetos urbanos, subidas e percursos mais longos, oferecendo mais praticidade para diferentes tipos de uso.",
+      "As Bicicletas Elétricas são uma solução de eletromobilidade para quem busca praticidade, economia e eficiência nos deslocamentos.\n\nPodem ser utilizadas no dia a dia, em momentos de lazer ou na rotina de trabalho, oferecendo uma alternativa moderna de mobilidade com apoio da tecnologia elétrica."
+     ]
+    },
+    {
+     "figma": "row-fluid-wrapper row-depth-1 row-number-15 dnd_area-row-2-background-layers dnd_area-row-2-background-color dnd-section",
+     "componente": "produtos/Modelos",
+     "desktop": {
+      "id": "256:272",
+      "h": 2369
+     },
+     "mobile": {
+      "id": "371:699",
+      "nome": "row-fluid-wrapper row-depth-1 row-number-15 dnd_area-row-2-background-layers dnd_area-row-2-background-color dnd-section",
+      "h": 1644
+     },
+     "textos": [
+      "Modelos",
+      "Motos | Linha Horwin",
+      "Scooter",
+      "Todos",
+      "Elétrico",
+      "SK1 (Pré-Venda)",
+      "Velocidade Máxima: 45km/h",
+      "Carga Máxima: 270kg",
+      "Downloads",
+      "Potência: 3.000W",
+      "Autonomia: 96km",
+      "Elétrico",
+      "SK3 (Pré-Venda)",
+      "Velocidade Máxima: 90km/h",
+      "Carga Máxima: 282kg",
+      "Downloads",
+      "Potência: 6.300W",
+      "Autonomia: 80km",
+      "Elétrico",
+      "SK3 Plus (Pré-Venda)",
+      "Velocidade Máxima: 100km/h",
+      "Carga Máxima: 285kg",
+      "Downloads",
+      "Potência: 8.640W",
+      "Autonomia: 130km",
+      "Elétrico",
+      "EK1 (Pré-Venda)",
+      "Velocidade Máxima: 45km/h",
+      "Carga Máxima: 281kg",
+      "Downloads",
+      "Potência: 2.800W",
+      "Autonomia: 83km",
+      "Elétrico",
+      "EK3 (Pré-Venda)",
+      "Velocidade Máxima: 95km/h",
+      "Carga Máxima: 284kg",
+      "Downloads",
+      "Potência: 6.200W",
+      "Autonomia: 150km",
+      "Elétrico",
+      "QBD1 (Lista de Espera)",
+      "Velocidade Máxima: 90km/h",
+      "Carga Máxima: 296kg",
+      "Downloads",
+      "Potência: 7.000W",
+      "Autonomia: 125km",
+      "Elétrico",
+      "QBD2 (Lista de Espera)",
+      "Velocidade Máxima: 85km/h",
+      "Carga Máxima: 282kg",
+      "Downloads",
+      "Potência: 7.000W",
+      "Autonomia: 130km"
+     ]
+    },
+    {
+     "figma": "CTA Final",
+     "componente": "compartilhadas/CtaFinal",
+     "desktop": {
+      "id": "90:1146",
+      "h": 700
+     },
+     "mobile": {
+      "id": "371:1008",
+      "nome": "CTA Final",
+      "h": 350
+     },
+     "textos": [
+      "Mais liberdade para\nse movimentar.",
+      "Converse com a equipe da Romasol para conhecer as opções de bicicletas elétricas e encontrar a alternativa mais adequada para sua rotina.",
+      "Falar conosco pelo WhatsApp"
+     ]
+    }
+   ]
+  }
+ ]
+}

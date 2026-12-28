@@ -1,0 +1,134 @@
+---
+import type { EstimatorContent } from "../../content";
+import Button from "../ui/Button.astro";
+
+interface Props {
+  id: string;
+  content: EstimatorContent;
+  endpoint: string;
+}
+
+const { id, content, endpoint } = Astro.props;
+const { modal, range, currencyPrefix } = content;
+---
+
+<form
+  class="relative mt-7"
+  data-estimator-lead-form
+  data-form-type="simulador_economia"
+  data-endpoint={endpoint}
+>
+  <input type="hidden" name="_subject" value={modal.subject} />
+  <div class="hidden" aria-hidden="true">
+    <label for={`${id}-company-site`}>Não preencha este campo</label>
+    <input
+      id={`${id}-company-site`}
+      type="text"
+      name="_honey"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+  <input type="hidden" name="valor_medio_conta" data-estimator-hidden-value />
+  <input type="hidden" name="economia_mensal_estimada" data-estimator-hidden-monthly />
+  <input type="hidden" name="geracao_mensal_estimada" data-estimator-hidden-generation />
+  <input type="hidden" name="potencia_instalada_estimada" data-estimator-hidden-power />
+  <input type="hidden" name="quantidade_modulos_estimada" data-estimator-hidden-modules />
+  <input type="hidden" name="inversor_estimado" data-estimator-hidden-inverter />
+  <input type="hidden" name="valor_projeto_estimado" data-estimator-hidden-project />
+  <input type="hidden" name="observacao_deslocamento" data-estimator-hidden-service-area />
+
+  <div class="p-5 sm:p-6 rounded-2xl">
+    <div class="items-center gap-4 grid sm:grid-cols-[1fr_10rem]">
+      <div class="flex flex-col justify-start items-start">
+        <label class="block font-semibold text-primary-dark text-sm" for={`${id}-modal-range`}>
+          {modal.rangeLabel}
+        </label>
+        <input
+          class="mt-4 rounded-full w-full h-3 appearance-none cursor-pointer estimator-range"
+          id={`${id}-modal-range`}
+          type="range"
+          min={range.min}
+          max={range.max}
+          step={range.step}
+          value={range.defaultValue}
+          data-estimator-modal-range
+        />
+      </div>
+      <div>
+        <label class="sr-only" for={`${id}-modal-value`}>{modal.valueLabel}</label>
+        <div class="focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 input-control input-control--pill">
+          <span class="mr-2 text-primary-dark">{currencyPrefix}</span>
+          <input
+            class="flex-1 bg-transparent border-0 outline-none min-w-0 text-primary-dark"
+            id={`${id}-modal-value`}
+            type="number"
+            inputmode="numeric"
+            min={range.min}
+            max={range.max}
+            step={range.step}
+            value={range.defaultValue}
+            data-estimator-modal-value
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <fieldset class="mt-6">
+    <legend class="font-bold text-primary-dark text-sm text-center">{modal.profileLegend}</legend>
+    <div class="flex flex-wrap justify-center gap-2 mt-3">
+      {
+        modal.profiles.map((profile) => (
+          <label class="has-checked:bg-primary px-4 py-2 border border-primary-dark/20 has-checked:border-primary rounded-full font-semibold text-primary-dark has-checked:text-white text-lg transition cursor-pointer">
+            <input class="sr-only" type="radio" name="perfil" value={profile} required />
+            {profile}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div class="gap-4 grid sm:grid-cols-2 mt-6">
+    {
+      modal.fields.map((field) => (
+        <div>
+          <label class="sr-only" for={`${id}-${field.key}`}>{field.label}</label>
+          <input
+            class="mt-0 input-control"
+            id={`${id}-${field.key}`}
+            name={field.name}
+            type={field.type as "text" | "email" | "tel"}
+            inputmode={
+              ("inputmode" in field ? field.inputmode : undefined) as
+                | "tel"
+                | undefined
+            }
+            autocomplete={field.autocomplete}
+            placeholder={field.placeholder}
+            list={"list" in field ? field.list : undefined}
+            pattern={"pattern" in field ? field.pattern : undefined}
+            title={"title" in field ? field.title : undefined}
+            data-estimator-phone={field.key === "phone" ? "" : undefined}
+            required
+          />
+        </div>
+      ))
+    }
+  </div>
+
+  <Button
+    class="disabled:opacity-70 mt-6 font-extrabold text-sm disabled:cursor-wait"
+    block
+    type="submit"
+    data-estimator-submit
+  >
+    {modal.submitLabel}
+  </Button>
+  <p
+    class="hidden mt-4 p-4 rounded-xl font-bold text-sm"
+    data-estimator-status
+    aria-live="polite"
+  >
+  </p>
+</form>

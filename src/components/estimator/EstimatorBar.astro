@@ -1,0 +1,71 @@
+---
+import type { EstimatorContent } from "../../content";
+import Button from "../ui/Button.astro";
+
+interface Props {
+  id: string;
+  content: EstimatorContent;
+  class?: string;
+}
+
+const { id, content, class: className } = Astro.props;
+const { range, bar, currencyPrefix } = content;
+---
+
+<form
+  id={id}
+  class:list={[
+    "rounded-3xl bg-white p-3 mb-0 shadow-soft xl:rounded-full xl:pl-7 xl:py-3 w-full max-w-220",
+    className,
+  ]}
+  data-estimator-bar
+>
+  <div
+    class="items-center gap-4 xl:gap-5 grid xl:grid-cols-[minmax(18rem,1fr)_12rem_auto]"
+  >
+    <div class="min-w-0">
+      <label
+        class="block font-semibold text-primary-dark text-sm"
+        for={`${id}-range`}
+      >
+        {bar.label}
+      </label>
+      <input
+        class="mt-1 rounded-full w-full h-3 appearance-none cursor-pointer estimator-range"
+        id={`${id}-range`}
+        name="range"
+        type="range"
+        min={range.min}
+        max={range.max}
+        step={range.step}
+        value={range.defaultValue}
+        aria-label={bar.rangeLabel}
+      />
+    </div>
+    <div>
+      <label class="sr-only" for={`${id}-value`}>{bar.valueLabel}</label>
+      <div
+        class="focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 input-control input-control--pill"
+      >
+        <span class="mr-2 text-primary-dark">{currencyPrefix}</span>
+        <input
+          class="flex-1 bg-transparent border-0 outline-none min-w-0 text-primary-dark"
+          id={`${id}-value`}
+          name="value"
+          type="number"
+          inputmode="numeric"
+          min={range.min}
+          max={range.max}
+          step={range.step}
+          value={range.defaultValue}
+        />
+      </div>
+    </div>
+    <Button
+      class="font-extrabold text-sm whitespace-nowrap active:scale-[0.98]"
+      type="submit"
+    >
+      {bar.submitLabel}
+    </Button>
+  </div>
+</form>

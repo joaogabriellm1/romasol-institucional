@@ -1,0 +1,26 @@
+---
+/** Marcador de seção ainda não implementada. Remova o <Pendente> de um componente quando ele for implementado. */
+import { fluido } from '@/lib/fluido';
+import type { SecaoFigma } from '@/lib/figma';
+
+interface Props { secao?: SecaoFigma; nome?: string; desktop?: number; mobile?: number; spec?: string }
+const { secao, nome, spec } = Astro.props;
+const hD = secao?.desktop.h ?? Astro.props.desktop ?? 400;
+const hM = secao?.mobile?.h ?? Astro.props.mobile ?? hD;
+const titulo = nome ?? secao?.componente ?? 'Seção';
+const ids = secao ? `desktop ${secao.desktop.id}${secao.mobile ? ` · mobile ${secao.mobile.id}` : ' · sem mobile no Figma'}` : '';
+---
+<section class="pendente" style={`min-height:${fluido(hM, hD)}`} data-figma={secao?.desktop.id}>
+  <p><strong>{titulo}</strong>{secao && <> · Figma “{secao.figma}”</>}</p>
+  {ids && <p>{ids} · {hM}px → {hD}px</p>}
+  {spec && <p>{spec}</p>}
+</section>
+
+<style>
+  .pendente {
+    display: grid; place-content: center; gap: 4px; text-align: center; padding: 24px;
+    font: 500 14px/1.4 var(--fonte-principal); color: var(--cor-azul-marinho);
+    background: repeating-linear-gradient(-45deg, var(--cor-cinza-fundo), var(--cor-cinza-fundo) 12px, var(--cor-branco) 12px, var(--cor-branco) 24px);
+    outline: 1px dashed var(--cor-azul-marinho-42); outline-offset: -1px;
+  }
+</style>

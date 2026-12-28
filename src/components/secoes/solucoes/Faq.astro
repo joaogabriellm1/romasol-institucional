@@ -1,0 +1,82 @@
+---
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+
+const perguntas: { p: string; r: string }[] = [
+  {
+    p: 'Qual é o melhor tipo de sistema para mim?',
+    r: 'Depende do consumo, do local, da estrutura e do que você espera do projeto. A equipe da Romasol avalia essas informações antes de indicar uma solução.',
+  },
+  {
+    p: 'Um sistema on-grid funciona quando falta energia?',
+    r: 'O sistema on-grid convencional é conectado à rede da distribuidora e também deixa de funcionar durante uma interrupção. Para ter energia armazenada, é necessário avaliar uma solução híbrida ou off-grid.',
+  },
+  {
+    p: 'O sistema híbrido mantém todo o imóvel funcionando?',
+    r: 'Isso depende do dimensionamento. O projeto pode ser preparado para manter apenas equipamentos essenciais ou uma quantidade maior de cargas.',
+  },
+  {
+    p: 'A Romasol trabalha com financiamento?',
+    r: 'A Romasol possui instituições financeiras parceiras. As condições e a aprovação dependem da análise de cada instituição.',
+  },
+  {
+    p: 'A Romasol oferece pós-venda?',
+    r: 'Sim. A empresa possui pós-venda interno para orientar e acompanhar os clientes depois da instalação.',
+  },
+  {
+    p: 'A Romasol vende e instala carregadores veiculares?',
+    r: 'Sim. A empresa trabalha com soluções de recarga para residências, empresas e pontos comerciais.',
+  },
+];
+const v = {
+  topo: fluido(39, 81), base: fluido(39.48, 81.86), tFs: fluido(26, 47.79), lTopo: fluido(18, 55),
+  iH: fluido(50, 70.1), iR: fluido(14, 23.4), iGap: fluido(10.94, 21.03), iPl: fluido(22, 37.39), iPr: fluido(18, 37.39),
+  qFs: fluido(15, 21.03), qLh: fluido(20, 28.04), ic: fluido(18, 28.04),
+};
+const estilo = varsCss(v);
+---
+<section class="faq" style={estilo} aria-labelledby="faq-titulo">
+  <div class="faq__conteudo">
+    <h2 id="faq-titulo">Perguntas <strong>Frequentes</strong></h2>
+    <div class="faq__lista">
+      {perguntas.map(({ p, r }) => (
+        <details class="faq__item">
+          <summary>
+            <span>{p}</span>
+            <svg class="faq__mais" viewBox="0 0 28.04 28.04" aria-hidden="true"><path transform="translate(7.01 7.01)" fill="currentColor" d="M7.01 0C7.242 0 7.465 0.092 7.629 0.257C7.794 0.421 7.886 0.644 7.886 0.876L7.886 6.134L13.143 6.134C13.376 6.134 13.599 6.226 13.763 6.39C13.927 6.555 14.02 6.777 14.02 7.01C14.02 7.242 13.927 7.465 13.763 7.629C13.599 7.794 13.376 7.886 13.143 7.886L7.886 7.886L7.886 13.143C7.886 13.376 7.794 13.599 7.629 13.763C7.465 13.927 7.242 14.02 7.01 14.02C6.777 14.02 6.555 13.927 6.39 13.763C6.226 13.599 6.134 13.376 6.134 13.143L6.134 7.886L0.876 7.886C0.644 7.886 0.421 7.794 0.257 7.629C0.092 7.465 0 7.242 0 7.01C0 6.777 0.092 6.555 0.257 6.39C0.421 6.226 0.644 6.134 0.876 6.134L6.134 6.134L6.134 0.876C6.134 0.644 6.226 0.421 6.39 0.257C6.555 0.092 6.777 0 7.01 0Z" /></svg>
+          </summary>
+          <p class="faq__resposta">{r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { padding: var(--topo) 0 var(--base); background: var(--cor-cinza-fundo); color: var(--cor-azul-marinho); }
+  .faq__conteudo { width: calc(100% - 40px); max-width: 560px; margin-inline: auto; } /* mobile: 20px de cada lado */
+  h2 { font: 400 var(--tFs)/1.35 var(--fonte-principal); text-align: center; }
+  h2 strong { font-weight: 900; color: var(--cor-azul); }
+
+  .faq__lista { display: grid; gap: var(--iGap); margin-top: var(--lTopo); }
+  .faq__item { border-radius: var(--iR); background: var(--cor-cinza-borda); color: var(--cor-grafite); }
+  summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: var(--iH); padding: 0 var(--iPr) 0 var(--iPl); cursor: pointer; list-style: none;
+    font: 900 var(--qFs)/var(--qLh) var(--fonte-principal);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; border-radius: var(--iR); }
+  .faq__mais { flex: none; width: var(--ic); height: var(--ic); color: #000; transition: transform .2s ease; }
+  details[open] .faq__mais { transform: rotate(45deg); }
+  .faq__resposta { padding: 0 var(--iPr) calc(var(--iH) * .3) var(--iPl); font: 400 var(--qFs)/1.45 var(--fonte-principal); }
+
+  @media (min-width: 1024px) {
+    .faq__conteudo { width: min(1430px, calc(100% - 2 * var(--margem) - 10px)); max-width: none; }
+    h2 { text-align: left; }
+  }
+  .faq__item { transition: background-color var(--dur-rapida) ease, box-shadow var(--dur) var(--ease-suave); }
+  .faq__item:hover { box-shadow: 0 10px 24px -16px #02085466; }
+  .faq__mais { transition: transform var(--dur) var(--ease-mola); }
+  details[open] .faq__resposta { animation: mov-subir .5s var(--ease-suave) both; }
+</style>

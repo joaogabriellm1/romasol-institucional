@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import ComoFuncionaColunas from '@/components/secoes/compartilhadas/ComoFuncionaColunas.astro';
+import Modelos from '@/components/secoes/produtos/Modelos.astro';
+import CtaFinal from '@/components/secoes/compartilhadas/CtaFinal.astro';
+import { getModelos } from '@/lib/conteudo';
+
+const pagina = 'bicicletas-eletricas';
+const site = Astro.site!;
+const modelos = await getModelos();
+const trilha = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: site.href },
+    { '@type': 'ListItem', position: 2, name: 'Soluções e Produtos', item: new URL('/solucoes-e-produtos/', site).href },
+    { '@type': 'ListItem', position: 3, name: 'Bicicletas Elétricas', item: new URL(Astro.url.pathname, site).href },
+  ],
+};
+const lista = {
+  '@type': 'ItemList',
+  name: 'Modelos de veículos elétricos',
+  itemListElement: modelos.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.data.titulo })),
+};
+---
+<BaseLayout
+  titulo="Bicicletas Elétricas"
+  descricao="Bicicletas e motos elétricas em Uberlândia: conheça os modelos, com velocidade, carga, potência e autonomia, e fale com a Romasol."
+  dadosEstruturados={[trilha, lista]}
+>
+  <HeroPagina variante={pagina} />
+  <ComoFuncionaColunas variante={pagina} />
+  <Modelos variante={pagina} />
+  <CtaFinal variante={pagina} />
+</BaseLayout>

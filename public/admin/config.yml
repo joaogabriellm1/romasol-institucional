@@ -1,0 +1,755 @@
+# Painel de conteúdo da Romasol (Sveltia CMS) — https://sveltiacms.app
+# Os campos espelham src/content.config.ts: ao mudar um, mude o outro.
+
+backend:
+  name: github
+  auth_methods: [token]
+  repo: "criativiarte/romasol-institucional"
+  branch: "main"
+  commit_messages:
+    create: "cms({{collection}}): criar “{{slug}}”"
+    update: "cms({{collection}}): atualizar “{{slug}}”"
+    delete: "cms({{collection}}): remover “{{slug}}”"
+    uploadMedia: "cms(media): enviar “{{path}}”"
+    deleteMedia: "cms(media): remover “{{path}}”"
+
+# URL pública do site (mesma de astro.config.mjs)
+site_url: "https://romasolengenharia.com.br"
+display_url: "https://romasolengenharia.com.br"
+
+app_title: "Painel | Romasol Engenharia"
+
+logo:
+  src: /favicon.png
+  show_in_header: true
+
+# Preview lateral desativado por padrão (ativo apenas no Blog)
+editor:
+  preview: false
+
+# Formatação limpa dos arquivos gerados pelo painel
+output:
+  omit_empty_optional_fields: true
+  json:
+    indent_style: space
+    indent_size: 2
+
+# Imagens enviadas pelo painel ficam em src/assets/blog por padrão (cada coleção define sua própria pasta).
+media_folder: /src/assets/blog
+public_folder: /src/assets/blog
+
+# O painel reduz as fotos antes de enviar ao repositório (lado maior até 2400 px, WebP qualidade 85),
+# normaliza os nomes de arquivo e oculta bancos de imagens externos (o site usa apenas fotos próprias).
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2400
+          height: 2400
+        svg:
+          optimize: true
+  stock_assets: false
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+  maxlength: 80
+  timezone: local
+
+# Organização da barra lateral (sidebar):
+#   1. Blog (Posts do blog + Categorias do blog)
+#   2. Veículos elétricos (Modelos de veículos + Categorias de veículos)
+#   3. Projetos (Projetos realizados + Tipos de projeto)
+#   4. Kits de energia solar (individual)
+#   5. Avaliações de clientes (individual, arquivo único)
+#   Singleton — Configurações do site
+#
+# Convenção de ordem dos campos em todas as coleções:
+#   1. Identificação principal (título / nome)
+#   2. Classificação / vínculo (categoria / tipo / páginas)
+#   3. Conteúdo e dados principais (resumo, descrição, especificações, texto)
+#   4. Mídia e anexos (foto, texto alternativo, PDF, encaixe)
+#   5. Publicação, ordenação e SEO (datas, ordem, visibilidade, rascunho)
+
+collections:
+  # ─────────────────────── 1. BLOG ───────────────────────
+  - name: blog
+    label: Posts do blog
+    label_singular: Post
+    icon: article
+    description: "Artigos e novidades publicados no blog da Romasol."
+    folder: src/content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    duplicate: true
+    slug: "{{titulo}}"
+    identifier_field: titulo
+    editor:
+      preview: true
+    preview_path: "/blog/{{slug}}/"
+    thumbnail: capa
+    summary: "{{titulo}} · {{data | date('DD/MM/YYYY')}}{{rascunho | ternary(' · Rascunho', '')}}"
+    sortable_fields:
+      fields: [data, titulo, categoria]
+      default:
+        field: data
+        direction: descending
+    view_filters:
+      - { label: Publicados, field: rascunho, pattern: false }
+      - { label: Rascunhos, field: rascunho, pattern: true }
+    view_groups:
+      - { label: Categoria, field: categoria }
+      - { label: Status, field: rascunho }
+      - { label: Ano, field: data, pattern: '\d{4}' }
+    bulk_edit:
+      fields: [titulo, categoria, autor, rascunho]
+    fields:
+      # 1. Identificação e classificação
+      - label: Título
+        name: titulo
+        widget: string
+        unique: true
+        maxlength: 120
+        hint: "Até 120 caracteres. No cartão aparecem no máximo 4 linhas."
+      - label: Categoria
+        name: categoria
+        widget: relation
+        collection: categorias_blog
+        value_field: rotulo
+        display_fields: [rotulo]
+        search_fields: [rotulo]
+        dropdown_threshold: 0
+        default: Energia solar
+        hint: "Escolha a categoria do post (cadastre novas em 'Categorias do blog')."
+      # 2. Conteúdo principal
+      - label: Resumo
+        name: resumo
+        widget: text
+        maxlength: 240
+        hint: "Aparece no cartão (até 5 linhas), no Google e ao compartilhar. Ideal: 140 a 200 caracteres."
+      - label: Texto do post
+        name: body
+        widget: markdown
+        editor_components: [image, table, hr]
+        hint: "Use títulos (H2) para dividir o texto em seções."
+      # 3. Mídia
+      - label: Foto de capa
+        name: capa
+        widget: image
+        choose_url: false
+        hint: "Horizontal ou vertical, com pelo menos 1600 px no lado maior. O texto do cartão fica sobre a parte de baixo da foto."
+      - label: Descrição da foto (acessibilidade)
+        name: capaAlt
+        widget: string
+        maxlength: 160
+        hint: "Descreva o que aparece na foto, em uma frase."
+      # 4. Publicação e SEO
+      - label: Data e hora de publicação
+        name: data
+        widget: datetime
+        default: "{{now}}"
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+        time_format: "HH:mm"
+      - label: Data de atualização
+        name: atualizado
+        widget: datetime
+        required: false
+        format: "YYYY-MM-DDTHH:mm:ssZ"
+        hint: "Preencha só quando revisar um post antigo."
+      - label: Autor
+        name: autor
+        widget: string
+        default: Romasol Engenharia
+        required: false
+      - label: Título para o Google (SEO opcional)
+        name: seoTitulo
+        widget: string
+        required: false
+        maxlength: 70
+        hint: "Até 70 caracteres. Se ficar em branco, usa o título do post."
+      - label: Rascunho (não publicar ainda)
+        name: rascunho
+        widget: boolean
+        default: false
+
+  - name: categorias_blog
+    label: Categorias do blog
+    label_singular: Categoria
+    icon: bookmark
+    description: "Categorias usadas para classificar e filtrar os posts do blog. Arraste na lista para reordenar."
+    file: src/content/categorias-blog.json
+    format: json
+    create: true
+    delete: true
+    duplicate: false
+    identifier_field: rotulo
+    preview_path: "/blog/"
+    thumbnail: false
+    summary: "{{rotulo}}"
+    sortable_fields: [rotulo]
+    bulk_edit:
+      fields: [rotulo]
+    fields:
+      - label: ID
+        name: id
+        widget: hidden
+        default: "{{uuid}}"
+      - label: Nome da categoria
+        name: rotulo
+        widget: string
+        unique: true
+        maxlength: 40
+        hint: "Ex.: Energia solar, Armazenamento de energia, Mobilidade elétrica."
+
+  - divider: true
+
+  # ─────────────────────── 2. VEÍCULOS ELÉTRICOS ───────────────────────
+  - name: modelos
+    label: Modelos de veículos
+    label_singular: Modelo
+    icon: two_wheeler
+    description: 'Motos, scooters e bicicletas mostrados em "Modelos" na página Bicicletas Elétricas.'
+    folder: src/content/modelos
+    extension: json
+    format: json
+    create: true
+    delete: true
+    duplicate: true
+    slug: "{{titulo}}"
+    identifier_field: titulo
+    preview_path: "/solucoes-e-produtos/bicicletas-eletricas/"
+    thumbnail: imagem
+    summary: "{{titulo}} · {{potencia}} · {{autonomia}}{{publicado | ternary('', ' · oculto')}}"
+    sortable_fields:
+      fields: [ordem, titulo, categoria]
+      default:
+        field: ordem
+        direction: ascending
+    view_filters:
+      - { label: Visíveis no site, field: publicado, pattern: true }
+      - { label: Ocultos, field: publicado, pattern: false }
+    view_groups:
+      - { label: Aba (categoria), field: categoria }
+      - { label: Visibilidade, field: publicado }
+    reorder:
+      key: ordem
+    bulk_edit:
+      fields:
+        [
+          titulo,
+          categoria,
+          etiqueta,
+          velocidade,
+          carga,
+          potencia,
+          autonomia,
+          ordem,
+          publicado,
+        ]
+    media_folder: /src/assets/modelos
+    public_folder: /src/assets/modelos
+    fields:
+      # 1. Identificação e classificação
+      - label: Nome do modelo
+        name: titulo
+        widget: string
+        unique: true
+        maxlength: 60
+        hint: "Ex.: SK1 (Pré-Venda)."
+      - label: Aba (categoria)
+        name: categoria
+        widget: relation
+        collection: categorias_modelos
+        value_field: rotulo
+        display_fields: [rotulo]
+        search_fields: [rotulo]
+        dropdown_threshold: 0
+        default: "Motos | Linha Horwin"
+        hint: "Escolha em qual aba este modelo aparece (cadastre novas abas em 'Categorias de veículos')."
+      - label: Etiqueta sobre a foto
+        name: etiqueta
+        widget: string
+        default: Elétrico
+        maxlength: 14
+      # 2. Especificações técnicas
+      - label: Velocidade máxima
+        name: velocidade
+        widget: string
+        maxlength: 14
+        hint: "Ex.: 45km/h"
+      - label: Carga máxima
+        name: carga
+        widget: string
+        maxlength: 14
+        hint: "Ex.: 270kg"
+      - label: Potência
+        name: potencia
+        widget: string
+        maxlength: 10
+        hint: "Ex.: 3.000W"
+      - label: Autonomia
+        name: autonomia
+        widget: string
+        maxlength: 10
+        hint: "Ex.: 96km"
+      # 3. Mídia e documentos
+      - label: Foto do modelo
+        name: imagem
+        widget: image
+        choose_url: false
+        hint: "Foto do veículo, de preferência com fundo claro. Aparece inteira, na proporção original (horizontal fica melhor)."
+      - label: Descrição da foto (acessibilidade)
+        name: imagemAlt
+        widget: string
+        maxlength: 160
+        hint: "Ex.: Moto elétrica SK1 branca, vista de lado."
+      - label: Ficha técnica (PDF)
+        name: ficha
+        widget: file
+        required: false
+        choose_url: false
+        accept: ".pdf,application/pdf"
+        media_folder: /public/arquivos/modelos
+        public_folder: /arquivos/modelos
+        hint: 'Opcional. Quando preenchido, "Downloads" vira um link para baixar o PDF.'
+      # 4. Exibição e publicação
+      - label: Ordem de exibição
+        name: ordem
+        widget: number
+        value_type: int
+        min: 0
+        default: 0
+        hint: "Menor aparece primeiro (ou reordene arrastando na lista)."
+      - label: Mostrar no site
+        name: publicado
+        widget: boolean
+        default: true
+
+  - name: categorias_modelos
+    label: Categorias de veículos
+    label_singular: Categoria
+    icon: category
+    description: 'Abas exibidas em "Modelos" na página Bicicletas Elétricas (a aba "Todos" é adicionada automaticamente no final). Arraste na lista para reordenar.'
+    file: src/content/categorias-modelos.json
+    format: json
+    create: true
+    delete: true
+    duplicate: false
+    identifier_field: rotulo
+    preview_path: "/solucoes-e-produtos/bicicletas-eletricas/"
+    thumbnail: false
+    summary: "{{rotulo}}{{publicado | ternary('', ' · oculta')}}"
+    sortable_fields: [rotulo]
+    bulk_edit:
+      fields: [rotulo, publicado]
+    fields:
+      - label: ID
+        name: id
+        widget: hidden
+        default: "{{uuid}}"
+      - label: Nome da aba
+        name: rotulo
+        widget: string
+        unique: true
+        maxlength: 40
+        hint: "Ex.: Motos | Linha Horwin, Scooter, Bicicletas."
+      - label: Mostrar no site
+        name: publicado
+        widget: boolean
+        default: true
+
+  - divider: true
+
+  # ─────────────────────── 3. PROJETOS ───────────────────────
+  - name: projetos
+    label: Projetos realizados
+    label_singular: Projeto
+    icon: photo_library
+    description: "Galeria mostrada na página Projetos (todos) e na página inicial (os 4 primeiros)."
+    folder: src/content/projetos
+    extension: json
+    format: json
+    create: true
+    delete: true
+    duplicate: true
+    slug: "{{nome}}"
+    identifier_field: nome
+    preview_path: "/projetos/"
+    thumbnail: imagem
+    summary: "{{nome}} · {{tipo}} · {{potencia}}{{publicado | ternary('', ' · oculto')}}"
+    sortable_fields:
+      fields: [ordem, nome, tipo]
+      default:
+        field: ordem
+        direction: ascending
+    view_filters:
+      - { label: Visíveis no site, field: publicado, pattern: true }
+      - { label: Ocultos, field: publicado, pattern: false }
+    view_groups:
+      - { label: Tipo, field: tipo }
+      - { label: Visibilidade, field: publicado }
+    reorder:
+      key: ordem
+    bulk_edit:
+      fields: [nome, tipo, potencia, ordem, publicado]
+    media_folder: /src/assets/projetos
+    public_folder: /src/assets/projetos
+    fields:
+      # 1. Identificação e classificação
+      - label: Nome do cliente / projeto
+        name: nome
+        widget: string
+        unique: true
+        maxlength: 60
+        hint: "Ex.: Supermercado Tigrão."
+      - label: Tipo de instalação
+        name: tipo
+        widget: relation
+        collection: tipos_projetos
+        value_field: rotulo
+        display_fields: [rotulo]
+        search_fields: [rotulo]
+        dropdown_threshold: 0
+        default: Rural
+        hint: "Etiqueta exibida no canto superior esquerdo (cadastre novos tipos em 'Tipos de projeto')."
+      # 2. Dados principais
+      - label: Potência instalada
+        name: potencia
+        widget: string
+        maxlength: 30
+        hint: "Ex.: 27,82 kWp"
+      # 3. Mídia
+      - label: Foto do projeto
+        name: imagem
+        widget: image
+        choose_url: false
+        hint: "Foto horizontal da instalação concluída."
+      - label: Descrição da foto (acessibilidade)
+        name: imagemAlt
+        widget: string
+        required: false
+        default: ""
+        maxlength: 160
+        hint: "Ex.: Usina solar instalada no Supermercado Tigrão."
+      - label: Encaixe da foto no celular
+        name: ajusteMobile
+        widget: select
+        dropdown_threshold: 0
+        default: cover
+        options:
+          - {
+              label: "Preencher mantendo proporção (recomendado)",
+              value: cover,
+            }
+          - { label: "Esticar para caber", value: fill }
+      # 4. Exibição e publicação
+      - label: Ordem de exibição
+        name: ordem
+        widget: number
+        value_type: int
+        min: 0
+        default: 0
+        hint: "Menor aparece primeiro (você também pode reordenar arrastando na lista). Os 4 primeiros aparecem na Home."
+      - label: Mostrar no site
+        name: publicado
+        widget: boolean
+        default: true
+
+  - name: tipos_projetos
+    label: Tipos de projeto
+    label_singular: Tipo
+    icon: label
+    description: "Etiquetas de tipo de instalação exibidas nos cartões de projetos (Rural, Empresarial, Residencial...). Arraste na lista para reordenar."
+    file: src/content/tipos-projetos.json
+    format: json
+    create: true
+    delete: true
+    duplicate: false
+    identifier_field: rotulo
+    preview_path: "/projetos/"
+    thumbnail: false
+    summary: "{{rotulo}}"
+    sortable_fields: [rotulo]
+    bulk_edit:
+      fields: [rotulo]
+    fields:
+      - label: ID
+        name: id
+        widget: hidden
+        default: "{{uuid}}"
+      - label: Nome do tipo
+        name: rotulo
+        widget: string
+        unique: true
+        maxlength: 30
+        hint: "Ex.: Rural, Empresarial, Residencial, Industrial."
+
+  - divider: true
+
+  # ─────────────────────── 4. KITS DE ENERGIA SOLAR ───────────────────────
+  - name: kits
+    label: Kits de energia solar
+    label_singular: Kit
+    icon: solar_power
+    description: "Modelos de kit mostrados nas páginas de produto. Cada kit pode aparecer em uma ou mais páginas."
+    folder: src/content/kits
+    extension: json
+    format: json
+    create: true
+    delete: true
+    duplicate: true
+    slug: "{{titulo}}"
+    identifier_field: titulo
+    preview_path: "/solucoes-e-produtos/kits-para-energia-solar/"
+    thumbnail: imagem
+    summary: "{{titulo}}{{publicado | ternary('', ' · oculto')}}"
+    sortable_fields:
+      fields: [ordem, titulo]
+      default:
+        field: ordem
+        direction: ascending
+    view_filters:
+      - { label: Visíveis no site, field: publicado, pattern: true }
+      - { label: Ocultos, field: publicado, pattern: false }
+      - {
+          label: "Página: Kits Solar",
+          field: paginas,
+          pattern: "kits-para-energia-solar",
+        }
+      - {
+          label: "Página: Sistema Híbrido",
+          field: paginas,
+          pattern: "sistema-solar-hibrido",
+        }
+      - {
+          label: "Página: Sistema Off-Grid",
+          field: paginas,
+          pattern: "sistema-solar-off-grid",
+        }
+    view_groups:
+      - { label: Visibilidade, field: publicado }
+    reorder:
+      key: ordem
+    bulk_edit:
+      fields: [titulo, ordem, publicado]
+    media_folder: /src/assets/kits
+    public_folder: /src/assets/kits
+    fields:
+      # 1. Identificação e páginas vinculadas
+      - label: Título
+        name: titulo
+        widget: string
+        unique: true
+        maxlength: 80
+      - label: Páginas onde aparece
+        name: paginas
+        widget: select
+        multiple: true
+        min: 1
+        default: [kits-para-energia-solar]
+        options:
+          - { label: Kits para Energia Solar, value: kits-para-energia-solar }
+          - { label: Sistema Solar Híbrido, value: sistema-solar-hibrido }
+          - { label: Sistema Solar Off-Grid, value: sistema-solar-off-grid }
+      # 2. Conteúdo principal
+      - label: Descrição
+        name: descricao
+        widget: text
+        maxlength: 400
+        hint: "Quebras de linha são mantidas."
+      # 3. Mídia
+      - label: Foto do kit
+        name: imagem
+        widget: image
+        choose_url: false
+        hint: "Aparece num quadro horizontal (3 × 2) e é recortada para preencher; deixe o kit centralizado."
+      - label: Descrição da foto (acessibilidade)
+        name: imagemAlt
+        widget: string
+        maxlength: 160
+        hint: "Ex.: Kit com 10 painéis solares, inversor e estruturas."
+      # 4. Exibição e publicação
+      - label: Ordem de exibição
+        name: ordem
+        widget: number
+        value_type: int
+        min: 0
+        default: 0
+        hint: "Menor aparece primeiro (ou reordene arrastando na lista)."
+      - label: Mostrar no site
+        name: publicado
+        widget: boolean
+        default: true
+
+  - divider: true
+
+  # ─────────────────────── 5. AVALIAÇÕES DE CLIENTES ───────────────────────
+  - name: avaliacoes
+    label: Avaliações de clientes
+    label_singular: Avaliação
+    icon: reviews
+    description: "Depoimentos de clientes do Google exibidos no carrossel da Home e da página Projetos. Arraste na lista para reordenar."
+    file: src/content/avaliacoes.json
+    format: json
+    create: true
+    delete: true
+    duplicate: false
+    identifier_field: nome
+    preview_path: "/projetos/"
+    thumbnail: foto
+    summary: "{{nome}} · {{info}}{{publicado | ternary('', ' · oculta')}}"
+    sortable_fields: [nome]
+    view_filters:
+      - { label: Visíveis no site, field: publicado, pattern: true }
+      - { label: Ocultas, field: publicado, pattern: false }
+      - { label: Local Guides, field: info, pattern: "Local Guide" }
+    view_groups:
+      - { label: Visibilidade, field: publicado }
+    bulk_edit:
+      fields: [nome, info, publicado]
+    media_folder: /src/assets/depoimentos
+    public_folder: /src/assets/depoimentos
+    fields:
+      # 1. Identificação do cliente
+      - label: ID
+        name: id
+        widget: hidden
+        default: "{{uuid}}"
+      - label: Nome do cliente
+        name: nome
+        widget: string
+        maxlength: 100
+      - label: Subtítulo do perfil (Google)
+        name: info
+        widget: string
+        default: "1 avaliação"
+        maxlength: 80
+        hint: "Ex.: Local Guide · 7 avaliações · 2 fotos"
+      # 2. Conteúdo principal
+      - label: Depoimento
+        name: texto
+        widget: text
+        maxlength: 600
+        hint: "Texto da avaliação deixada pelo cliente. O tamanho da letra no cartão se ajusta automaticamente."
+      # 3. Mídia
+      - label: Foto do cliente
+        name: foto
+        widget: image
+        choose_url: false
+        hint: "Foto de perfil do cliente (aparece num círculo 40×40 px)."
+      # 4. Exibição e publicação
+      - label: Mostrar no site
+        name: publicado
+        widget: boolean
+        default: true
+
+singletons:
+  # ─────────────────────────────── CONFIGURAÇÕES ───────────────────────────────
+  - name: configuracoes
+    label: Configurações do site
+    icon: tune
+    file: src/content/configuracoes.json
+    format: json
+    preview_path: "/contato/"
+    fields:
+      # 1. Canais diretos de atendimento
+      - label: WhatsApp
+        name: whatsapp
+        widget: object
+        summary: "{{fields.numero}}"
+        fields:
+          - label: Número (só números, com 55 e DDD)
+            name: numero
+            widget: string
+            before_input: "wa.me/"
+            maxlength: 13
+            hint: "Ex.: 5534997783777. Aparece no botão flutuante, na página Sobre e nos botões de orçamento."
+            pattern:
+              [
+                '^\d{12,13}$',
+                "Use só números: 55 + DDD + número (12 ou 13 dígitos).",
+              ]
+          - label: Mensagem inicial automática
+            name: mensagem
+            widget: string
+            required: false
+            maxlength: 200
+            hint: "Texto que já vem preenchido quando o cliente abre a conversa no WhatsApp."
+      - label: Telefone fixo
+        name: telefone
+        widget: string
+        maxlength: 20
+        hint: "Como deve aparecer no site. Ex.: (34) 3227-3777"
+      - label: E-mail de contato
+        name: email
+        widget: string
+        type: email
+        required: false
+      # 2. Localização física
+      - label: Endereço
+        name: endereco
+        widget: object
+        summary: "{{fields.logradouro}}, {{fields.bairro}} — {{fields.cidade}}/{{fields.uf}}"
+        fields:
+          - { label: Rua e número, name: logradouro, widget: string }
+          - { label: Bairro, name: bairro, widget: string }
+          - { label: Cidade, name: cidade, widget: string }
+          - label: UF
+            name: uf
+            widget: string
+            maxlength: 2
+            pattern: ["^[A-Z]{2}$", "Duas letras maiúsculas. Ex.: MG"]
+          - label: CEP
+            name: cep
+            widget: string
+            maxlength: 9
+            hint: "Ex.: 38408-188"
+          - label: Link do Google Maps
+            name: mapa
+            widget: string
+            type: url
+            required: false
+            use_emoji_autocomplete: false
+      # 3. Presença digital e SEO
+      - label: Redes sociais
+        name: redes
+        widget: object
+        hint: "Endereços completos (https://…). Sem endereço, o ícone permanece visível mas sem link."
+        fields:
+          - label: Instagram
+            name: instagram
+            widget: string
+            type: url
+            required: false
+            use_emoji_autocomplete: false
+          - label: LinkedIn
+            name: linkedin
+            widget: string
+            type: url
+            required: false
+            use_emoji_autocomplete: false
+          - label: YouTube
+            name: youtube
+            widget: string
+            type: url
+            required: false
+            use_emoji_autocomplete: false
+          - label: Facebook
+            name: facebook
+            widget: string
+            type: url
+            required: false
+            use_emoji_autocomplete: false
+      - label: Descrição padrão do site (Google / SEO)
+        name: descricao
+        widget: text
+        maxlength: 160
+        hint: "Usada nas páginas que não têm descrição própria. Ideal: até 160 caracteres."

@@ -1,0 +1,12 @@
+{
+  "imagem": "/src/assets/kits/kit-fotovoltaico-exemplo.jpg",
+  "imagemAlt": "Kit 12 Placas",
+  "titulo": "Kit 12 Placas",
+  "descricao": "Kit com 12 placas solares e 3 microinversores",
+  "paginas": [
+    "kits-para-energia-solar",
+    "sistema-solar-hibrido"
+  ],
+  "ordem": 2,
+  "publicado": true
+}

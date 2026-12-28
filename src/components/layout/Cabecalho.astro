@@ -1,0 +1,239 @@
+---
+/**
+ * Cabeçalho, sobreposto ao hero. O tema claro também é o estado ao rolar (cabeçalho fixo no topo).
+ * Use `tema="claro"` em páginas cujo topo é claro (via BaseLayout, prop `cabecalho`).
+ */
+import Imagem from '@/components/ui/Imagem.astro';
+import Icone from '@/components/ui/Icone.astro';
+import { MENU as links, INDIQUE_URL } from '@/config/site';
+import { getConfiguracoes } from '@/lib/conteudo';
+import logoBranco from '@/assets/imagens/logos/romasol-horizontal-branco.png';
+import logoMarinho from '@/assets/imagens/logos/romasol-horizontal-marinho.png';
+
+interface Props { tema?: 'escuro' | 'claro' }
+const { tema = 'escuro' } = Astro.props;
+
+const { redes: urls } = await getConfiguracoes();
+const redes = [
+  { nome: 'Instagram', icone: 'mdi--instagram', href: urls.instagram, i: [21.52, 21.52] },
+  { nome: 'LinkedIn', icone: 'ri--linkedin-fill', href: urls.linkedin, i: [20.5, 19.36] },
+  { nome: 'YouTube', icone: 'mdi--youtube', href: urls.youtube, i: [21.52, 15.06] },
+  { nome: 'Facebook', icone: 'brandico--facebook', href: urls.facebook, i: [10, 20.67] },
+];
+const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
+const naSecao = (href: string) => (href === '/' ? atual === '/' : atual === href || atual.startsWith(`${href}/`));
+---
+<header class:list={['cab', { 'cab--claro': tema === 'claro' }]} data-cabecalho>
+  <div class="cab__barra">
+    <a class="cab__logo" href="/" aria-label="Romasol Engenharia, página inicial">
+      <Imagem class="cab__logo-branco" src={logoBranco} alt="" widths={[160, 320, 540]} sizes="(min-width: 1280px) min(268.5px, 13.984375vw), min(147.3px, 30.6875vw)" loading="eager" quality={90} />
+      <Imagem class="cab__logo-marinho" src={logoMarinho} alt="" widths={[160, 320, 540]} sizes="(min-width: 1280px) min(268.5px, 13.984375vw), min(147.3px, 30.6875vw)" loading="eager" quality={90} />
+    </a>
+    <span class="cab__divisor cab__divisor--1" aria-hidden="true"></span>
+    <nav class="cab__nav" aria-label="Principal">
+      <ul>
+        {links.map((l) => l.href === '/contato'
+          ? (
+            <li class="cab__drop">
+              <a class="cab__link" href={l.href} aria-haspopup="true" aria-current={naSecao(l.href) ? 'page' : undefined}>{l.texto}<span class="cab__seta" aria-hidden="true"></span></a>
+              <ul class="cab__sub">
+                <li><a href="/trabalhe-conosco" aria-current={naSecao('/trabalhe-conosco') ? 'page' : undefined}>Trabalhe Conosco</a></li>
+              </ul>
+            </li>
+          )
+          : <li><a class="cab__link" href={l.href} aria-current={naSecao(l.href) ? 'page' : undefined}>{l.texto}</a></li>)}
+        <li><a class="cab__indique" href={INDIQUE_URL} target="_blank" rel="noopener">Indique e Ganhe</a></li>
+      </ul>
+    </nav>
+    <span class="cab__divisor cab__divisor--2" aria-hidden="true"></span>
+    <ul class="cab__redes">
+      {redes.map((r) => (
+        <li>
+          {r.href
+            ? <a class="cab__rede" href={r.href} target="_blank" rel="noopener" aria-label={`${r.nome} da Romasol`}><Icone name={r.icone} glifo={[`calc(${r.i[0]} * var(--s))`, `calc(${r.i[1]} * var(--s))`]} /></a>
+            : <span class="cab__rede" aria-hidden="true"><Icone name={r.icone} glifo={[`calc(${r.i[0]} * var(--s))`, `calc(${r.i[1]} * var(--s))`]} /></span>}
+        </li>
+      ))}
+    </ul>
+    <button class="cab__menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile" data-menu-abrir>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="menu" id="menu-mobile" hidden data-menu>
+    <button class="menu__fechar" type="button" aria-label="Fechar menu" data-menu-fechar>×</button>
+    <ul class="menu__lista">
+      {links.map((l) => <li><a href={l.href} aria-current={naSecao(l.href) ? 'page' : undefined}>{l.texto}</a></li>)}
+      <li class="menu__sub"><a href="/trabalhe-conosco" aria-current={naSecao('/trabalhe-conosco') ? 'page' : undefined}>Trabalhe Conosco</a></li>
+      <li><a class="menu__indique" href={INDIQUE_URL} target="_blank" rel="noopener">Indique e Ganhe</a></li>
+    </ul>
+    <ul class="menu__redes">
+      {redes.filter((r) => r.href).map((r) => <li><a href={r.href} target="_blank" rel="noopener" aria-label={`${r.nome} da Romasol`}><Icone name={r.icone} glifo={[`${r.i[0]}px`, `${r.i[1]}px`]} /></a></li>)}
+    </ul>
+  </div>
+</header>
+
+<script>
+  const cab = document.querySelector<HTMLElement>('[data-cabecalho]')!;
+  // a altura da barra é lida só no início e ao redimensionar (ler offsetHeight a cada rolagem força recálculo de layout)
+  let altura = 0;
+  const medir = () => { altura = cab.querySelector<HTMLElement>('.cab__barra')!.offsetHeight; };
+  let pendente = false;
+  const atualizar = () => {
+    if (pendente) return;
+    pendente = true;
+    requestAnimationFrame(() => { cab.classList.toggle('cab--rolado', window.scrollY > altura); pendente = false; });
+  };
+  medir();
+  addEventListener('resize', () => { medir(); atualizar(); }, { passive: true });
+  addEventListener('scroll', atualizar, { passive: true });
+  atualizar();
+
+  const menu = cab.querySelector<HTMLElement>('[data-menu]')!;
+  const abrir = cab.querySelector<HTMLButtonElement>('[data-menu-abrir]')!;
+  const fechar = cab.querySelector<HTMLButtonElement>('[data-menu-fechar]')!;
+  const definir = (aberto: boolean) => {
+    menu.hidden = !aberto; cab.classList.toggle('cab--menu-aberto', aberto); abrir.setAttribute('aria-expanded', String(aberto));
+    document.documentElement.style.overflow = aberto ? 'hidden' : '';
+    (aberto ? fechar : abrir).focus();
+  };
+  abrir.addEventListener('click', () => definir(true));
+  fechar.addEventListener('click', () => definir(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) definir(false); });
+</script>
+
+<style>
+  .cab {
+    --s: min(1px, 0.0520833vw);
+    --fundo: transparent; --link: var(--cor-branco); --divisor: var(--cor-divisor); --menu: var(--cor-branco);
+    --rede-fundo: var(--cor-branco); --rede-icone: var(--cor-azul-marinho);
+    position: absolute; inset: 0 0 auto; z-index: 40; background: var(--fundo);
+  }
+  /* menu aberto fica acima do botão do WhatsApp. Sem animação/transform no cabeçalho: um transform vira o
+     bloco de contenção do .menu (position: fixed) e o prende aos 90px do cabeçalho fixo */
+  .cab.cab--menu-aberto { z-index: 70; animation: none; transform: none; }
+
+  /* tema claro (também o estado ao rolar) */
+  .cab--claro, .cab--rolado {
+    --fundo: var(--cor-branco); --link: var(--cor-azul-marinho); --menu: var(--cor-azul-marinho);
+    --rede-fundo: var(--cor-azul-marinho); --rede-icone: var(--cor-branco);
+  }
+  .cab--rolado { position: fixed; box-shadow: 0 4px 20px 0 #00000014; animation: descer .25s ease both; } /* sombra: não está no SVG; separa o cabeçalho fixo do conteúdo */
+  @keyframes descer { from { transform: translateY(-100%); } to { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .cab--rolado { animation: none; } }
+
+  ul { list-style: none; padding: 0; }
+
+  .cab__barra { --m: min(1px, calc(100vw / 480)); /* mobile desenhado em 480px: escala abaixo disso */
+    position: relative; display: flex; align-items: center; height: calc(90 * var(--m)); padding: 0 calc(70 * var(--m)) 0 calc(51.35 * var(--m)); }
+  .cab__logo { position: relative; display: block; flex-shrink: 0; width: calc(147.3 * var(--m)); margin-top: calc(2 * var(--m)); }
+  .cab__logo :global(img) { width: 100%; height: auto; }
+  .cab__logo-marinho { position: absolute; inset: 0; opacity: 0; }
+  .cab--claro .cab__logo-branco, .cab--rolado .cab__logo-branco { opacity: 0; }
+  .cab--claro .cab__logo-marinho, .cab--rolado .cab__logo-marinho { opacity: 1; }
+  .cab__divisor { display: block; width: 1px; height: calc(46 * var(--m)); background: var(--divisor); }
+  .cab__divisor--1 { position: absolute; left: calc(50% - 0.5px); top: calc(22 * var(--m)); } /* x 239 de 480 no Figma */
+  .cab__divisor--2, .cab__nav, .cab__redes { display: none; }
+  .cab__menu { display: grid; gap: calc(5.91 * var(--m)); flex-shrink: 0; margin-left: auto; width: calc(31 * var(--m)); color: var(--menu); }
+  .cab__menu span { display: block; height: max(2px, calc(2.95 * var(--m))); background: currentColor; }
+
+  .menu { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 40px; padding: 90px 51px 40px; background: var(--cor-azul-marinho); color: var(--cor-branco); overflow-y: auto; }
+  .menu[hidden] { display: none; }
+  .menu__fechar { position: absolute; top: 18px; right: 60px; font: 400 44px/1 var(--fonte-principal); color: var(--cor-branco); }
+  .menu__lista { display: grid; gap: 18px; font: 700 24px/1.2 var(--fonte-principal); }
+  .menu__lista a[aria-current] { color: var(--cor-azul); }
+  .menu__sub { margin-top: -8px; padding-left: 20px; font-size: 18px; font-weight: 500; }
+  .menu__indique { display: inline-block; margin-top: 8px; padding: 10px 24px; border-radius: var(--raio-pill); background: var(--cor-branco); color: var(--cor-azul-marinho); font-weight: 900; font-size: 18px; }
+  .menu__redes { display: flex; gap: 12px; }
+  .menu__redes a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--cor-branco); color: var(--cor-azul-marinho); }
+
+  @media (min-width: 1280px) {
+    .cab__barra { height: calc(130 * var(--s)); max-width: 1920px; margin-inline: auto; padding: 0 0 0 calc(244.75 * var(--s)); align-items: flex-start; }
+    .cab__logo { width: calc(268.5 * var(--s)); margin-top: calc(21.75 * var(--s)); }
+    .cab__divisor { width: calc(1.08 * var(--s)); height: calc(76.38 * var(--s)); margin-top: calc(27 * var(--s)); }
+    .cab__divisor--1 { position: static; margin-left: calc(37.75 * var(--s)); }
+    .cab__divisor--2 { display: block; margin-left: calc(5.7 * var(--s)); }
+    .cab__nav { display: block; margin: calc(36.5 * var(--s)) 0 0 calc(20.92 * var(--s)); }
+    .cab__nav > ul { display: flex; align-items: center; gap: calc(38.05 * var(--s)); padding: calc(9.48 * var(--s)); height: calc(57.97 * var(--s)); width: calc(880.3 * var(--s)); }
+    .cab__link, .cab__indique {
+      font-family: var(--fonte-principal); font-size: calc(18.7 * var(--s)); line-height: calc(20.87 * var(--s));
+      letter-spacing: -0.02em; white-space: nowrap;
+    }
+    .cab__link { font-weight: 700; color: var(--link); transition: opacity .2s; }
+    .cab__link:hover { opacity: .75; }
+    .cab__indique {
+      display: grid; place-items: center; width: calc(190 * var(--s)); height: calc(39 * var(--s));
+      border-radius: var(--raio-pill); background: var(--cor-branco); color: var(--cor-azul-marinho); font-weight: 900;
+    }
+    .cab--claro .cab__indique, .cab--rolado .cab__indique { background: var(--cor-azul-marinho); color: var(--cor-branco); }
+    .cab__drop { position: relative; }
+    .cab__seta {
+      display: inline-block; width: calc(6 * var(--s)); height: calc(6 * var(--s)); margin: 0 0 calc(3 * var(--s)) calc(9 * var(--s));
+      border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; vertical-align: middle;
+      transition: rotate var(--dur) var(--ease-suave), translate var(--dur) var(--ease-suave);
+    }
+    .cab__drop:hover .cab__seta, .cab__drop:focus-within .cab__seta { rotate: 225deg; translate: 0 calc(3 * var(--s)); }
+    .cab__sub {
+      position: absolute; top: 100%; left: 50%; padding-top: calc(18 * var(--s)); /* faixa invisível: o mouse não perde o hover no caminho */
+      opacity: 0; visibility: hidden; translate: -50% calc(-8 * var(--s));
+      transition: opacity var(--dur-rapida) ease, translate var(--dur) var(--ease-suave), visibility 0s linear var(--dur-rapida);
+    }
+    .cab__drop:hover .cab__sub, .cab__drop:focus-within .cab__sub {
+      opacity: 1; visibility: visible; translate: -50% 0; transition-delay: 0s;
+    }
+    .cab__sub li {
+      position: relative; padding: calc(6 * var(--s)); border-radius: calc(14 * var(--s));
+      background: var(--cor-branco); box-shadow: 0 18px 40px -12px #02085440, 0 0 0 1px #0208540F;
+    }
+    .cab__sub li::before { /* setinha apontando para o Contato */
+      content: ''; position: absolute; top: calc(-5 * var(--s)); left: 50%; width: calc(12 * var(--s)); height: calc(12 * var(--s));
+      background: var(--cor-branco); translate: -50% 0; rotate: 45deg; border-radius: 2px;
+    }
+    .cab__sub a {
+      position: relative; display: block; padding: calc(11 * var(--s)) calc(20 * var(--s)); border-radius: calc(10 * var(--s));
+      color: var(--cor-azul-marinho); font: 700 calc(16.5 * var(--s)) / 1.2 var(--fonte-principal); letter-spacing: -0.02em; white-space: nowrap;
+      transition: background-color var(--dur-rapida) ease, color var(--dur-rapida) ease;
+    }
+    .cab__sub a { text-decoration: underline 2px transparent; text-underline-offset: 4px; transition: text-decoration-color var(--dur-rapida) ease; }
+    .cab__sub a:hover, .cab__sub a:focus-visible, .cab__sub a[aria-current] { text-decoration-color: currentColor; }
+    .cab__redes { display: flex; gap: calc(11.84 * var(--s)); margin: calc(45 * var(--s)) 0 0 calc(22 * var(--s)); }
+    .cab__rede {
+      display: grid; place-items: center; width: calc(39.8 * var(--s)); height: calc(39.8 * var(--s));
+      border-radius: 50%; background: var(--rede-fundo); color: var(--rede-icone);
+    }
+    .cab__menu { display: none; }
+
+    .cab--claro .cab__barra, .cab--rolado .cab__barra { padding-right: calc(243 * var(--s)); }
+    .cab--claro .cab__nav, .cab--rolado .cab__nav { margin: calc(38.5 * var(--s)) 0 0 calc(28.8 * var(--s)); }
+    .cab--claro .cab__nav > ul, .cab--rolado .cab__nav > ul { width: auto; gap: calc(39 * var(--s)); }
+    .cab--claro .cab__divisor--2, .cab--rolado .cab__divisor--2 { margin-left: auto; }
+    .cab--claro .cab__redes, .cab--rolado .cab__redes { margin-left: calc(32.92 * var(--s)); }
+  }
+  .cab__link { position: relative; }
+  .cab__link::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; border-radius: 2px;
+    background: currentColor; scale: 0 1; transform-origin: left center; transition: scale var(--dur) var(--ease-suave);
+  }
+  .cab__link:hover { opacity: 1; }
+  .cab__link:hover::after { scale: 1 1; }
+  .cab__indique { transition: translate var(--dur) var(--ease-mola), background-color var(--dur-rapida) ease, color var(--dur-rapida) ease, box-shadow var(--dur) var(--ease-suave); }
+  .cab__indique:hover { translate: 0 -2px; background: var(--cor-azul); color: var(--cor-branco); box-shadow: 0 10px 22px -10px #0048FECC; }
+  .cab__rede, .menu__redes a { transition: translate var(--dur) var(--ease-mola), scale var(--dur) var(--ease-mola), background-color var(--dur-rapida) ease, color var(--dur-rapida) ease, box-shadow var(--dur) var(--ease-suave); }
+  .cab__rede:hover, .menu__redes a:hover { translate: 0 -3px; scale: 1.1; background: var(--cor-azul); color: var(--cor-branco); box-shadow: 0 10px 20px -8px #0048FEB3; }
+  .cab__rede :global(.icone), .menu__redes a :global(.icone) { transition: rotate var(--dur) var(--ease-mola); }
+  .cab__rede:hover :global(.icone), .menu__redes a:hover :global(.icone) { rotate: -8deg; }
+  .cab__menu span { transition: background-color var(--dur-rapida) ease, translate var(--dur) var(--ease-mola); }
+  .cab__menu:hover span:nth-child(1) { translate: 0 -2px; }
+  .cab__menu:hover span:nth-child(3) { translate: 0 2px; }
+  .menu:not([hidden]) { animation: mov-surgir .35s ease both; }
+  .menu:not([hidden]) .menu__lista li, .menu:not([hidden]) .menu__redes { animation: mov-subir .7s var(--ease-suave) both; }
+  .menu__lista li:nth-child(1) { animation-delay: .05s; } .menu__lista li:nth-child(2) { animation-delay: .1s; }
+  .menu__lista li:nth-child(3) { animation-delay: .15s; } .menu__lista li:nth-child(4) { animation-delay: .2s; }
+  .menu__lista li:nth-child(5) { animation-delay: .25s; } .menu__lista li:nth-child(6) { animation-delay: .3s; }
+  .menu__lista li:nth-child(7) { animation-delay: .35s; } .menu__lista li:nth-child(8) { animation-delay: .4s; }
+  .menu:not([hidden]) .menu__redes { animation-delay: .45s; }
+  .menu__lista a { display: inline-block; transition: translate var(--dur) var(--ease-suave), color var(--dur-rapida) ease; }
+  .menu__lista a:hover { translate: 6px 0; color: var(--cor-azul); }
+  .menu__fechar { transition: rotate var(--dur) var(--ease-mola); }
+  .menu__fechar:hover { rotate: 90deg; }
+</style>

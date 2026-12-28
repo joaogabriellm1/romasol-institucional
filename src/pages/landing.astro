@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroLanding from '@/components/secoes/landing/HeroLanding.astro';
+import Secao from '@/components/secoes/landing/Secao.astro';
+import Diferenciais from '@/components/secoes/landing/Diferenciais.astro';
+import Pendente from '@/components/ui/Pendente.astro';
+import FormularioLanding from '@/components/secoes/landing/FormularioLanding.astro';
+import CtaLanding from '@/components/secoes/landing/CtaLanding.astro';
+import dados from '@/data/paginas.json';
+
+const { secoes } = dados.paginas.find((p) => p.rota === '/landing')!;
+---
+<BaseLayout titulo="Landing Page">
+  <HeroLanding secao={secoes[0]} />
+  <Secao secao={secoes[1]} />
+  <Diferenciais secao={secoes[2]} />
+  <Pendente secao={secoes[3]} />
+  <Secao secao={secoes[4]} />
+  <FormularioLanding secao={secoes[5]} />
+  <CtaLanding secao={secoes[6]} />
+</BaseLayout>

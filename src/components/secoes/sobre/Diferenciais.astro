@@ -1,0 +1,60 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { tamanhoColuna } from '@/lib/imagens';
+import foto from '@/assets/imagens/sobre-porque-escolher.png';
+
+const itens = [
+  { t: 'Engenharia especializada', d: ['Seu projeto é analisado e dimensionado por profissionais preparados para avaliar consumo, estrutura e necessidades específicas.'] },
+  { t: 'Solução feita para o seu consumo', d: ['A indicação considera como a energia é utilizada', 'no local. Assim, o projeto não é tratado como uma solução pronta e igual para todos.'] },
+  { t: 'Equipamentos confiáveis', d: ['A Romasol trabalha com soluções selecionadas', 'para oferecer desempenho, segurança e confiabilidade ao projeto.'] },
+  { t: 'Pós-venda interno', d: ['Depois da instalação, você continua contando', 'com uma equipe preparada para orientar e acompanhar o funcionamento do sistema.'] },
+];
+const v = {
+  topo: fluido(33, 78), base: fluido(46.57, 79), fR: fluido(25.6, 41),
+  tTopo: fluido(24, 12), tW: fluido(309, 571), tFs: fluido(25, 40),
+  gTopo: fluido(49.5, 67), gLin: fluido(26.41, 55.1), gCol: fluido(0, 29),
+  nFs: fluido(19, 24), xTopo: fluido(6.95, 11.6), xFs: fluido(14.25, 18),
+};
+const estilo = varsCss(v);
+---
+<section class="dif" style={estilo} aria-labelledby="dif-titulo">
+  <div class="dif__conteudo">
+    <Imagem class="dif__foto" src={foto} alt="Sala de reuniões da Romasol" widths={[384, 768, 1536]} sizes={`(min-width: 1024px) ${tamanhoColuna(495)}, ${331 / 480 * 100}vw`} />
+    <div class="dif__texto">
+      <h2 id="dif-titulo">Estrutura para acompanhar todas as <strong>etapas do projeto</strong></h2>
+      <ul class="dif__itens">
+        {itens.map((i) => (
+          <li>
+            <h3>{i.t}</h3>
+            <p>{i.d.map((l, k) => <>{k > 0 && <br />}{l}</>)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dif { padding: var(--topo) 0 var(--base); background: var(--cor-branco); color: var(--cor-azul-marinho); }
+  .dif__conteudo { display: flex; flex-direction: column; align-items: center; width: calc(331 / 480 * 100%); margin-inline: auto; }
+  .dif :global(.dif__foto) { width: 100%; height: auto; aspect-ratio: 331 / 308; border-radius: var(--fR); object-fit: cover; }
+
+  .dif__texto { margin-top: var(--tTopo); text-align: center; }
+  .dif__texto h2 { max-width: var(--tW); margin-inline: auto; font: 400 var(--tFs)/1.35 var(--fonte-principal); }
+  .dif__texto h2 strong { font-weight: 900; color: var(--cor-azul); }
+
+  .dif__itens { display: grid; gap: var(--gLin) var(--gCol); margin-top: var(--gTopo); padding: 0; list-style: none; }
+  .dif__itens h3 { font: 700 var(--nFs)/1.35 var(--fonte-principal); color: var(--cor-azul); }
+  .dif__itens p { width: 23.2em; max-width: 100%; margin: var(--xTopo) auto 0; font: 400 var(--xFs)/1.35 var(--fonte-principal); }
+
+  @media (min-width: 1024px) {
+    .dif__conteudo { flex-direction: row-reverse; justify-content: space-between; align-items: flex-start; width: auto; max-width: calc(var(--conteudo) + 2 * var(--margem)); padding-inline: var(--margem); }
+    .dif :global(.dif__foto) { flex: none; width: calc(495 / 1440 * 100%); aspect-ratio: 495 / 493; margin-right: calc(2 / 1440 * 100%); }
+    .dif__texto { flex: 1; max-width: calc(865 / 1440 * 100%); text-align: left; }
+    .dif__texto h2 { margin-inline: 0; }
+    .dif__itens { grid-template-columns: 1fr 1fr; }
+    .dif__itens p { margin-left: 0; }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Botao from '@/components/ui/Botao.astro';
+---
+<BaseLayout titulo="Página não encontrada" descricao="A página que você procurou não existe ou mudou de endereço." noindex>
+  <section class="nf" aria-labelledby="nf-titulo">
+    <p class="nf__codigo" aria-hidden="true">404</p>
+    <h1 id="nf-titulo">Página não encontrada</h1>
+    <p>O endereço pode ter mudado ou não existe mais. Que tal voltar ao início ou ver as nossas soluções?</p>
+    <div class="nf__botoes">
+      <Botao href="/" texto="Ir para o início" variante="azul" largura={[260, 300]} altura={[56, 64]} fonte={[17, 20]} alturaLinha={[19, 22]} circulo={[24, 28]} seta={[12, 14]} gap={[7, 8]} />
+      <a class="nf__link" href="/solucoes-e-produtos">Ver soluções e produtos</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { display: grid; justify-items: center; gap: 16px; padding: calc(var(--altura-cabecalho) + 60px) var(--margem) 120px; text-align: center; background: var(--cor-azul-marinho); color: var(--cor-branco); }
+  .nf__codigo { font: 900 clamp(96px, 12vw, 200px)/1 var(--fonte-principal); color: var(--cor-azul); letter-spacing: -0.04em; }
+  h1 { font: 900 clamp(30px, 2vw + 20px, 50px)/1.1 var(--fonte-principal); }
+  .nf > p:not(.nf__codigo) { max-width: 34em; font: 500 clamp(16px, .6vw + 13px, 22px)/1.4 var(--fonte-principal); }
+  .nf__botoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 32px; margin-top: 16px; }
+  .nf__link { font: 700 18px/1 var(--fonte-principal); text-decoration: underline; text-underline-offset: .2em; }
+</style>

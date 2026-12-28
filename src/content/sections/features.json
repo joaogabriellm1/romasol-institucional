@@ -1,0 +1,32 @@
+{
+  "id": "diferenciais",
+  "illustration": "feature-showcase.jpg",
+  "illustrationAlt": "Sistema de painéis solares instalado no telhado de uma residência",
+  "heading": [
+    { "text": "Seu sistema solar precisa de suporte " },
+    { "text": "hoje e daqui a muitos anos", "accent": true }
+  ],
+  "description": "Energia solar é um investimento de longo prazo. Por isso, não basta instalar os equipamentos: é importante contar com uma empresa que conheça o seu projeto e continue disponível quando você precisar.",
+  "items": [
+    {
+      "icon": "mdi:cog",
+      "title": "Engenharia especializada",
+      "description": "Seu projeto é analisado e dimensionado por profissionais preparados para avaliar consumo, estrutura e necessidades específicas."
+    },
+    {
+      "icon": "mdi:wrench",
+      "title": "Equipamentos confiáveis",
+      "description": "A Romasol trabalha com soluções selecionadas para oferecer desempenho, segurança e confiabilidade ao projeto."
+    },
+    {
+      "icon": "mdi:currency-usd-circle",
+      "title": "Pós-venda interno",
+      "description": "Depois da instalação, você continua contando com uma equipe preparada para orientar e acompanhar o sistema."
+    },
+    {
+      "icon": "mdi:card-text-outline",
+      "title": "Projeto personalizado",
+      "description": "Cada solução é desenvolvida de acordo com o perfil de consumo, as condições do local e os objetivos do cliente."
+    }
+  ]
+}

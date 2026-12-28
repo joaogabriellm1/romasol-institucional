@@ -1,0 +1,40 @@
+:root {
+  --fonte-principal: "Satoshi", system-ui, sans-serif;
+  --fonte-dados: "Golos Text", system-ui, sans-serif;
+  --fonte-detalhe: "Advent Pro", system-ui, sans-serif;
+
+  /* Cores sólidas */
+  --cor-branco: #FFFFFF;
+  --cor-azul-marinho: #020854;
+  --cor-azul: #0048FE;
+  --cor-cinza-texto: #53535B;
+  --cor-divisor: #E0E0E0;
+  --cor-texto-escuro: #0E1133;
+  --cor-verde: #01B040;
+  --cor-cinza-claro: #D0D0D0;
+  --cor-cinza-fundo: #F4F4F4;
+  --cor-grafite: #2F3133;
+  --cor-creme: #F8F6F1;
+  --cor-cinza-borda: #E5E5E5;
+  --cor-quase-preto: #191C24;
+  --cor-cinza-azulado: #B3BACE;
+  --cor-cinza-medio: #9CA3AF;
+  --cor-ardosia: #4A536D;
+  --cor-cinza-fundo-2: #EFEFEF;
+  --cor-cinza-fundo-3: #F8F8F8;
+
+  /* Cores com transparência */
+  --cor-azul-81: #0048FECF;
+  --cor-branco-4: #FFFFFF0A;
+  --cor-azul-marinho-28: #02085447;
+  --cor-azul-marinho-75: #020854BF;
+  --cor-azul-88: #0048FEE0;
+  --cor-azul-marinho-42: #0208546B;
+  --cor-azul-marinho-85: #020854D9;
+  --cor-branco-0: #FFFFFF00;
+  --cor-azul-19: #0048FE30;
+  --cor-azul-marinho-52: #02085485;
+  --cor-azul-marinho-78: #020854C7;
+
+  --raio-pill: 9999px;
+}

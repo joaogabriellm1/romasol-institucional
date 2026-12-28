@@ -1,0 +1,10 @@
+{
+  "ordem": 4,
+  "nome": "Sattva Controladora",
+  "tipo": "Rural",
+  "potencia": "27,82 kWp",
+  "imagem": "/src/assets/projetos/sattva-controladora.jpg",
+  "imagemAlt": "Usina solar rural da Sattva Controladora",
+  "ajusteMobile": "fill",
+  "publicado": true
+}

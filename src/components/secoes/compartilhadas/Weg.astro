@@ -1,0 +1,46 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import fundo from '@/assets/imagens/home-weg-weg.jpg';
+import logoRomasol from '@/assets/imagens/logos/romasol-vertical-marinho.png';
+import logoWeg from '@/assets/imagens/logos/weg.svg?raw';
+
+// o mobile foi desenhado em 480px: abaixo disso tudo encolhe na mesma proporção (como no Figma)
+const f = (m: number, d: number) => `${m < 0 ? 'max' : 'min'}(${fluido(m, d)}, calc(${m} * 100vw / 480))`;
+const v = {
+  h: f(375, 700), topo: f(42, 141), base: f(43.05, 103.4),
+  sFs: f(24.59, 38.62), sLh: f(26.53, 41.66),
+  iTopo: f(9.93, 16), iFs: f(42.02, 66), iLh: f(45.33, 71.19),
+  lTopo: f(26.16, 41), lDx: f(-4.7, -6.7),
+  rW: f(133.72, 210), rTopo: f(21.81, 34.25),
+  dMl: f(39.03, 61.31), dW: f(1.79, 2.81), dH: f(129.68, 203.66), dTopo: f(6.98, 10.97),
+  wMl: f(35.77, 56.18), wW: f(128.78, 202.25), wTopo: f(26.64, 41.83),
+};
+const estilo = varsCss(v);
+---
+<section class="weg" style={estilo} aria-labelledby="weg-titulo">
+  <div class="weg__fundo" aria-hidden="true"><Imagem src={fundo} alt="" widths={[640, 1280, 1920]} sizes="100vw" quality={65} /></div>
+  <h2 class="weg__titulo" id="weg-titulo"><span class="weg__somos">Somos uma</span> <span class="weg__integradora">Integradora<br /> Autorizada WEG</span></h2>
+  <div class="weg__logos">
+    <Imagem class="weg__romasol" src={logoRomasol} alt="Romasol Engenharia e Energia Solar" widths={[140, 280, 420]} sizes={v.rW} quality={90} />
+    <span class="weg__divisor" aria-hidden="true"></span>
+    <span class="weg__weg" set:html={logoWeg} />
+  </div>
+</section>
+
+<style>
+  .weg { position: relative; display: flex; flex-direction: column; align-items: center; padding: var(--topo) 0 var(--base); overflow: hidden; background: var(--cor-cinza-fundo); color: var(--cor-azul-marinho); text-align: center; isolation: isolate; }
+  .weg__fundo { position: absolute; inset: 0; z-index: -1; opacity: .37; }
+  .weg__fundo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .weg__titulo { display: flex; flex-direction: column; align-items: center; text-transform: uppercase; }
+  .weg__somos { font: 500 var(--sFs)/var(--sLh) var(--fonte-principal); letter-spacing: 0.28em; margin-right: -0.28em; /* compensa o espaço depois da última letra */ }
+  .weg__integradora { margin-top: var(--iTopo); font: 900 var(--iFs)/var(--iLh) var(--fonte-principal); letter-spacing: -0.03em; }
+
+  .weg__logos { display: flex; align-items: flex-start; margin-top: var(--lTopo); transform: translateX(var(--lDx)); }
+  .weg :global(.weg__romasol) { width: var(--rW); height: auto; margin-top: var(--rTopo); }
+  .weg__divisor { width: var(--dW); height: var(--dH); margin: var(--dTopo) 0 0 var(--dMl); background: var(--cor-azul-marinho); }
+  .weg__weg { display: block; width: var(--wW); margin: var(--wTopo) 0 0 var(--wMl); color: var(--cor-azul-marinho); }
+  .weg__weg :global(svg) { display: block; width: 100%; height: auto; }
+</style>

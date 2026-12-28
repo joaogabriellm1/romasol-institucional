@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import Formulario from '@/components/secoes/compartilhadas/Formulario.astro';
+import CtaFinal from '@/components/secoes/compartilhadas/CtaFinal.astro';
+
+const site = Astro.site!;
+const pagina = {
+  '@type': 'ContactPage',
+  name: 'Contato',
+  url: new URL(Astro.url.pathname, site).href,
+  about: { '@id': `${site.href}#empresa` },
+};
+const trilha = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: site.href },
+    { '@type': 'ListItem', position: 2, name: 'Contato', item: new URL(Astro.url.pathname, site).href },
+  ],
+};
+---
+<BaseLayout
+  titulo="Contato"
+  descricao="Fale com a Romasol: envie sua mensagem pelo formulário ou converse pelo WhatsApp sobre energia solar, armazenamento e mobilidade elétrica."
+  dadosEstruturados={[pagina, trilha]}
+>
+  <HeroPagina variante="contato" />
+  <Formulario variante="contato" />
+  <CtaFinal variante="contato" />
+</BaseLayout>

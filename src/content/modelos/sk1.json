@@ -1,0 +1,13 @@
+{
+  "titulo": "SK1 (Pré-Venda)",
+  "imagem": "/src/assets/modelos/sk1.jpg",
+  "imagemAlt": "Moto elétrica SK1 branca",
+  "etiqueta": "Elétrico",
+  "categoria": "Motos | Linha Horwin",
+  "velocidade": "45km/h",
+  "carga": "270kg",
+  "potencia": "3.000W",
+  "autonomia": "96km",
+  "ordem": 1,
+  "publicado": true
+}

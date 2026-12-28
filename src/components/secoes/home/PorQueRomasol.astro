@@ -1,0 +1,67 @@
+---
+import Botao from '@/components/ui/Botao.astro';
+import Seta from '@/components/ui/Seta.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+
+const etapas = [
+  { n: '1.', titulo: 'Entendemos sua necessidade', texto: 'A equipe analisa seu consumo, o tipo de imóvel e o que você espera alcançar com o projeto.' },
+  { n: '2.', titulo: 'Avaliamos a melhor solução', texto: 'O sistema é dimensionado considerando o consumo e as características do local. Quando necessário, a estrutura também passa por avaliação técnica.' },
+  { n: '3.', titulo: 'Desenvolvemos o projeto', texto: 'A Romasol organiza as etapas técnicas, os equipamentos e os processos necessários para a execução.' },
+  { n: '4.', titulo: 'Acompanhamos depois\nda entrega', texto: 'O pós-venda permanece disponível para orientar o cliente e auxiliar no funcionamento do sistema.' },
+];
+const v = {
+  h: fluido(1064, 700),
+  tTopo: fluido(42, 96), tFs: fluido(25.71, 40),
+  eTopo: fluido(30, 83), bTopo: fluido(55.2, 80), base: fluido(48.2, 103.5),
+  setaL: fluido(36.03, 38), nFs: fluido(41.68, 43.96), nX: fluido(55, 58),
+  etFs: fluido(22.14, 23.35), etTopo: fluido(5.75, 5.8), txFs: fluido(16.61, 17.51), txTopo: fluido(5.85, 6.43),
+  a1x: fluido(-124, -335), a1y: fluido(-162, -677), aT: fluido(211, 844), aB: fluido(16.8, 67),
+  a2x: fluido(332, 1361), a2b: fluido(48, 221),
+};
+const estilo = varsCss(v);
+---
+<section class="pq" style={estilo} aria-labelledby="pq-titulo">
+  <span class="pq__anel pq__anel--1" aria-hidden="true"></span>
+  <span class="pq__anel pq__anel--2" aria-hidden="true"></span>
+
+  <h2 class="pq__titulo" id="pq-titulo">Por que escolher a <strong>Romasol?</strong></h2>
+
+  <ol class="pq__etapas">
+    {etapas.map((e) => (
+      <li class="etapa">
+        <p class="etapa__num" aria-hidden="true"><Seta largura="var(--setaL)" />{e.n}</p>
+        <h3 class="etapa__titulo" style={e.n === '1.' ? `--etFs:${fluido(21.81, 23)}` : undefined}>{e.titulo.split('\n').map((l, i) => <>{i > 0 && <br />}{l}</>)}</h3>
+        <p class="etapa__texto">{e.texto}</p>
+      </li>
+    ))}
+  </ol>
+
+  <Botao class="pq__botao" href="/contato" texto="Quero iniciar meu projeto" variante="vidro"
+    largura={[240.6, 401]} altura={[46.8, 78]} fonte={[13.69, 22.82]} alturaLinha={[15.28, 25.47]}
+    circulo={[19.03, 31.72]} seta={[8.75, 14.58]} gap={[5.2, 8.6]} borda={[0.7, 1.1]} blur={[59.9, 99.84]} />
+</section>
+
+<style>
+  .pq { position: relative; display: flex; flex-direction: column; align-items: center; padding: var(--tTopo) 0 var(--base); overflow: hidden; background: var(--cor-azul-marinho); color: var(--cor-branco); }
+  .pq__anel { position: absolute; width: var(--aT); height: var(--aT); border: var(--aB) solid var(--cor-branco); border-radius: 50%; pointer-events: none; }
+  .pq__anel--1 { left: var(--a1x); top: var(--a1y); }
+  .pq__anel--2 { left: var(--a2x); top: calc(100% - var(--a2b)); }
+
+  .pq__titulo { position: relative; font: 400 var(--tFs)/1.35 var(--fonte-principal); text-align: center; }
+  .pq__titulo strong { font-weight: 900; }
+
+  .pq__etapas { position: relative; display: grid; gap: 31.77px; width: 310.05px; max-width: calc(100% - 2 * var(--margem)); margin: var(--eTopo) 0 0; padding: 0; list-style: none; }
+  .etapa { width: calc(308.15 / 310.05 * 100%); }
+  .etapa:nth-child(n + 2) { margin-left: 0.61%; }
+  .etapa__num { display: flex; align-items: center; gap: calc(var(--nX) - var(--setaL)); font: 700 var(--nFs)/1.35 var(--fonte-principal); }
+  .etapa__titulo { margin-top: var(--etTopo); font: 900 var(--etFs)/1.35 var(--fonte-principal); }
+  .etapa__texto { margin-top: var(--txTopo); font: 400 var(--txFs)/1.35 var(--fonte-principal); }
+
+  .pq :global(.pq__botao) { position: relative; margin-top: var(--bTopo); }
+
+  @media (min-width: 1024px) {
+    .etapa, .etapa:nth-child(n + 2) { width: auto; margin-left: 0; }
+    .pq__etapas { grid-template-columns: repeat(4, 1fr); gap: 0 calc(48 / 1444 * 100%); width: calc(1444 / 1440 * (100% - 2 * var(--margem))); max-width: 1444px; }
+  }
+</style>

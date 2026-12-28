@@ -1,0 +1,40 @@
+:root {
+  --ease-suave: cubic-bezier(.22, 1, .36, 1);
+  --ease-mola: cubic-bezier(.34, 1.4, .64, 1);
+  --dur-rapida: .25s;
+  --dur: .45s;
+  --dur-lenta: .9s;
+}
+
+@layer base {
+  a, button, summary, input, select, textarea, label {
+    transition:
+      color var(--dur-rapida) ease, background-color var(--dur-rapida) ease, border-color var(--dur-rapida) ease,
+      box-shadow var(--dur) var(--ease-suave), opacity var(--dur-rapida) ease, filter var(--dur-rapida) ease,
+      translate var(--dur) var(--ease-suave), scale var(--dur) var(--ease-mola);
+  }
+}
+
+.mov [data-revelar]:not(.revelado) [data-ri] { opacity: 0; translate: 0 32px; }
+.mov [data-revelar].revelado [data-ri] {
+  transition:
+    opacity var(--dur-lenta) var(--ease-suave) calc(var(--ri, 0) * 90ms),
+    translate var(--dur-lenta) var(--ease-suave) calc(var(--ri, 0) * 90ms);
+}
+
+@keyframes mov-subir { from { opacity: .01; translate: 0 28px; } to { opacity: 1; translate: none; } }
+@keyframes mov-surgir { from { opacity: .01; } to { opacity: 1; } }
+@keyframes mov-zoom { from { scale: 1.06; } to { scale: 1; } }
+.mov .hero__texto > *, .mov .hero__simulador, .mov .hp__texto > * { animation: mov-subir 1s var(--ease-suave) both; }
+.mov .hero__texto > :nth-child(2), .mov .hp__texto > :nth-child(2) { animation-delay: .12s; }
+.mov .hero__texto > :nth-child(3), .mov .hp__texto > :nth-child(3) { animation-delay: .24s; }
+.mov .hero__simulador { animation-delay: .3s; }
+.mov .hero__painel { animation: mov-subir 1.2s var(--ease-suave) .15s both; }
+.mov .hero__fundo img, .mov .hp__foto img { animation: mov-zoom 1.8s var(--ease-suave) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .mov [data-revelar] [data-ri] { opacity: 1 !important; translate: none !important; }
+}

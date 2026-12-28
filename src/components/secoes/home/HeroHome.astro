@@ -1,0 +1,84 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import Simulador from '@/components/ui/Simulador.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import fundo from '@/assets/imagens/home-hero-fundo.jpg';
+import painel from '@/assets/imagens/home-hero-painel.webp';
+
+const v = {
+  h: fluido(844, 900),
+  topo: fluido(116, 313), subTopo: fluido(20, 27.6), simTopo: fluido(20, 43.4),
+  t: fluido(31.32, 50.13), tLh: fluido(37, 55.96), tLs: fluido(-0.63, -1),
+  s: fluido(16, 23.62), sLh: fluido(16, 26.37),
+};
+const estilo = varsCss(v);
+---
+<section class="hero" style={estilo} aria-labelledby="hero-titulo">
+  <div class="hero__fundo" aria-hidden="true">
+    <Imagem src={fundo} alt="" widths={[640, 1280, 1920, 2560]} sizes="100vw" loading="eager" />
+  </div>
+  <div class="hero__painel" aria-hidden="true">
+    <Imagem src={painel} alt="" widths={[640, 1140, 1600, 2278]} sizes="(min-width: 1024px) min(1139.01px, 59.3234vw), 100vw" loading="eager" fetchpriority="high" /> {/* maior imagem do primeiro quadro no mobile (LCP) */}
+  </div>
+  <div class="hero__brilhos" aria-hidden="true"><span></span><span></span><span></span></div>
+  <span class="hero__sombra" aria-hidden="true"></span>
+
+  <div class="hero__conteudo">
+    <div class="hero__texto">
+      <h1 id="hero-titulo">Um projeto bem planejado para<br /> você economizar com segurança</h1>
+      <p>A Romasol desenvolve soluções de energia solar de acordo com o seu consumo, a estrutura do local e as necessidades do seu projeto.</p>
+    </div>
+    <Simulador class="hero__simulador" id="sim-hero" tema="claro" renderOptionsList />
+  </div>
+
+  <span class="hero__rolagem" aria-hidden="true"></span>
+</section>
+
+<style>
+  .hero { position: relative; min-height: var(--h); overflow: hidden; color: var(--cor-branco); isolation: isolate; }
+
+  .hero__fundo { position: absolute; inset: 0 0 auto; height: max(100%, calc(var(--h) * 1.0379)); z-index: -3; }
+  .hero__fundo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero__fundo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #02085433 0%, #66666600 100%), var(--cor-azul-marinho-78); }
+
+  .hero__painel { position: absolute; left: 0; top: 529px; width: 100.015%; z-index: -2; }
+  .hero__painel :global(img) { width: 100%; height: auto; }
+
+  .hero__brilhos { position: absolute; inset: 32px 0 0; overflow: hidden; opacity: .74; z-index: -1; pointer-events: none; }
+  .hero__brilhos span { position: absolute; width: 31.93%; aspect-ratio: 1; border-radius: 50%; background: var(--cor-azul); filter: blur(42.2px); }
+  .hero__brilhos span:nth-child(1) { left: 72.71%; top: 132px; }
+  .hero__brilhos span:nth-child(2) { left: -22.6%; top: 73px; opacity: .7; }
+  .hero__brilhos span:nth-child(3) { left: 48.59%; top: 152.25px; }
+
+  .hero__sombra { position: absolute; left: 9.75%; top: 803.8px; width: 72.35%; height: 13.91px; border-radius: 50%; background: linear-gradient(270deg, #000000 0%, #00000042 100%); filter: blur(2.09px); z-index: -1; }
+
+  .hero__conteudo { position: relative; display: flex; flex-direction: column; align-items: center; padding: var(--topo) 10.42% 0; }
+  .hero__texto { width: calc(331.69 / 380 * 100%); margin-left: 3.6%; text-align: center; }
+  .hero__texto h1 { font: 900 var(--t)/var(--tLh) var(--fonte-principal); letter-spacing: var(--tLs); }
+  .hero__texto p { width: 93.16%; margin: var(--subTopo) 0 0 1.21%; font: 500 var(--s)/var(--sLh) var(--fonte-principal); }
+  .hero :global(.hero__simulador) { width: 100%; max-width: 379px; margin-top: var(--simTopo); }
+
+  .hero__rolagem { position: absolute; left: calc(50% - 3px); top: 770px; width: 6px; height: 40.5px; border-radius: var(--raio-pill); background: var(--cor-cinza-claro); overflow: hidden; }
+  .hero__rolagem::after { content: ''; position: absolute; inset: 0 0 auto; height: 59.26%; border-radius: inherit; background: var(--cor-branco); animation: rolagem-indicador 1.6s ease-in-out infinite; }
+  @keyframes rolagem-indicador { from { translate: 0 -100%; } to { translate: 0 170%; } }
+
+  @media (min-width: 1024px) {
+    .hero { --s1: min(1px, 0.0520833vw); }
+    .hero__fundo { height: 100%; }
+    .hero__painel { left: auto; right: calc(-63.01 * var(--s1)); top: auto; bottom: calc(-76.92 * var(--s1)); width: calc(1139.01 * var(--s1)); }
+    .hero__brilhos { inset: 130px 0 2px; }
+    .hero__brilhos span { width: calc(613 * var(--s1)); filter: blur(168.87px); }
+    .hero__brilhos span:nth-child(1) { left: 72.71%; top: 528px; }
+    .hero__brilhos span:nth-child(2) { left: -22.6%; top: 292px; }
+    .hero__brilhos span:nth-child(3) { left: 48.59%; top: 609px; }
+    .hero__sombra { left: 49.74%; top: calc(100% - 140px); width: 42.92%; height: 33px; filter: blur(8.35px); }
+
+    .hero__conteudo { align-items: flex-start; width: 100%; max-width: calc(var(--conteudo) + 2 * var(--margem)); margin-inline: auto; padding: var(--topo) var(--margem) 0; }
+    .hero__texto { width: auto; margin-left: 0; text-align: left; }
+    .hero__texto h1 { width: calc(790em / 50.13); }
+    .hero__texto p { width: calc(829.46em / 23.62); max-width: 100%; margin-left: 0; }
+    .hero :global(.hero__simulador) { width: min(100%, max(calc(1156 / 1440 * 100%), 760px)); max-width: none; }
+    .hero__rolagem { left: calc(50% - 4px); top: calc(100% - 114px); width: 8px; height: 54px; }
+  }
+</style>

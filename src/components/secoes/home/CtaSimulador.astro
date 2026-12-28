@@ -1,0 +1,41 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import Simulador from '@/components/ui/Simulador.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import foto from '@/assets/imagens/landing-page-cta-final.jpg';
+
+const v = {
+  h: fluido(449, 700), topo: fluido(49, 174), base: fluido(64.6, 147.7), fH: fluido(515, 700),
+  tW: fluido(373.56, 683), tFs: fluido(26.45, 48.36), tLh: fluido(29.53, 53.99),
+  sTopo: fluido(19, 41), sW: fluido(357, 659), sFs: fluido(17.58, 28.58), sLh: fluido(19.17, 31.91), simTopo: fluido(18, 49),
+  e1x: fluido(354, 1416), e1y: fluido(43.5, 174), e1: fluido(141, 564), e1b: fluido(59.25, 236.98),
+  e2x: fluido(-73.25, -293), e2y: fluido(-54, -216), e2: fluido(266.75, 1067), e2b: fluido(112.08, 448.32),
+};
+const estilo = varsCss(v);
+---
+<section class="cta" style={estilo} aria-labelledby="cta-titulo">
+  <div class="cta__fundo" aria-hidden="true"><Imagem src={foto} alt="" widths={[640, 1280, 1920]} sizes="100vw" quality={65} /></div>
+  <span class="cta__brilho cta__brilho--1" aria-hidden="true"></span>
+  <span class="cta__brilho cta__brilho--2" aria-hidden="true"></span>
+  <h2 id="cta-titulo">Vamos encontrar uma solução para o seu consumo?</h2>
+  <p>Use a calculadora para calcular quanto você economizaria por mês com a Romasol!</p>
+  <Simulador class="cta__simulador text-left" id="sim-cta" tema="escuro" />
+</section>
+
+<style>
+  .cta { position: relative; display: flex; flex-direction: column; align-items: center; padding: var(--topo) var(--margem) var(--base); overflow: hidden; background: var(--cor-branco); color: var(--cor-azul-marinho); text-align: center; isolation: isolate; }
+  .cta__fundo { position: absolute; inset: 0 0 auto; height: var(--fH); z-index: -2; opacity: .18; }
+  .cta__fundo :global(img) { width: 100%; height: 100%; object-fit: cover; filter: brightness(2.24); }
+  .cta__brilho { position: absolute; border-radius: 50%; z-index: -1; pointer-events: none; }
+  .cta__brilho--1 { left: var(--e1x); top: var(--e1y); width: var(--e1); height: var(--e1); background: var(--cor-azul-marinho-52); opacity: .51; filter: blur(var(--e1b)); }
+  .cta__brilho--2 { left: var(--e2x); top: var(--e2y); width: var(--e2); height: var(--e2); background: var(--cor-azul); opacity: .17; filter: blur(var(--e2b)); }
+
+  h2 { width: calc(683em / 48.36); max-width: 100%; font: 900 var(--tFs)/var(--tLh) var(--fonte-principal); letter-spacing: -0.02em; }
+  p { width: calc(659em / 28.58); max-width: 100%; margin-top: var(--sTopo); font: 400 var(--sFs)/var(--sLh) var(--fonte-principal); letter-spacing: -0.02em; }
+  .cta :global(.cta__simulador) { width: 379px; max-width: 100%; margin-top: var(--simTopo); }
+
+  @media (min-width: 1024px) {
+    .cta :global(.cta__simulador) { width: min(100%, max(calc(1156 / 1440 * (100vw - 2 * var(--margem))), 760px)); max-width: 1156px; }
+  }
+</style>

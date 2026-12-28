@@ -1,0 +1,95 @@
+---
+import '@fontsource/advent-pro/latin-600.css'; // só o ">" da aba do vídeo da Home
+import '@/styles/global.css';
+import Seo, { type Props as SeoProps } from '@/components/seo/Seo.astro';
+import Cabecalho from '@/components/layout/Cabecalho.astro';
+import Rodape from '@/components/layout/Rodape.astro';
+import WhatsAppFlutuante from '@/components/layout/WhatsAppFlutuante.astro';
+import { SITE, paginaPendente } from '@/config/site';
+
+interface Props extends Omit<SeoProps, 'titulo'> {
+  titulo: string;
+  /** tema do cabeçalho: escuro (sobre foto) ou claro (página de topo branco) */
+  cabecalho?: 'escuro' | 'claro';
+}
+const { titulo, cabecalho = 'escuro', noindex, ...seo } = Astro.props;
+const tituloCompleto = titulo === 'Início' ? SITE.nome : `${titulo} | ${SITE.nome}`;
+// páginas ainda não implementadas não devem ser indexadas (ver PAGINAS_PENDENTES)
+const semIndice = noindex ?? paginaPendente(Astro.url.pathname);
+---
+<!doctype html>
+<html lang={SITE.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo titulo={tituloCompleto} noindex={semIndice} {...seo} />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={SITE.corTema} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`Blog | ${SITE.nome}`} href="/blog/rss.xml" />
+
+    <!-- pesos da Satoshi usados no primeiro quadro (títulos 900 e menu 700) -->
+    <link rel="preload" href="/fonts/satoshi/Satoshi-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/satoshi/Satoshi-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('mov');
+        setTimeout(function () { if (!window.__movPronto) document.documentElement.classList.remove('mov'); }, 3000);
+      }
+    </script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="pagina">
+      <Cabecalho tema={cabecalho} />
+      <main id="conteudo"><slot /></main>
+      <Rodape />
+    </div>
+    <WhatsAppFlutuante />
+  </body>
+</html>
+
+<script>
+  const raiz = document.documentElement;
+  if (raiz.classList.contains('mov')) {
+    (window as unknown as { __movPronto: boolean }).__movPronto = true;
+    const secoes = [...document.querySelectorAll<HTMLElement>('main > section')].slice(1);
+    const io = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        const s = e.target as HTMLElement;
+        io.unobserve(s);
+        s.classList.add('revelado');
+        const itens = s.querySelectorAll('[data-ri]');
+        setTimeout(() => itens.forEach((el) => { el.removeAttribute('data-ri'); (el as HTMLElement).style.removeProperty('--ri'); }), 2200);
+      }
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    for (const s of secoes) {
+      s.setAttribute('data-revelar', '');
+      const filhos = [...s.children].filter((el) => el.tagName !== 'DIALOG' && el.tagName !== 'SCRIPT');
+      filhos.forEach((el, i) => { el.setAttribute('data-ri', ''); (el as HTMLElement).style.setProperty('--ri', String(Math.min(i, 6))); });
+      s.querySelectorAll<HTMLElement>(':scope ul > li, :scope ol > li, :scope article, :scope details').forEach((el) => {
+        if (el.closest('[data-carrossel-clone]')) return;
+        if (el.closest('[data-ri]') !== el && el.parentElement?.closest('nav')) return;
+        const irmaos = [...(el.parentElement?.children ?? [])].filter((irmao) => !irmao.hasAttribute('data-carrossel-clone'));
+        el.setAttribute('data-ri', '');
+        el.style.setProperty('--ri', String(Math.min(irmaos.indexOf(el) + 1, 8)));
+      });
+      io.observe(s);
+    }
+  }
+</script>
+
+<style>
+  .pagina { position: relative; }
+  /* link de acessibilidade: só aparece ao navegar pelo teclado */
+  .pular {
+    position: absolute; left: 16px; top: -100px; z-index: 100; padding: 12px 20px; border-radius: 8px;
+    background: var(--cor-azul); color: var(--cor-branco); font-weight: 700;
+  }
+  .pular:focus { top: 16px; }
+</style>

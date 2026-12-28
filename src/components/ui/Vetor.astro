@@ -1,0 +1,14 @@
+---
+const vetores = import.meta.glob('../../assets/svg/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+interface Props { arquivo: string; class?: string; label?: string }
+const { arquivo, class: className, label } = Astro.props;
+const svg = vetores[`../../assets/svg/${arquivo}`];
+if (!svg) throw new Error(`Vetor não encontrado: ${arquivo}`);
+---
+<span class:list={['vetor', className]} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} set:html={svg} />
+
+<style>
+  .vetor { display: inline-flex; line-height: 0; }
+  .vetor :global(svg) { width: 100%; height: auto; }
+</style>

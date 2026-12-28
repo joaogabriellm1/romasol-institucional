@@ -1,0 +1,14 @@
+{
+  "id": "top",
+  "estimatorAnchorId": "calculadora",
+  "backgroundImage": "hero-background.png",
+  "backgroundAlt": "Painéis solares sob um céu azul",
+  "foregroundImage": "hero-foreground.png",
+  "foregroundAlt": "Especialista da Romasol apresentando uma solução de energia solar",
+  "heading": [
+    {
+      "text": "Reduza sua conta de energia com a <span class=\"inline-block bg-surface px-2 rounded-md text-primary\">Romasol</span> e um projeto solar feito para o seu consumo."
+    }
+  ],
+  "description": "Soluções para residências, empresas e propriedades rurais, com engenharia especializada, equipamentos confiáveis e suporte após a instalação."
+}

@@ -1,0 +1,49 @@
+---
+/**
+ * Botões de compartilhar o post (WhatsApp, LinkedIn, Facebook e copiar link).
+ * São links simples para as páginas de compartilhamento de cada rede: nenhum script de terceiros é carregado.
+ */
+import Icone from '@/components/ui/Icone.astro';
+
+interface Props { url: string; titulo: string }
+const { url, titulo } = Astro.props;
+const u = encodeURIComponent(url);
+const redes = [
+  { nome: 'WhatsApp', icone: 'akar-icons--whatsapp-fill', href: `https://wa.me/?text=${encodeURIComponent(`${titulo} ${url}`)}` },
+  { nome: 'LinkedIn', icone: 'ri--linkedin-fill', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { nome: 'Facebook', icone: 'brandico--facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+];
+---
+<div class="comp">
+  <p class="comp__titulo">Compartilhe</p>
+  <ul>
+    {redes.map((r) => (
+      <li><a href={r.href} target="_blank" rel="noopener" aria-label={`Compartilhar no ${r.nome}`}><Icone name={r.icone} size="22px" /></a></li>
+    ))}
+    <li><button type="button" data-copiar={url} aria-label="Copiar link do post"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" /></svg></button></li>
+  </ul>
+  <p class="comp__aviso" role="status" data-copiado></p>
+</div>
+
+<script>
+  for (const botao of document.querySelectorAll<HTMLButtonElement>('[data-copiar]')) {
+    botao.addEventListener('click', async () => {
+      const aviso = botao.closest('.comp')!.querySelector<HTMLElement>('[data-copiado]')!;
+      try { await navigator.clipboard.writeText(botao.dataset.copiar!); aviso.textContent = 'Link copiado!'; }
+      catch { aviso.textContent = 'Não foi possível copiar o link.'; }
+      setTimeout(() => { aviso.textContent = ''; }, 2500);
+    });
+  }
+</script>
+
+<style>
+  .comp { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--cor-divisor); }
+  .comp__titulo { font: 700 18px/1 var(--fonte-principal); color: var(--cor-azul-marinho); }
+  ul { display: flex; gap: 12px; padding: 0; list-style: none; }
+  a, button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--cor-azul-marinho); color: var(--cor-branco); transition: background .2s; }
+  a:hover, button:hover { background: var(--cor-azul); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 3px; }
+  .comp__aviso { font: 500 15px/1 var(--fonte-principal); color: var(--cor-azul); }
+  a, button { transition: background-color var(--dur-rapida) ease, translate var(--dur) var(--ease-mola), scale var(--dur) var(--ease-mola); }
+  a:hover, button:hover { translate: 0 -3px; scale: 1.08; }
+</style>

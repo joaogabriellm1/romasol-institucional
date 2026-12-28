@@ -1,0 +1,93 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import Pendente from '@/components/ui/Pendente.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { tamanhoColuna } from '@/lib/imagens';
+import type { SecaoFigma } from '@/lib/figma';
+import fotoEletroponto from '@/assets/imagens/carregadores-para-veiculos-eletricos-frame-47-2.jpg';
+import fotoEletroposto from '@/assets/imagens/carregadores-eletroposto-recorte.jpg';
+
+interface Props {
+  /** página que usa a seção (por enquanto só Carregadores) */
+  variante?: 'carregadores-para-veiculos-eletricos';
+  /** páginas ainda não implementadas */
+  secao?: SecaoFigma;
+  /** passado pela rota dinâmica das páginas pendentes */
+  produto?: { slug: string; nome: string };
+}
+const { variante, secao } = Astro.props;
+
+const cartoes = [
+  {
+    titulo: 'Eletroponto Residencial',
+    texto: [
+      'O eletroponto residencial é uma solução preparada para oferecer recarga de veículos elétricos com segurança, praticidade e comodidade no dia a dia.',
+      'O projeto é dimensionado de acordo com a instalação elétrica da residência, o veículo utilizado, a potência disponível e a necessidade de carregamento, garantindo uma solução adequada para o uso doméstico.',
+    ],
+    foto: fotoEletroponto,
+    fotoAlt: 'Carro elétrico carregando em um eletroponto na garagem de uma casa',
+  },
+  {
+    titulo: 'Eletroposto',
+    texto: [
+      'O eletroposto é uma estrutura desenvolvida para oferecer recarga de veículos elétricos em locais com maior circulação ou demanda de utilização.',
+      'A solução pode ser implantada em empresas, condomínios, estacionamentos, estabelecimentos comerciais e outros espaços, considerando a infraestrutura disponível, a potência necessária e a quantidade de veículos atendidos.',
+    ],
+    foto: fotoEletroposto,
+    fotoAlt: 'Eletroposto da Romasol com vaga exclusiva para recarga de veículos elétricos',
+  },
+];
+
+const v = {
+  topo: fluido(43, 95), base: fluido(60.49, 93.3), gap: fluido(51.33, 0),
+  fR: fluido(17.5, 32), tTopo: fluido(22, 40), tFs: fluido(25, 40), tLh: fluido(24.83, 45.12),
+  pTopo: fluido(15.9, 28.88), pFs: fluido(16, 26), pLh: fluido(18.57, 33.75), recuo: fluido(4.93, 9),
+  anel: fluido(211, 844), anelBorda: fluido(16.8, 67), anelX: fluido(-50.75, -203), anelY: fluido(-102.25, -409),
+};
+---
+{!variante ? secao && <Pendente secao={secao} /> : (
+<section class="elp" style={varsCss(v)} aria-label="Eletroponto residencial e eletroposto">
+  <span class="elp__anel elp__anel--1" aria-hidden="true"></span>
+  <span class="elp__anel elp__anel--2" aria-hidden="true"></span>
+  <div class="elp__conteudo">
+    {cartoes.map((c, i) => (
+      <article class="elp__cartao">
+        <Imagem src={c.foto} alt={c.fotoAlt} widths={[384, 768, 1536]} sizes={`(min-width: 1024px) ${tamanhoColuna(662)}, ${i === 0 ? 75.52 : 76.25}vw`} proporcao={662 / 499} />
+        <div class="elp__texto">
+          <h2>{c.titulo}</h2>
+          <div class="elp__p">{c.texto.map((t) => <p>{t}</p>)}</div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+)}
+
+<style>
+  .elp { position: relative; padding: var(--topo) 0 var(--base); overflow: hidden; background: var(--cor-azul-marinho); color: var(--cor-branco); isolation: isolate; }
+
+  .elp__anel { position: absolute; z-index: -1; width: var(--anel); height: var(--anel); border: var(--anelBorda) solid var(--cor-branco); border-radius: 50%; pointer-events: none; }
+  .elp__anel--1 { left: var(--anelX); top: var(--anelY); }
+  .elp__anel--2 { display: none; }
+
+  .elp__conteudo { display: flex; flex-direction: column; gap: var(--gap); }
+  .elp__cartao { display: flex; flex-direction: column; width: 75.52%; margin-left: 12.29%; }
+  .elp__cartao + .elp__cartao { width: 76.25%; margin-left: 11.46%; }
+  .elp__cartao :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 662 / 499; border-radius: var(--fR); object-fit: cover; }
+
+  .elp__texto { margin-top: var(--tTopo); padding-left: var(--recuo); }
+  .elp__cartao + .elp__cartao .elp__texto { padding-left: 0; }
+  .elp h2 { font: 900 var(--tFs)/var(--tLh) var(--fonte-principal); }
+  .elp__p { margin-top: var(--pTopo); font: 400 var(--pFs)/var(--pLh) var(--fonte-principal); }
+  .elp__p p + p { margin-top: var(--pLh); } /* linha em branco entre os parágrafos */
+
+  @media (min-width: 1024px) {
+    .elp__anel--2 { display: block; left: calc(100% - var(--anel) * 453 / 844); top: calc(100% - var(--anel) * 159 / 844); }
+    .elp__conteudo { flex-direction: row; align-items: flex-start; max-width: calc(var(--conteudo) + 2 * var(--margem)); margin-inline: auto; padding-inline: var(--margem); }
+    .elp__cartao, .elp__cartao + .elp__cartao { flex: none; width: calc(662 / 1440 * 100%); margin-left: calc(-2 / 1440 * 100%); }
+    .elp__cartao + .elp__cartao { margin-left: calc(113 / 1440 * 100%); }
+  }
+  .elp__cartao :global(img) { transition: translate var(--dur) var(--ease-suave), box-shadow var(--dur) var(--ease-suave); }
+  .elp__cartao:hover :global(img) { translate: 0 -6px; box-shadow: 0 26px 40px -22px #000000B3; }
+</style>

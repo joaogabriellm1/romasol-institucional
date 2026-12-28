@@ -1,0 +1,14 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import Servicos from '@/components/secoes/compartilhadas/Servicos.astro';
+import Faq from '@/components/secoes/solucoes/Faq.astro';
+---
+<BaseLayout
+  titulo="Soluções e Produtos"
+  descricao="Energia solar residencial, empresarial e rural, kits, sistemas on-grid, híbridos e off-grid, baterias, BESS, carregadores para veículos elétricos e monitoramento."
+>
+  <HeroPagina variante="solucoes" />
+  <Servicos modo="grade" />
+  <Faq />
+</BaseLayout>

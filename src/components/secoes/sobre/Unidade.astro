@@ -1,0 +1,98 @@
+---
+/** Unidade (sede). Endereço e telefones vêm do painel (src/content/configuracoes.json). */
+import Imagem from '@/components/ui/Imagem.astro';
+import Icone from '@/components/ui/Icone.astro';
+import Vetor from '@/components/ui/Vetor.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { tamanhoColuna } from '@/lib/imagens';
+import { formatarCelular, getConfiguracoes, linkTelefone, linkWhatsapp } from '@/lib/conteudo';
+import foto from '@/assets/imagens/sobre-weg.jpg';
+
+const v = {
+  topo: fluido(52, 113), base: fluido(49.5, 78), fR: fluido(17.4, 32),
+  sH: fluido(4.88, 9), sB: fluido(3.8, 7),
+  aX: fluido(307.25, 1229), aY: fluido(-83.25, -333), aT: fluido(243.5, 974), aB: fluido(19.3, 77),
+  tTopo: fluido(24.12, 0), tFs: fluido(22.66, 40), tLh: fluido(29.33, 51.78),
+  pTopo: fluido(16.34, 31.78), pW: fluido(289.32, 510.75), pFs: fluido(16, 23.12), pLh: fluido(18, 25.81),
+  eTopo: fluido(40, 57), eFs: fluido(19.96, 23.12), eLh: fluido(24.95, 29), eTel: fluido(37, 40), eGap: fluido(11, 15),
+  eRot: fluido(36, 51), eExtra: fluido(4.75, 6), eW: fluido(360, 591),
+  pinW: fluido(11.31, 17), pinH: fluido(14.14, 21.26), waT: fluido(13.43, 19), foT: fluido(12.72, 18),
+};
+const estilo = varsCss(v);
+
+const { endereco: e, whatsapp, telefone } = await getConfiguracoes();
+const separarDdd = (t: string) => { const [ddd, ...resto] = t.split(' '); return [ddd, resto.join(' ')]; };
+const [cDdd, cNumero] = separarDdd(formatarCelular(whatsapp.numero));
+const [tDdd, tNumero] = separarDdd(telefone);
+---
+<section class="uni" style={estilo} aria-labelledby="uni-titulo">
+  <span class="uni__anel" aria-hidden="true"></span>
+  <div class="uni__conteudo">
+    <div class="uni__foto">
+      {e.mapa
+        ? <iframe class="uni__mapa" src={e.mapa} title="Mapa: Romasol Engenharia em Uberlândia" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        : <Imagem src={foto} alt="Mapa da unidade da Romasol em Uberlândia" widths={[384, 768, 1536]} sizes={`(min-width: 1024px) ${tamanhoColuna(587.13)}, ${334 / 480 * 587.13 / 616 * 100}vw`} />}
+    </div>
+    <div class="uni__texto">
+      <h2 id="uni-titulo"><span>Uma estrutura preparada para </span>receber clientes e novas tecnologias</h2>
+      <p>A unidade da Romasol está localizada na Avenida Fernando Vilela, nº 940, no bairro Martins, em Uberlândia.</p>
+      <p>O espaço também reúne iniciativas relacionadas à mobilidade elétrica, com estrutura para carregamento de veículos.</p>
+      <address class="uni__end">
+        <strong class="uni__rotulo">Endereço:</strong>
+        <ul>
+          <li class="uni__local"><Vetor class="uni__pin" arquivo="weg-vector-8aa6982f.svg" /><span>{e.logradouro}, Bairro {e.bairro},<br class="so-d" /> {e.cidade} - {e.uf},<span class="so-d">&nbsp;</span><br class="so-m" /> CEP: {e.cep}</span></li>
+          <li><Icone name="akar-icons--whatsapp-fill" glifo={['var(--waT)', 'var(--waT)']} /><a href={linkWhatsapp(whatsapp.numero, whatsapp.mensagem)} target="_blank" rel="noopener">{cDdd} <strong>{cNumero}</strong></a></li>
+          <li><Icone name="fa--phone" glifo={['var(--foT)', 'var(--foT)']} /><a href={linkTelefone(telefone)}>{tDdd} <strong>{tNumero}</strong></a></li>
+        </ul>
+      </address>
+    </div>
+  </div>
+</section>
+
+<style>
+  .uni { position: relative; padding: var(--topo) 0 var(--base); overflow: hidden; background: var(--cor-azul-marinho); color: var(--cor-branco); }
+  .uni__anel { position: absolute; left: var(--aX); top: var(--aY); width: var(--aT); height: var(--aT); border: var(--aB) solid var(--cor-branco); border-radius: 50%; }
+
+  .uni__conteudo { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .uni__foto { position: relative; width: calc(334 / 480 * 100%); aspect-ratio: 616 / 625; }
+  .uni__foto::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--sH); border-radius: 50%; background: #090909; filter: blur(var(--sB)); }
+  .uni__foto :global(img) { position: relative; display: block; width: calc(587.13 / 616 * 100%); height: auto; aspect-ratio: 587.13 / 615; margin-inline: auto; border-radius: var(--fR); object-fit: cover; box-shadow: 0 4px 18.7px #00000005; }
+  .uni__foto .uni__mapa { position: relative; display: block; width: calc(587.13 / 616 * 100%); height: auto; aspect-ratio: 587.13 / 615; margin-inline: auto; border: 0; border-radius: var(--fR); box-shadow: 0 4px 18.7px #00000005; }
+  .uni__foto:has(.uni__mapa)::after { display: none; }
+  .uni__foto::after { content: ''; position: absolute; left: 2.27%; right: 2.27%; top: 0; height: 98.4%; border-radius: var(--fR); background: linear-gradient(0deg, #00000070 0%, #0A0A0A00 4%, #66666600 100%); }
+
+  .uni__texto { margin-top: var(--tTopo); text-align: center; }
+  .uni__texto h2 { width: calc(662em / 40); max-width: calc(100vw - 2 * var(--margem)); margin-inline: auto; font: 900 var(--tFs)/var(--tLh) var(--fonte-principal); letter-spacing: -0.02em; }
+  .uni__texto h2 span { font-weight: 400; }
+  .uni__texto > p { width: var(--pW); max-width: 100%; margin-inline: auto; font: 500 var(--pFs)/var(--pLh) var(--fonte-principal); }
+  .uni__texto h2 + p { margin-top: var(--pTopo); }
+  .uni__texto p + p { margin-top: var(--pLh); }
+
+  .uni__end { margin-top: var(--eTopo); font: 500 var(--eFs)/var(--eLh) var(--fonte-principal); font-style: normal; }
+  .uni__rotulo { display: block; font-weight: 700; }
+  .uni__end ul { margin-top: calc(var(--eRot) - var(--eLh)); padding: 0; list-style: none; }
+  .uni__end li { display: block; width: var(--eW); max-width: calc(100vw - 2 * var(--margem)); margin-inline: auto; }
+  .uni__end li + li { line-height: var(--eTel); }
+  .uni__end li:nth-child(2) { margin-top: var(--eExtra); }
+  .uni__end li :global(.icone), .uni__end :global(.uni__pin) { display: inline-flex; margin-right: var(--eGap); vertical-align: -0.1em; }
+  .uni__end :global(.uni__pin) { width: var(--pinW); height: var(--pinH); vertical-align: -0.15em; }
+  .uni__end :global(.uni__pin svg) { width: 100%; height: 100%; }
+  .uni__end a { color: inherit; text-decoration: none; }
+  .uni__end a:hover { text-decoration: underline; }
+  .uni__end strong { font-weight: 700; }
+  .so-d { display: none; }
+
+  @media (min-width: 1024px) {
+    .uni__conteudo { flex-direction: row-reverse; justify-content: space-between; align-items: flex-start; max-width: calc(var(--conteudo) + 2 * var(--margem)); margin-inline: auto; padding-inline: var(--margem); }
+    .uni__foto { flex: none; width: calc(616 / 1440 * 100%); margin: calc(var(--topo) * -16 / 113) calc(55 / 1440 * 100%) 0 0; }
+    .uni__texto { flex: 1; max-width: calc(662 / 1440 * 100%); text-align: left; }
+    .uni__texto h2 { max-width: 100%; margin-inline: 0; }
+    .uni__texto > p { margin-inline: 0; }
+    .uni__end li { display: grid; grid-template-columns: 32px 1fr; align-items: center; width: auto; max-width: none; margin-inline: 0; }
+    .uni__end li :global(.icone), .uni__end :global(.uni__pin) { margin: 0; }
+    .uni__end :global(.uni__pin) { align-self: start; margin-top: 15px; }
+    .so-d { display: inline; }
+    .so-m { display: none; }
+  }
+</style>

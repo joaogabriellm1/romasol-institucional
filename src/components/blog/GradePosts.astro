@@ -1,0 +1,23 @@
+---
+import CartaoPost from './CartaoPost.astro';
+import { fluido } from '@/lib/fluido';
+import type { Post } from '@/lib/conteudo';
+
+interface Props { posts: Post[]; class?: string; titulo?: 'h2' | 'h3' }
+const { posts, class: classe, titulo } = Astro.props;
+---
+<ul class:list={['grade', classe]} style={`--cu-mobile:${fluido(0.7106, 1)};--gap:${fluido(18.48, 36)}`}>
+  {posts.map((post, i) => <CartaoPost post={post} prioridade={i === 0} titulo={titulo} />)}
+</ul>
+
+<style>
+  .grade { --cu: var(--cu-mobile); display: flex; flex-direction: column; align-items: center; gap: var(--gap); margin: 0; padding: 0; }
+  .grade > :global([hidden]) { display: none; }
+
+  @media (min-width: 1024px) {
+    .grade {
+      --cu: min(1px, calc((100vw - 2 * var(--margem)) / 1431.11));
+      display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: calc(36 * var(--cu)) calc(35.89 * var(--cu));
+    }
+  }
+</style>

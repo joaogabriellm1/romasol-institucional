@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import ComoFuncionaColunas from '@/components/secoes/compartilhadas/ComoFuncionaColunas.astro';
+import Kits from '@/components/secoes/produtos/Kits.astro';
+import CtaFinal from '@/components/secoes/compartilhadas/CtaFinal.astro';
+
+const pagina = 'sistema-solar-hibrido';
+const site = Astro.site!;
+const trilha = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: site.href },
+    { '@type': 'ListItem', position: 2, name: 'Soluções e Produtos', item: new URL('/solucoes-e-produtos/', site).href },
+    { '@type': 'ListItem', position: 3, name: 'Sistema Solar Híbrido', item: new URL(Astro.url.pathname, site).href },
+  ],
+};
+---
+<BaseLayout
+  titulo="Sistema Solar Híbrido"
+  descricao="Sistema solar híbrido com painéis, rede elétrica e baterias: economia, armazenamento de energia e mais autonomia para manter cargas importantes funcionando."
+  dadosEstruturados={[trilha]}
+>
+  <HeroPagina variante={pagina} />
+  <ComoFuncionaColunas variante={pagina} />
+  <Kits pagina={pagina} titulo="Kits Híbridos" />
+  <CtaFinal variante={pagina} />
+</BaseLayout>

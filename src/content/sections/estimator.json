@@ -1,0 +1,194 @@
+{
+  "range": {
+    "min": 100,
+    "max": 10000,
+    "step": 50,
+    "defaultValue": 500
+  },
+  "format": {
+    "locale": "pt-BR",
+    "currency": "BRL"
+  },
+  "currencyPrefix": "R$",
+  "bar": {
+    "label": "Média mensal de gasto com energia:",
+    "valueLabel": "Valor mensal em reais",
+    "rangeLabel": "Valor mensal da conta de energia",
+    "submitLabel": "Simular Economia"
+  },
+  "citySource": {
+    "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios",
+    "listId": "service-area-cities",
+    "states": ["MG", "GO"]
+  },
+  "modal": {
+    "title": "Veja a estimativa para o seu projeto solar",
+    "closeLabel": "Fechar resultado da simulação",
+    "subject": "Nova simulação pelo site da Romasol",
+    "rangeLabel": "Média mensal de gasto com energia",
+    "valueLabel": "Valor mensal em reais",
+    "profileLegend": "Onde será instalado?",
+    "profiles": [
+      "Residência",
+      "Empresa",
+      "Indústria",
+      "Área rural"
+    ],
+    "fields": [
+      {
+        "key": "city",
+        "label": "Cidade",
+        "name": "cidade",
+        "type": "text",
+        "autocomplete": "address-level2",
+        "placeholder": "Busque sua cidade",
+        "list": "service-area-cities"
+      },
+      {
+        "key": "name",
+        "label": "Nome e sobrenome",
+        "name": "nome",
+        "type": "text",
+        "autocomplete": "name",
+        "placeholder": "Nome e sobrenome"
+      },
+      {
+        "key": "email",
+        "label": "E-mail",
+        "name": "email",
+        "type": "email",
+        "autocomplete": "email",
+        "placeholder": "E-mail"
+      },
+      {
+        "key": "phone",
+        "label": "Telefone ou WhatsApp",
+        "name": "whatsapp",
+        "type": "tel",
+        "inputmode": "tel",
+        "autocomplete": "tel",
+        "placeholder": "(99) 99999-9999",
+        "pattern": "(?:[+]?55[ ]?)?[(]?[0-9]{2}[)]?[ ]?[0-9]{4,5}-?[0-9]{4}",
+        "title": "Informe um WhatsApp válido com DDD e, opcionalmente, o código +55."
+      }
+    ],
+    "submitLabel": "Ver resultado da simulação",
+    "submittingLabel": "Enviando...",
+    "contactLabel": "Quero uma análise personalizada",
+    "contactHref": "https://wa.me/5534997783777?text=Ol%C3%A1,%20encontrei%20voc%C3%AAs%20na%20internet%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento.",
+    "errorMessage": "Não foi possível enviar agora. Tente novamente em alguns instantes."
+  },
+  "result": {
+    "currentLabel": "Valor da conta atual",
+    "monthlyLabel": "Economia potencial mensal",
+    "details": [
+      {
+        "icon": "mdi:lightning-bolt",
+        "label": "Geração média",
+        "resultKey": "primaryMetric"
+      },
+      {
+        "icon": "mdi:flash",
+        "label": "Potência final",
+        "resultKey": "secondaryMetric"
+      },
+      {
+        "icon": "mdi:solar-panel",
+        "label": "Módulos",
+        "resultKey": "itemCount"
+      },
+      {
+        "icon": "mdi:power-plug",
+        "label": "Inversor",
+        "resultKey": "supportingOption"
+      },
+      {
+        "icon": "mdi:cash-multiple",
+        "label": "Economia anual",
+        "resultKey": "annualTotal"
+      },
+      {
+        "icon": "mdi:handshake-outline",
+        "label": "Condição especial",
+        "value": "Projeto sob medida"
+      }
+    ]
+  },
+  "calculation": {
+    "energyTariff": 1.2,
+    "annualTariffIncrease": 0.1,
+    "annualPeriods": 12,
+    "residualBill": {
+      "threshold": 2500,
+      "upToThreshold": 90,
+      "aboveThreshold": 150
+    },
+    "productivityPerKwp": 122,
+    "modulePowerKwp": 0.615,
+    "allowedModuleCounts": [
+      2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+      30, 40, 50, 60, 70, 80, 90, 100
+    ],
+    "inverterSizingRatio": 1.5,
+    "inverterSizesKw": [3, 4, 5, 6, 7.5, 8, 10, 15, 20, 25],
+    "microinverter": {
+      "maxModules": 4,
+      "kits": [
+        { "modules": 2, "microinverters": 1, "price": 5000 },
+        { "modules": 4, "microinverters": 1, "price": 7890 }
+      ]
+    },
+    "pricing": {
+      "baseYear": 2026,
+      "annualIncrease": 0.1,
+      "roundingStep": 10,
+      "standard": [
+        { "modules": 5, "price": 10890 },
+        { "modules": 6, "price": 11890 },
+        { "modules": 7, "price": 12890 },
+        { "modules": 8, "price": 14890 },
+        { "modules": 9, "price": 16890 },
+        { "modules": 10, "price": 18890 },
+        { "modules": 11, "price": 19890 },
+        { "modules": 12, "price": 20890 },
+        { "modules": 13, "price": 22890 },
+        { "modules": 14, "price": 23890 },
+        { "modules": 15, "price": 26890 },
+        { "modules": 16, "price": 27890 },
+        { "modules": 17, "price": 28890 },
+        { "modules": 18, "price": 29890 },
+        { "modules": 19, "price": 32890 },
+        { "modules": 20, "price": 33890 },
+        { "modules": 24, "price": 39890 },
+        { "modules": 25, "price": 44890 }
+      ],
+      "large": [
+        { "modules": 30, "price": 55890 },
+        { "modules": 40, "price": 67890 },
+        { "modules": 50, "price": 86890 },
+        { "modules": 60, "price": 109890 },
+        { "modules": 70, "price": 133890 },
+        { "modules": 80, "price": 147890 },
+        { "modules": 90, "price": 171890 },
+        { "modules": 100, "price": 195890 }
+      ]
+    },
+    "serviceArea": {
+      "originCity": "Uberlândia - MG",
+      "otherCitiesNotice": "Para outras cidades, poderá haver cobrança adicional de deslocamento."
+    },
+    "monthlySuffix": " por mês",
+    "projectPrefix": "Valor estimado do projeto: ",
+    "annualPrefix": "Estimativa anual de ",
+    "annualSuffix": " nos próximos 12 meses, considerando reajuste tarifário de 10% ao ano.",
+    "primaryMetricUnit": " kWh/mês",
+    "powerUnit": " kWp",
+    "moduleUnit": " módulos de 615 W",
+    "supportingOptionPrefix": "Inversor de ",
+    "microinverterSingular": "microinversor",
+    "microinverterPlural": "microinversores",
+    "multipleInvertersConnector": " inversores de ",
+    "inverterPowerUnit": " kW"
+  },
+  "contactTargetSelector": "#valor-medio"
+}

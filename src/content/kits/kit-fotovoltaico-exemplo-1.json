@@ -1,0 +1,13 @@
+{
+  "imagem": "/src/assets/kits/kit-fotovoltaico-exemplo.jpg",
+  "imagemAlt": "Kit fotovoltaico com painéis solares, inversor, cabos e estruturas de fixação",
+  "titulo": "Kit Fotovoltaico Exemplo",
+  "descricao": "Descrição do produto aqui",
+  "paginas": [
+    "kits-para-energia-solar",
+    "sistema-solar-hibrido",
+    "sistema-solar-off-grid"
+  ],
+  "ordem": 1,
+  "publicado": true
+}

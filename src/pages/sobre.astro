@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import Historia from '@/components/secoes/sobre/Historia.astro';
+import Diferenciais from '@/components/secoes/sobre/Diferenciais.astro';
+import Weg from '@/components/secoes/compartilhadas/Weg.astro';
+import Lideranca from '@/components/secoes/sobre/Lideranca.astro';
+import Unidade from '@/components/secoes/sobre/Unidade.astro';
+---
+<BaseLayout
+  titulo="Sobre"
+  descricao="Desde 2015 a Romasol desenvolve soluções de energia solar e mobilidade elétrica para residências, empresas, indústrias e propriedades rurais em Uberlândia."
+>
+  <HeroPagina variante="sobre" />
+  <Historia />
+  <Diferenciais />
+  <Weg />
+  <Lideranca />
+  <Unidade />
+</BaseLayout>

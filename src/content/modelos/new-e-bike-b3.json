@@ -1,0 +1,14 @@
+{
+  "imagem": "/src/assets/modelos/new_b3_cinza.webp",
+  "imagemAlt": "New E-Bike B3",
+  "titulo": "New E-Bike B3",
+  "etiqueta": "Elétrico",
+  "categoria": "Scooter",
+  "velocidade": "32",
+  "carga": "180",
+  "potencia": "1000",
+  "autonomia": "95",
+  "ficha": "",
+  "ordem": 2,
+  "publicado": true
+}

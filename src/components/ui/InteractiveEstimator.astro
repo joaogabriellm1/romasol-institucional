@@ -1,0 +1,112 @@
+---
+import { Icon } from "astro-icon/components";
+import type { EstimatorContent } from "../../content";
+import EstimatorBar from "../estimator/EstimatorBar.astro";
+import EstimatorLeadForm from "../estimator/EstimatorLeadForm.astro";
+import EstimatorResults from "../estimator/EstimatorResults.astro";
+import Button from "./Button.astro";
+
+interface Props {
+  id: string;
+  content: EstimatorContent;
+  class?: string;
+  renderOptionsList?: boolean;
+}
+
+const {
+  id,
+  content,
+  class: className,
+  renderOptionsList = false,
+} = Astro.props;
+const endpoint = "/api/lead.php";
+const allowedStates = new Set(content.citySource.states);
+
+interface Municipality {
+  nome: string;
+  microrregiao?: { mesorregiao?: { UF?: { sigla?: string } } } | null;
+}
+
+const options = renderOptionsList
+  ? await fetch(content.citySource.url)
+      .then(async (response) => {
+        if (!response.ok) return [];
+        const municipalities = (await response.json()) as Municipality[];
+        return municipalities
+          .map((municipality) => {
+            const state = municipality.microrregiao?.mesorregiao?.UF?.sigla;
+            return state && allowedStates.has(state)
+              ? `${municipality.nome} - ${state}`
+              : null;
+          })
+          .filter((option): option is string => option !== null)
+          .sort((first, second) => first.localeCompare(second, "pt-BR"));
+      })
+      .catch(() => [])
+  : [];
+
+const serializedConfig = JSON.stringify(content).replace(/</g, "\\u003c");
+---
+
+<div data-estimator-instance>
+  <EstimatorBar id={id} content={content} class={className} />
+
+  {
+    renderOptionsList && (
+      <datalist id={content.citySource.listId}>
+        {options.map((option) => (
+          <option value={option} />
+        ))}
+      </datalist>
+    )
+  }
+
+  <dialog
+    class="bg-white shadow-soft m-auto p-0 border-0 rounded-3xl w-[min(94vw,56rem)] max-h-[90dvh] overflow-y-auto text-primary-dark estimator-modal"
+    data-estimator-modal
+    aria-labelledby={`${id}-modal-title`}
+  >
+    <div class="relative p-6 sm:p-10 overflow-hidden">
+      <div
+        class="-top-24 -right-24 absolute bg-primary opacity-10 rounded-full size-52"
+      >
+      </div>
+      <Button
+        class="top-5 right-5 absolute focus-visible:outline-primary text-primary-dark"
+        variant="icon"
+        type="button"
+        data-estimator-close
+        aria-label={content.modal.closeLabel}
+      >
+        <Icon name="mdi:close" class="size-6" aria-hidden="true" />
+      </Button>
+      <h2
+        id={`${id}-modal-title`}
+        class="relative mx-auto max-w-xl font-extrabold text-2xl sm:text-3xl leading-tight tracking-tight"
+      >
+        {content.modal.title}
+      </h2>
+
+      <EstimatorLeadForm id={id} content={content} endpoint={endpoint} />
+      <EstimatorResults content={content} />
+    </div>
+  </dialog>
+
+  <script
+    is:inline
+    type="application/json"
+    data-estimator-config
+    set:html={serializedConfig}
+  />
+</div>
+
+<script>
+  import "../../scripts/interactive-estimator";
+</script>
+
+<style>
+  .estimator-modal::backdrop {
+    background: rgb(from var(--color-primary-dark) r g b / 0.78);
+    backdrop-filter: blur(4px);
+  }
+</style>

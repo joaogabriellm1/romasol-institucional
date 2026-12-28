@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import ComoFuncionaColunas from '@/components/secoes/compartilhadas/ComoFuncionaColunas.astro';
+import Kits from '@/components/secoes/produtos/Kits.astro';
+import CtaFinal from '@/components/secoes/compartilhadas/CtaFinal.astro';
+
+const pagina = 'kits-para-energia-solar';
+const site = Astro.site!;
+const url = new URL(Astro.url.pathname, site).href;
+// sem dados de "Product": o Google exige preço ou avaliações para eles, e os kits não têm
+const trilha = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: site.href },
+    { '@type': 'ListItem', position: 2, name: 'Soluções e Produtos', item: new URL('/solucoes-e-produtos/', site).href },
+    { '@type': 'ListItem', position: 3, name: 'Kits de Energia Solar', item: url },
+  ],
+};
+---
+<BaseLayout
+  titulo="Kits de Energia Solar"
+  descricao="Kits completos com painéis solares, inversores, estruturas e proteções para o seu projeto de energia solar. Fale com a Romasol para encontrar o kit ideal."
+  dadosEstruturados={[trilha]}
+>
+  <HeroPagina variante={pagina} />
+  <ComoFuncionaColunas variante={pagina} />
+  <Kits pagina={pagina} />
+  <CtaFinal variante={pagina} />
+</BaseLayout>

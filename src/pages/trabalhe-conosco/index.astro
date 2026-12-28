@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import Formulario from '@/components/secoes/compartilhadas/Formulario.astro';
+
+const site = Astro.site!;
+const trilha = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: site.href },
+    { '@type': 'ListItem', position: 2, name: 'Trabalhe Conosco', item: new URL(Astro.url.pathname, site).href },
+  ],
+};
+---
+<BaseLayout
+  titulo="Trabalhe Conosco"
+  descricao="Trabalhe na Romasol: envie seu currículo e faça parte de uma equipe de energia solar, tecnologia e atendimento ao cliente em Uberlândia."
+  dadosEstruturados={[trilha]}
+>
+  <HeroPagina variante="trabalhe-conosco" />
+  <Formulario variante="trabalhe-conosco" />
+</BaseLayout>

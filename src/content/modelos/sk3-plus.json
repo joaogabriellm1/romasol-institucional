@@ -1,0 +1,13 @@
+{
+  "titulo": "SK3 Plus (Pré-Venda)",
+  "imagem": "/src/assets/modelos/sk3-plus.png",
+  "imagemAlt": "Moto elétrica SK3 Plus verde",
+  "etiqueta": "Elétrico",
+  "categoria": "Motos | Linha Horwin",
+  "velocidade": "100km/h",
+  "carga": "285kg",
+  "potencia": "8.640W",
+  "autonomia": "130km",
+  "ordem": 3,
+  "publicado": true
+}

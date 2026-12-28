@@ -1,0 +1,11 @@
+---
+interface Props { largura: string; class?: string }
+const { largura, class: className } = Astro.props;
+---
+<svg class:list={['seta', className]} style={`--l:${largura}`} viewBox="0 -6.4 15.44 12.8" aria-hidden="true">
+  <path fill="currentColor" d="M15.188 0.606C15.522 0.272 15.522 -0.272 15.188 -0.606L9.729 -6.065C9.394 -6.4 8.851 -6.4 8.516 -6.065C8.181 -5.73 8.181 -5.187 8.516 -4.852L13.368 0L8.516 4.852C8.181 5.187 8.181 5.73 8.516 6.065C8.851 6.4 9.394 6.4 9.729 6.065L15.188 0.606ZM0 0L0 0.858L14.581 0.858L14.581 0L14.581 -0.858L0 -0.858L0 0Z" />
+</svg>
+
+<style>
+  .seta { width: calc(var(--l) * 1.0589); height: auto; aspect-ratio: 15.44 / 12.8; flex: none; overflow: visible; }
+</style>

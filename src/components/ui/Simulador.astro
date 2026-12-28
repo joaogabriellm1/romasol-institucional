@@ -1,0 +1,13 @@
+---
+import '@/styles/estimator-global.css';
+import InteractiveEstimator from '@/components/ui/InteractiveEstimator.astro';
+import { pageContent } from '@/content';
+
+interface Props { tema?: 'claro' | 'escuro'; id: string; class?: string; renderOptionsList?: boolean }
+const { id, class: className, renderOptionsList = false } = Astro.props;
+---
+<InteractiveEstimator id={id} content={pageContent.estimator} class={className} renderOptionsList={renderOptionsList} />
+
+<style>
+  :global([data-estimator-instance]) { display: contents; }
+</style>

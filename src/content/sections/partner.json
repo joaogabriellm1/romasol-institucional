@@ -1,0 +1,19 @@
+{
+  "id": "weg",
+  "backgroundImage": "partner-showcase-background.png",
+  "eyebrow": "Somos uma",
+  "title": ["Integradora", "Autorizada WEG"],
+  "marks": [
+    {
+      "image": "partner-mark-weg.svg",
+      "alt": "WEG",
+      "label": "Solar",
+      "widths": [128]
+    },
+    {
+      "image": "partner-mark-primary.png",
+      "alt": "Romasol Engenharia e Energia Solar",
+      "widths": [320, 480, 640, 825]
+    }
+  ]
+}

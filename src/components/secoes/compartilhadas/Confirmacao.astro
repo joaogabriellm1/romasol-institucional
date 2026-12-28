@@ -1,0 +1,17 @@
+---
+interface Props { titulo: [string, string]; texto: string }
+const { titulo, texto } = Astro.props;
+---
+<section class="ok" aria-labelledby="ok-titulo">
+  <h2 id="ok-titulo">{titulo[0]}<strong>{titulo[1]}</strong></h2>
+  <p>{texto}</p>
+  <a href="/">Voltar para o início</a>
+</section>
+
+<style>
+  .ok { padding: 64px var(--margem) 72px; text-align: center; color: var(--cor-azul-marinho); }
+  .ok h2 { font: 400 clamp(25.83px, 1.6vw + 18px, 40px)/1.13 var(--fonte-principal); }
+  .ok h2 strong { font-weight: 900; color: var(--cor-azul); }
+  .ok p { max-width: 34em; margin: 20px auto 0; font: 400 clamp(16px, 0.8vw + 12px, 24px)/1.4 var(--fonte-principal); }
+  .ok a { display: inline-block; margin-top: 28px; font: 700 clamp(15px, 0.7vw + 11px, 22px)/1.35 var(--fonte-principal); color: var(--cor-azul); text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

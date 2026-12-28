@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import Apresentacao from '@/components/secoes/produtos/Apresentacao.astro';
+import ComoFunciona from '@/components/secoes/compartilhadas/ComoFunciona.astro';
+import CtaFinal from '@/components/secoes/compartilhadas/CtaFinal.astro';
+
+const variante = 'bess-armazenamento-de-energia';
+const site = Astro.site!;
+const servico = {
+  '@type': 'Service',
+  name: 'BESS - Armazenamento de Energia',
+  serviceType: 'Sistema de armazenamento de energia em baterias (BESS)',
+  description: 'Sistemas de baterias desenvolvidos para armazenar energia e ampliar o controle e a disponibilidade de energia da operação.',
+  provider: { '@id': `${site.href}#empresa` },
+  areaServed: 'Uberlândia e região',
+};
+const trilha = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: site.href },
+    { '@type': 'ListItem', position: 2, name: 'Soluções e Produtos', item: new URL('/solucoes-e-produtos/', site).href },
+    { '@type': 'ListItem', position: 3, name: 'BESS - Armazenamento de Energia', item: new URL(Astro.url.pathname, site).href },
+  ],
+};
+---
+<BaseLayout
+  titulo="BESS - Armazenamento de Energia"
+  descricao="BESS: sistemas de armazenamento de energia em baterias para usar a energia em horários estratégicos, períodos sem geração solar ou quedas da rede."
+  dadosEstruturados={[servico, trilha]}
+>
+  <HeroPagina variante={variante} />
+  <Apresentacao variante={variante} />
+  <ComoFunciona variante={variante} />
+  <CtaFinal variante={variante} />
+</BaseLayout>

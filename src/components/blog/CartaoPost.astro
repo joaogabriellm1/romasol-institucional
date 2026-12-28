@@ -1,0 +1,80 @@
+---
+/**
+ * Cartão de post. O cartão inteiro é clicável por um único link (o título, estendido com ::after);
+ * o "Ler completo" é só visual, para não repetir o link para leitores de tela.
+ */
+import Imagem from '@/components/ui/Imagem.astro';
+import Icone from '@/components/ui/Icone.astro';
+import Seta from '@/components/ui/Seta.astro';
+import { formatarData, formatarHora, slugificar, type Post } from '@/lib/conteudo';
+import { fluido } from '@/lib/fluido';
+import { tamanhoColuna } from '@/lib/imagens';
+
+interface Props {
+  post: Post;
+  /** o primeiro cartão visível carrega sem lazy loading (melhora o LCP no mobile) */
+  prioridade?: boolean;
+  titulo?: 'h2' | 'h3';
+}
+const { post, prioridade = false, titulo: Titulo = 'h3' } = Astro.props;
+const { titulo, resumo, data, capa, capaAlt, categoria } = post.data;
+---
+<li class="post" data-post data-categoria={slugificar(categoria)} data-busca={`${titulo} ${resumo} ${categoria}`}>
+  <Imagem class="post__capa" src={capa} alt={capaAlt} widths={[320, 640, 960]} sizes={`(min-width: 1024px) ${tamanhoColuna(453.11, 1431.11)}, calc(453.11 * ${fluido(.7106, 1)})`} proporcao={453.11 / 579}
+    loading={prioridade ? 'eager' : 'lazy'} />
+  <p class="post__data">
+    <span><Icone name="clarity--date-solid" size="calc(16.5 * var(--cu))" /><time datetime={data.toISOString()}>{formatarData(data)}</time></span>
+    <span><Icone name="ant-design--clock-circle-filled" size="calc(15.23 * var(--cu))" />{formatarHora(data)}</span>
+  </p>
+  <Titulo class="post__titulo"><a href={`/blog/${post.id}/`}><span>{titulo}</span></a></Titulo>
+  <p class="post__resumo">{resumo}</p>
+  <span class="post__botao" aria-hidden="true">Ler completo <span class="post__circulo"><Seta largura="calc(10.42 * var(--cu))" /></span></span>
+</li>
+
+<style>
+  .post { position: relative; flex: none; width: calc(453.11 * var(--cu)); height: calc(579 * var(--cu)); border-radius: calc(38.5 * var(--cu)); overflow: hidden; list-style: none; color: var(--cor-branco); isolation: isolate; }
+  .post :global(.post__capa) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .post::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, var(--cor-azul-marinho) 0%, var(--cor-azul-marinho-85) 31%, var(--cor-branco-0) 100%); }
+  .post:hover :global(.post__capa) { transform: scale(1.04); }
+  @media (prefers-reduced-motion: reduce) { .post :global(.post__capa) { transition: none; } }
+
+  .post__data { position: absolute; left: calc(46 * var(--cu)); top: calc(52 * var(--cu)); display: flex; gap: calc(25.42 * var(--cu)); font: 700 calc(15.11 * var(--cu))/calc(19 * var(--cu)) var(--fonte-principal); }
+  .post__data > span { display: flex; align-items: center; }
+  .post__data > span:first-child { gap: calc(6.35 * var(--cu)); }
+  .post__data > span:last-child { gap: calc(5.08 * var(--cu)); }
+
+  .post__titulo {
+    position: absolute; left: calc(46 * var(--cu)); bottom: calc(261 * var(--cu)); width: calc(361 * var(--cu));
+    font: 700 calc(27 * var(--cu))/calc(32.29 * var(--cu)) var(--fonte-principal);
+  }
+  /* limite de 4 linhas no <span>: no <h3> o overflow cortaria a área clicável abaixo */
+  .post__titulo span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+  .post__titulo a::after { content: ''; position: absolute; z-index: 1; inset: calc(-1000 * var(--cu)); } /* área clicável = cartão inteiro (o cartão corta o excesso) */
+  .post__titulo a:focus-visible { outline: none; }
+  .post:has(a:focus-visible) { outline: 3px solid var(--cor-azul); outline-offset: 3px; }
+
+  .post__resumo {
+    position: absolute; left: calc(46 * var(--cu)); top: calc(338 * var(--cu)); width: calc(350 * var(--cu));
+    font: 400 calc(18.42 * var(--cu))/calc(21.33 * var(--cu)) var(--fonte-principal);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden;
+  }
+
+  .post__botao {
+    position: absolute; left: calc(46 * var(--cu)); top: calc(486 * var(--cu));
+    display: flex; align-items: center; justify-content: center; gap: calc(9.37 * var(--cu));
+    width: calc(361.45 * var(--cu)); height: calc(58.59 * var(--cu));
+    border: calc(0.7 * var(--cu)) solid var(--cor-azul-marinho); border-radius: var(--raio-pill);
+    background: var(--cor-branco); color: var(--cor-azul-marinho);
+    font: 700 calc(18.75 * var(--cu))/calc(16.28 * var(--cu)) var(--fonte-principal); transition: background .2s, color .2s;
+  }
+  .post__circulo { display: grid; place-items: center; width: calc(20.28 * var(--cu)); height: calc(20.28 * var(--cu)); border-radius: 50%; background: var(--cor-azul-marinho); color: var(--cor-branco); }
+  .post:hover .post__botao { background: var(--cor-azul); border-color: var(--cor-azul); color: var(--cor-branco); }
+  .post:hover .post__circulo { background: var(--cor-branco); color: var(--cor-azul); }
+  .post { transition: translate var(--dur) var(--ease-suave), box-shadow var(--dur) var(--ease-suave); }
+  .post:hover { translate: 0 -8px; box-shadow: 0 26px 44px -22px #020854B3; }
+  .post :global(.post__capa) { transition: transform 1.1s var(--ease-suave); }
+  .post:hover :global(.post__capa) { transform: scale(1.07); }
+  .post__botao { transition: background-color var(--dur-rapida) ease, border-color var(--dur-rapida) ease, color var(--dur-rapida) ease; }
+  .post__circulo { transition: background-color var(--dur-rapida) ease, color var(--dur-rapida) ease, scale var(--dur) var(--ease-mola); }
+  .post:hover .post__circulo { scale: 1.18; }
+</style>

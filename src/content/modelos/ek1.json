@@ -1,0 +1,13 @@
+{
+  "titulo": "EK1 (Pré-Venda)",
+  "imagem": "/src/assets/modelos/ek1.jpg",
+  "imagemAlt": "Moto elétrica EK1 laranja",
+  "etiqueta": "Elétrico",
+  "categoria": "Motos | Linha Horwin",
+  "velocidade": "45km/h",
+  "carga": "281kg",
+  "potencia": "2.800W",
+  "autonomia": "83km",
+  "ordem": 4,
+  "publicado": true
+}

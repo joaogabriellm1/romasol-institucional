@@ -1,0 +1,20 @@
+---
+/**
+ * Imagem local otimizada: somente WebP, nas larguras necessárias ao layout.
+ * Use exatamente como o <Image> do Astro: <Imagem src={foto} alt="…" widths={[…]} sizes="…" />.
+ *
+ * O navegador escolhe pelo srcset/sizes. O fallback usa o maior candidato,
+ * sem gerar uma cópia extra do original. Nunca amplia a resolução da origem.
+ */
+import { Image, type LocalImageProps } from 'astro:assets';
+import { opcoesImagem } from '@/lib/imagens';
+
+type Props = Omit<LocalImageProps, 'src' | 'widths' | 'width' | 'height' | 'format' | 'densities' | 'layout'> & {
+  src: ImageMetadata;
+  widths: number[];
+  /** Use só quando a caixa mantém a mesma proporção em todos os breakpoints. */
+  proporcao?: number;
+};
+const { src, widths, proporcao, quality = 75, ...props } = Astro.props;
+---
+<Image {...props} {...opcoesImagem(src, widths, proporcao)} quality={quality} layout="none" />

@@ -1,0 +1,9 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import Confirmacao from '@/components/secoes/compartilhadas/Confirmacao.astro';
+---
+<BaseLayout titulo="Currículo enviado" descricao="Recebemos seu currículo." noindex>
+  <HeroPagina variante="trabalhe-conosco" />
+  <Confirmacao titulo={['Currículo ', 'enviado']} texto="Obrigado pelo interesse em trabalhar com a Romasol. Vamos analisar seu currículo e entrar em contato se houver uma oportunidade compatível." />
+</BaseLayout>

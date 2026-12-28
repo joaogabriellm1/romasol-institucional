@@ -1,0 +1,300 @@
+---
+import { getImage } from 'astro:assets';
+import Imagem from '@/components/ui/Imagem.astro';
+import Pendente from '@/components/ui/Pendente.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { opcoesImagem } from '@/lib/imagens';
+import type { SecaoFigma } from '@/lib/figma';
+import fotoSolucoes from '@/assets/imagens/solucoes-e-produtos-hero-ajustada.jpg';
+import fotoProjetos from '@/assets/imagens/projetos-hero.jpg';
+import fotoSobre from '@/assets/imagens/paineis-solares-secao-2.jpg';
+import fotoBlog from '@/assets/imagens/blog-hero.jpg';
+import fotoBlogDesktop from '@/assets/imagens/blog-hero-desktop.jpg';
+import fotoProdutos from '@/assets/imagens/produtos-hero-faixa.jpg';
+import fotoKits from '@/assets/imagens/kits-para-energia-solar-hero.jpg';
+import fotoHibrido from '@/assets/imagens/solucoes-e-produtos-servicos-3.jpg';
+import fotoBicicletas from '@/assets/imagens/solucoes-e-produtos-servicos-12.jpg';
+import fotoTrabalhe from '@/assets/imagens/trabalhe-conosco-hero.jpg';
+import fotoContato from '@/assets/imagens/contato-hero.jpg';
+import fotoOffGrid from '@/assets/imagens/solucoes-e-produtos-servicos-4.jpg';
+
+export type VarianteHero = 'solucoes' | 'projetos' | 'sobre' | 'blog' | 'energia-solar-residencial' | 'kits-para-energia-solar' | 'sistema-solar-hibrido' | 'sistema-solar-off-grid' | 'bess-armazenamento-de-energia' | 'carregadores-para-veiculos-eletricos' | 'monitoramento-de-energia' | 'bicicletas-eletricas' | 'contato' | 'trabalhe-conosco';
+interface Variante {
+  foto: ImageMetadata;
+  fotoMobile?: ImageMetadata;
+  titulo: string;
+  subtitulo?: string;
+  /** texto pequeno acima do título (páginas de produto: "SOLUÇÕES E PRODUTOS") */
+  rotulo?: string;
+  v: Record<string, string>;
+}
+interface Props {
+  /** página já implementada */
+  variante?: VarianteHero;
+  secao?: SecaoFigma;
+}
+const { variante, secao } = Astro.props;
+
+const variantes: Record<VarianteHero, Variante> = {
+  solucoes: {
+    foto: fotoSolucoes,
+    titulo: 'Soluções e Produtos',
+    subtitulo: 'Encontre a opção mais adequada para sua casa, empresa, propriedade rural ou veículo elétrico.',
+    v: {
+      h: fluido(283, 600), fH: fluido(290, 900),
+      tx: fluido(55, 244), ty: fluido(119, 274), tFs: fluido(30.08, 50.13), tLh: fluido(33.58, 55.96),
+      sTopo: fluido(15.62, 26.04), sFs: fluido(14.17, 23.62), sLh: fluido(15.82, 26.37), sW: 'calc(527em / 23.62)',
+      rY: fluido(230, 520), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(397.25, 1378), b1y: fluido(124.25, 395), b2x: fluido(-68, -483), b2y: fluido(-19, -178),
+      b3x: fluido(281.5, 915), b3y: fluido(144.5, 476), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  projetos: {
+    foto: fotoProjetos,
+    titulo: 'Projetos',
+    subtitulo: 'Conheça alguns projetos de energia solar e mobilidade elétrica realizados pela Romasol.',
+    v: {
+      h: fluido(283, 600), fx: fluido(-20, 0), fy: fluido(-7, 0), fW: fluido(506, 1920), fH: fluido(305, 600),
+      veuM: '#020854B8', veuD: 'var(--cor-azul-marinho-75)', brM: 'var(--cor-azul)', brD: 'var(--cor-azul-81)',
+      tx: fluido(55, 247), tdx: '7px', ty: fluido(119, 285), tFs: fluido(30.08, 50.13), tLh: fluido(33.58, 55.96),
+      sTopo: fluido(15.42, 26.04), sFs: fluido(16, 23.62), sLh: fluido(20, 26.37), sW: fluido(342, 527),
+      rY: fluido(230, 520), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(397.25, 1379), b1y: fluido(124.25, 238), b2x: fluido(-68, -482), b2y: fluido(-19, -335),
+      b3x: fluido(281.5, 916), b3y: fluido(144.5, 319), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  sobre: {
+    foto: fotoSobre,
+    titulo: 'Sobre',
+    subtitulo: 'A Romasol desenvolve soluções de energia solar e mobilidade elétrica para residências, empresas, indústrias e propriedades rurais.',
+    v: {
+      h: fluido(356, 570), fH: fluido(386, 570), filtro: 'brightness(.647)',
+      veuM: 'var(--cor-azul-marinho-75)', veuD: 'var(--cor-azul-marinho-75)', brM: 'var(--cor-azul-81)', brD: 'var(--cor-azul-81)',
+      tx: fluido(52, 246), tdx: '6px', ty: fluido(121, 261), tFs: fluido(30, 50.13), tLh: fluido(34.98, 55.96),
+      sTopo: fluido(22.02, 26.04), sFs: fluido(16, 23.62), sLh: fluido(18, 26.37), sW: fluido(344, 734),
+      rY: fluido(298, 450), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(339, 1383), b1y: fluido(151.49, 238), b2x: fluido(-126.25, -478), b2y: fluido(-65.25, -335),
+      b3x: fluido(223.25, 920), b3y: fluido(182.13, 319), bT: fluido(153.25, 613), bA: fluido(231.87, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  blog: {
+    foto: fotoBlogDesktop,
+    fotoMobile: fotoBlog,
+    titulo: 'Blog',
+    subtitulo: 'Conteúdos para ajudar você a entender energia solar, armazenamento, economia e mobilidade elétrica.',
+    v: {
+      h: fluido(362, 600), fH: fluido(388, 600),
+      veuM: 'var(--cor-azul-marinho-75)', veuD: 'var(--cor-azul-marinho-75)', brM: 'var(--cor-azul-81)', brD: 'var(--cor-azul-81)',
+      tx: fluido(51, 235), tdx: '-5px', ty: fluido(148, 261), tFs: fluido(30, 50.13), tLh: fluido(13.99, 55.96),
+      sTopo: fluido(24.01, 26.04), sFs: fluido(16, 23.62), sLh: fluido(18, 26.37), sW: fluido(298, 577),
+      rY: fluido(302, 520), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(344, 1374), b1y: fluido(58, 234), b2x: fluido(-121.25, -487), b2y: fluido(-85.25, -339),
+      b3x: fluido(228.25, 911), b3y: fluido(78.25, 315), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  'energia-solar-residencial': {
+    foto: fotoProdutos,
+    rotulo: 'Soluções e Produtos',
+    titulo: 'Energia Solar',
+    v: {
+      h: fluido(283, 570), fH: fluido(290, 900),
+      tx: fluido(50, 240), tdx: '0px', ty: fluido(130, 285),
+      rFs: fluido(11.12, 15.88), rLh: fluido(12.41, 17.73), rDx: fluido(3, 0), rGap: fluido(14.59, 24.27),
+      tFs: fluido(28, 50.13), tLh: fluido(39.17, 55.96),
+      rY: fluido(230, 450), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(397.25, 1374), b1y: fluido(124.25, 402), b2x: fluido(-68, -487), b2y: fluido(-19, -171),
+      b3x: fluido(281.5, 911), b3y: fluido(144.5, 483), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  'kits-para-energia-solar': {
+    foto: fotoKits,
+    rotulo: 'Soluções e Produtos',
+    titulo: 'Kits de Energia Solar',
+    v: {
+      h: fluido(283, 570), fx: fluido(-12, -66), fy: fluido(-19, -42), fW: fluido(512, 2011), fH: fluido(318, 662),
+      veuM: '#020854DA', veuD: 'var(--cor-azul-marinho-75)', brM: 'var(--cor-azul)', brD: 'var(--cor-azul-88)',
+      tx: fluido(50, 240), tdx: '0px', ty: fluido(130, 285),
+      rFs: fluido(11.12, 15.88), rLh: fluido(12.41, 17.73), rDx: fluido(3, 0), rGap: fluido(14.59, 24.27),
+      tFs: fluido(28, 50.13), tLh: fluido(39.17, 55.96),
+      rY: fluido(230, 450), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(397.25, 1380), b1y: fluido(124.25, 319), b2x: fluido(-68, -481), b2y: fluido(-19, -254),
+      b3x: fluido(281.5, 917), b3y: fluido(144.5, 400), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  'sistema-solar-hibrido': {
+    foto: fotoHibrido,
+    rotulo: 'Soluções e Produtos',
+    titulo: 'Sistema Solar Híbrido',
+    v: {
+      h: fluido(283, 570), mb: fluido(0, 3), fx: fluido(-47, -62), fy: fluido(-7, -99), fW: fluido(584, 2005), fH: fluido(305, 791),
+      veuM: '#020854DA', veuD: 'var(--cor-azul-marinho-75)', brM: 'var(--cor-azul)', brD: 'var(--cor-azul-81)',
+      tx: fluido(50, 240), tdx: '0px', ty: fluido(130, 285),
+      rFs: fluido(11.12, 15.88), rLh: fluido(12.41, 17.73), rDx: fluido(3, 0), rGap: fluido(14.59, 24.27),
+      tFs: fluido(28, 50.13), tLh: fluido(39.17, 55.96),
+      rY: fluido(230, 450), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(397.25, 1367), b1y: fluido(124.25, 249), b2x: fluido(-68, -494), b2y: fluido(-19, -324),
+      b3x: fluido(281.5, 904), b3y: fluido(144.5, 330), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  'sistema-solar-off-grid': {
+    foto: fotoOffGrid,
+    rotulo: 'Soluções e Produtos',
+    titulo: 'Sistema Solar Off-Grid',
+    v: {
+      h: fluido(283, 570), fx: fluido(-21, -80), fy: fluido(-7, -59), fW: fluido(515, 2087), fH: fluido(305, 883),
+      veuM: '#020854DA', veuD: 'var(--cor-azul-marinho-75)', brM: 'var(--cor-azul)', brD: 'var(--cor-azul-81)',
+      tx: fluido(50, 240), tdx: '0px', ty: fluido(130, 285),
+      rFs: fluido(11.12, 15.88), rLh: fluido(12.41, 17.73), rDx: fluido(3, 0), rGap: fluido(14.59, 24.27),
+      tFs: fluido(28, 50.13), tLh: fluido(39.17, 55.96),
+      rY: fluido(230, 450), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(397.25, 1380), b1y: fluido(124.25, 182), b2x: fluido(-68, -481), b2y: fluido(-19, -391),
+      b3x: fluido(281.5, 917), b3y: fluido(144.5, 263), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  'bess-armazenamento-de-energia': {
+    foto: fotoProdutos,
+    rotulo: 'Soluções e Produtos',
+    titulo: 'BESS - Armazenamento de Energia',
+    v: {
+      h: fluido(360, 570), fH: fluido(365, 900), veuD: 'var(--cor-azul-marinho-75)', brD: 'var(--cor-azul-81)',
+      tx: fluido(50, 240), tdx: '0px', ty: fluido(130, 285),
+      rFs: fluido(11.12, 15.88), rLh: fluido(12.41, 17.73), rDx: fluido(3, 0), rGap: fluido(14.59, 24.27),
+      tFs: fluido(28, 50.13), tLh: fluido(39.17, 55.96), tW: fluido(321, 812),
+      rY: fluido(303, 450), rX: fluido(-2, 0), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(397.25, 1378), b1y: fluido(124.25, 135), b2x: fluido(-68, -483), b2y: fluido(-19, -438),
+      b3x: fluido(281.5, 915), b3y: fluido(144.5, 216), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  'carregadores-para-veiculos-eletricos': {
+    foto: fotoProdutos,
+    rotulo: 'Soluções e Produtos',
+    titulo: 'Carregadores para Veículos Elétricos',
+    v: {
+      h: fluido(360, 570), fH: fluido(365, 900), veuD: 'var(--cor-azul-marinho-75)', brD: 'var(--cor-azul-81)',
+      tx: fluido(50, 240), tdx: '0px', ty: fluido(130, 285),
+      rFs: fluido(11.12, 15.88), rLh: fluido(12.41, 17.73), rDx: fluido(3, 0), rGap: fluido(14.59, 24.27),
+      tFs: fluido(28, 50.13), tLh: fluido(39.17, 55.96), tW: fluido(321, 858),
+      rY: fluido(303, 450), rX: fluido(-2, 0), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(397.25, 1378), b1y: fluido(124.25, 182), b2x: fluido(-68, -483), b2y: fluido(-19, -391),
+      b3x: fluido(281.5, 915), b3y: fluido(144.5, 263), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  'monitoramento-de-energia': {
+    foto: fotoProdutos,
+    rotulo: 'Soluções e Produtos',
+    titulo: 'Monitoramento de Energia',
+    v: {
+      h: fluido(283, 570), fH: fluido(290, 900), veuD: 'var(--cor-azul-marinho-75)', brD: 'var(--cor-azul-81)',
+      tx: fluido(50, 240), tdx: '0px', ty: fluido(130, 285),
+      rFs: fluido(11.12, 15.88), rLh: fluido(12.41, 17.73), rDx: fluido(3, 0), rGap: fluido(14.59, 24.27),
+      tFs: fluido(28, 50.13), tLh: fluido(39.17, 55.96),
+      rY: fluido(230, 450), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(397.25, 1367), b1y: fluido(124.25, 208), b2x: fluido(-68, -494), b2y: fluido(-19, -365),
+      b3x: fluido(281.5, 904), b3y: fluido(144.5, 289), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  'bicicletas-eletricas': {
+    foto: fotoBicicletas,
+    rotulo: 'Soluções e Produtos',
+    titulo: 'Bicicletas Elétricas',
+    v: {
+      h: fluido(283, 570), fx: fluido(-38, -11), fy: fluido(-7, -88), fW: fluido(540, 1952), fH: fluido(305, 746),
+      veuM: '#020854DA', veuD: 'var(--cor-azul-marinho-75)', brM: 'var(--cor-azul)', brD: 'var(--cor-azul-81)',
+      tx: fluido(50, 240), tdx: '0px', ty: fluido(130, 285),
+      rFs: fluido(11.12, 15.88), rLh: fluido(12.41, 17.73), rDx: fluido(3, 0), rGap: fluido(14.59, 24.27),
+      tFs: fluido(28, 50.13), tLh: fluido(39.17, 55.96),
+      rY: fluido(230, 450), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(397.25, 1374), b1y: fluido(124.25, 191), b2x: fluido(-68, -487), b2y: fluido(-19, -382),
+      b3x: fluido(281.5, 911), b3y: fluido(144.5, 272), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  contato: {
+    foto: fotoContato,
+    titulo: 'Contato',
+    subtitulo: 'Entre em contato com a Romasol',
+    v: {
+      h: fluido(362, 570), fH: fluido(393, 615),
+      veuM: 'var(--cor-azul-marinho-75)', veuD: 'var(--cor-azul-marinho-75)', brM: 'var(--cor-azul-81)', brD: 'var(--cor-azul-81)',
+      tx: fluido(50, 237), tdx: '-3px', ty: fluido(168, 285), tFs: fluido(30, 50.13), tLh: fluido(13.99, 55.96),
+      sTopo: fluido(26.01, 26.04), sFs: fluido(16, 23.62), sLh: fluido(6.59, 26.37), sW: fluido(300, 400),
+      rY: fluido(305, 450), rX: fluido(1.4, 0), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(345, 1378), b1y: fluido(56, 224), b2x: fluido(-120.25, -483), b2y: fluido(-87.25, -349),
+      b3x: fluido(229.25, 915), b3y: fluido(76.25, 305), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+  'trabalhe-conosco': {
+    foto: fotoTrabalhe,
+    titulo: 'Trabalhe Conosco',
+    subtitulo: 'Estamos sempre abertos a conhecer profissionais que desejam trabalhar com energia, tecnologia e atendimento ao cliente.',
+    v: {
+      h: fluido(397, 570), fH: fluido(430, 785),
+      veuM: 'var(--cor-azul-marinho-75)', veuD: 'var(--cor-azul-marinho-75)', brM: 'var(--cor-azul-81)', brD: 'var(--cor-azul-81)',
+      tx: fluido(50, 246), tdx: '6px', ty: fluido(153, 276), tFs: fluido(30, 50.13), tLh: fluido(30.71, 55.96),
+      sTopo: fluido(14.9, 26.04), sFs: fluido(16, 23.62), sLh: fluido(18, 26.37), sW: fluido(330, 707),
+      rY: fluido(339, 450), rX: fluido(-0.6, 0), rW: fluido(4.8, 8), rH: fluido(32.4, 54),
+      b1x: fluido(342.5, 1370), b1y: fluido(56, 224), b2x: fluido(-122.75, -491), b2y: fluido(-87.25, -349),
+      b3x: fluido(226.75, 907), b3y: fluido(76.25, 305), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+    },
+  },
+};
+const cfg = variante ? variantes[variante] : undefined;
+const larguras = [640, 1280, 1920, 2560];
+const sizes = cfg?.v.fW ?? '100vw';
+// Mantém a foto específica do mobile, gerando só WebP para cada origem.
+const art = cfg?.fotoMobile && {
+  mobile: await getImage({ ...opcoesImagem(cfg.fotoMobile, [640, 1280, 1920]), quality: 75 }),
+  desktop: await getImage({ ...opcoesImagem(cfg.foto, [1280, 1920, 2560]), quality: 75 }),
+};
+const estilo = cfg && varsCss(cfg.v);
+---
+{!cfg ? secao && <Pendente secao={secao} /> : (
+<section class="hp" style={estilo} aria-labelledby="hp-titulo">
+  <div class="hp__foto" aria-hidden="true">
+    {art ? (
+      <picture>
+        <source media="(max-width: 1023.98px)" type="image/webp" srcset={art.mobile.srcSet.attribute} sizes={sizes} />
+        <img src={art.desktop.src} srcset={art.desktop.srcSet.attribute} sizes={sizes} alt="" width={art.desktop.attributes.width} height={art.desktop.attributes.height} loading="eager" fetchpriority="high" decoding="async" />
+      </picture>
+    ) : (
+      <Imagem src={cfg.foto} alt="" widths={larguras} sizes={sizes} loading="eager" fetchpriority="high" />
+    )}
+  </div>
+  <div class="hp__brilhos" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="hp__texto">
+    {cfg.rotulo && <p class="hp__rotulo">{cfg.rotulo}</p>}
+    <h1 id="hp-titulo">{cfg.titulo}</h1>
+    {cfg.subtitulo && <p class="hp__sub">{cfg.subtitulo}</p>}
+  </div>
+  <span class="hp__rolagem" aria-hidden="true"></span>
+</section>
+)}
+
+<style>
+  .hp { position: relative; height: var(--h); margin-bottom: var(--mb, 0px); overflow: hidden; color: var(--cor-branco); isolation: isolate; }
+  .hp__foto { position: absolute; left: var(--fx, 0px); top: var(--fy, 0px); width: var(--fW, 100%); height: var(--fH); z-index: -3; }
+  .hp__foto :global(img) { width: 100%; height: 100%; object-fit: cover; filter: var(--filtro, none); }
+  .hp__foto::after { content: ''; position: absolute; inset: 0; background: var(--veuM, var(--cor-azul-marinho-42)); }
+
+  .hp__brilhos { position: absolute; inset: 0; opacity: .56; z-index: -1; pointer-events: none; }
+  .hp__brilhos span { position: absolute; width: var(--bT); height: var(--bA, var(--bT)); border-radius: 50%; background: var(--brM, var(--cor-azul)); filter: blur(var(--bB)); }
+  .hp__brilhos span:nth-child(1) { left: var(--b1x); top: var(--b1y); }
+  .hp__brilhos span:nth-child(2) { left: var(--b2x); top: var(--b2y); opacity: .7; }
+  .hp__brilhos span:nth-child(3) { left: var(--b3x); top: var(--b3y); }
+
+  .hp__texto { position: absolute; left: var(--tx); top: var(--ty); right: var(--margem); }
+  .hp__texto h1 { max-width: var(--tW, none); font: 900 var(--tFs)/var(--tLh) var(--fonte-principal); letter-spacing: -0.02em; }
+  .hp__rotulo { margin-left: var(--rDx); font: 900 var(--rFs)/var(--rLh) var(--fonte-principal); letter-spacing: .34em; text-transform: uppercase; word-spacing: .3em; }
+  .hp__rotulo + h1 { margin-top: var(--rGap); }
+  .hp__texto .hp__sub { width: var(--sW); max-width: 100%; margin-top: var(--sTopo); font: 500 var(--sFs)/var(--sLh) var(--fonte-principal); }
+
+  .hp__rolagem { position: absolute; left: calc(50% - var(--rW) / 2 + var(--rX, 0px)); top: var(--rY); width: var(--rW); height: var(--rH); border-radius: var(--raio-pill); background: var(--cor-cinza-claro); overflow: hidden; }
+  .hp__rolagem::after { content: ''; position: absolute; inset: 0 0 auto; height: 59.26%; border-radius: inherit; background: var(--cor-branco); animation: rolagem-indicador 1.6s ease-in-out infinite; }
+  @keyframes rolagem-indicador { from { translate: 0 -100%; } to { translate: 0 170%; } }
+
+  @media (min-width: 1024px) {
+    .hp__texto { left: calc(var(--margem) + var(--tdx, 4px)); }
+    .hp__foto::after { background: var(--veuD, var(--cor-azul-marinho-42)); }
+    .hp__brilhos span { background: var(--brD, var(--cor-azul)); }
+  }
+</style>

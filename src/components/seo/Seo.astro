@@ -1,0 +1,97 @@
+---
+/**
+ * <head> de SEO de todas as páginas: título, descrição, canonical, robots, Open Graph, Twitter e JSON-LD.
+ *
+ * JSON-LD (um @graph por página):
+ *   - LocalBusiness da Romasol (endereço, telefones e redes vêm do painel)
+ *   - WebSite e WebPage
+ *   - o que a página acrescentar em `dadosEstruturados` (ex.: BlogPosting e BreadcrumbList nos posts)
+ */
+import { getImage } from 'astro:assets';
+import { SITE } from '@/config/site';
+import { formatarCelular, getConfiguracoes } from '@/lib/conteudo';
+import logo from '@/assets/imagens/logos/romasol-horizontal-cor.png';
+
+type Json = Record<string, unknown>;
+export interface Props {
+  titulo: string;
+  descricao?: string;
+  /** imagem de compartilhamento; sem ela usa public/og-image.jpg */
+  imagem?: ImageMetadata;
+  imagemAlt?: string;
+  tipo?: 'website' | 'article';
+  noindex?: boolean;
+  /** só para posts */
+  publicado?: Date;
+  atualizado?: Date;
+  dadosEstruturados?: Json[];
+}
+
+const { titulo, imagemAlt, tipo = 'website', noindex = false, publicado, atualizado, dadosEstruturados = [] } = Astro.props;
+const config = await getConfiguracoes();
+const site = Astro.site!;
+const descricao = Astro.props.descricao?.trim() || config.descricao;
+const canonical = new URL(Astro.url.pathname, site).href;
+
+const og = Astro.props.imagem
+  ? new URL((await getImage({ src: Astro.props.imagem, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src, site).href
+  : new URL('/og-image.jpg', site).href;
+const logoUrl = new URL((await getImage({ src: logo, width: 600, format: 'png' })).src, site).href;
+
+const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1';
+
+const e = config.endereco;
+const redes = Object.values(config.redes).filter(Boolean);
+const empresa: Json = {
+  '@type': 'LocalBusiness',
+  '@id': `${site.href}#empresa`,
+  name: SITE.nome,
+  url: site.href,
+  logo: logoUrl,
+  image: logoUrl,
+  description: config.descricao,
+  telephone: [config.telefone, formatarCelular(config.whatsapp.numero)],
+  ...(config.email && { email: config.email }),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: e.logradouro,
+    addressLocality: e.cidade,
+    addressRegion: e.uf,
+    postalCode: e.cep,
+    addressCountry: 'BR',
+  },
+  ...(e.mapa && { hasMap: e.mapa }),
+  ...(redes.length && { sameAs: redes }),
+};
+const grafo = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    empresa,
+    { '@type': 'WebSite', '@id': `${site.href}#site`, url: site.href, name: SITE.nome, inLanguage: SITE.idioma, publisher: { '@id': `${site.href}#empresa` } },
+    { '@type': 'WebPage', '@id': `${canonical}#pagina`, url: canonical, name: titulo, description: descricao, inLanguage: SITE.idioma, isPartOf: { '@id': `${site.href}#site` } },
+    ...dadosEstruturados,
+  ],
+};
+// "<" escapado para o JSON não fechar a tag <script> se algum texto do painel contiver "</script>"
+const jsonLd = JSON.stringify(grafo).replace(/</g, '\\u003c');
+---
+<title>{titulo}</title>
+<meta name="description" content={descricao} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={robots} />
+
+<meta property="og:type" content={tipo} />
+<meta property="og:site_name" content={SITE.nome} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={titulo} />
+<meta property="og:description" content={descricao} />
+<meta property="og:image" content={og} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imagemAlt ?? titulo} />
+{publicado && <meta property="article:published_time" content={publicado.toISOString()} />}
+{atualizado && <meta property="article:modified_time" content={atualizado.toISOString()} />}
+<meta name="twitter:card" content="summary_large_image" />
+
+<script type="application/ld+json" is:inline set:html={jsonLd} />

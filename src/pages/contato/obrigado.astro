@@ -1,0 +1,11 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import Confirmacao from '@/components/secoes/compartilhadas/Confirmacao.astro';
+import CtaFinal from '@/components/secoes/compartilhadas/CtaFinal.astro';
+---
+<BaseLayout titulo="Mensagem enviada" descricao="Recebemos sua mensagem." noindex>
+  <HeroPagina variante="contato" />
+  <Confirmacao titulo={['Mensagem ', 'enviada']} texto="Obrigado pelo contato. A equipe da Romasol vai responder pelo WhatsApp ou pelo e-mail informado." />
+  <CtaFinal variante="contato" />
+</BaseLayout>

@@ -1,0 +1,127 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import Botao from '@/components/ui/Botao.astro';
+import Pendente from '@/components/ui/Pendente.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { getConfiguracoes, linkWhatsapp } from '@/lib/conteudo';
+import type { SecaoFigma } from '@/lib/figma';
+import foto from '@/assets/imagens/landing-page-cta-final.jpg';
+
+export type VarianteCta = 'energia-solar-residencial' | 'kits-para-energia-solar' | 'sistema-solar-hibrido' | 'sistema-solar-off-grid' | 'bess-armazenamento-de-energia' | 'carregadores-para-veiculos-eletricos' | 'monitoramento-de-energia' | 'bicicletas-eletricas' | 'contato';
+interface Props { variante?: VarianteCta; secao?: SecaoFigma }
+const { variante, secao } = Astro.props;
+
+type Par = [number, number];
+interface Variante {
+  titulo: string[];
+  texto: string;
+  mensagem: string;
+  v?: Record<string, string>;
+  botao?: { largura: Par; peso: number | Par };
+}
+const variantes: Record<VarianteCta, Variante> = {
+  'energia-solar-residencial': {
+    titulo: ['Quer produzir sua', 'própria energia?'],
+    texto: 'Converse com a equipe da Romasol e conheça uma solução adequada para sua residência, empresa ou campo.',
+    mensagem: 'Olá! Vim pelo site e quero produzir minha própria energia com a Romasol.',
+  },
+  'kits-para-energia-solar': {
+    titulo: ['Precisa encontrar o kit ideal?'],
+    texto: 'Fale com a equipe da Romasol e informe as características do seu projeto.',
+    mensagem: 'Olá! Vim pelo site e preciso de ajuda para encontrar o kit de energia solar ideal.',
+    v: { topo: fluido(63, 224), tW: fluido(294, 666), pTopo: fluido(25.52, 45.01), pW: fluido(270, 659) },
+    botao: { largura: [285.63, 464], peso: [700, 900] },
+  },
+  'sistema-solar-hibrido': {
+    titulo: ['Mais autonomia para sua energia.'],
+    texto: 'Fale com a Romasol e descubra como configurar um sistema híbrido para sua necessidade.',
+    mensagem: 'Olá! Vim pelo site e quero saber como configurar um sistema solar híbrido.',
+    v: { topo: fluido(63, 174), tW: fluido(294, 666), pTopo: fluido(25.52, 41.02), pW: fluido(270, 659) },
+    botao: { largura: [285.63, 457], peso: [700, 900] },
+  },
+  'sistema-solar-off-grid': {
+    titulo: ['Precisa de energia em um local afastado?'],
+    texto: 'Converse com a equipe da Romasol.',
+    mensagem: 'Olá! Vim pelo site e preciso de energia solar para um local afastado (sistema off-grid).',
+    v: { topo: fluido(63, 174), base: fluido(63.25, 166), tW: fluido(315, 666), pTopo: fluido(27.52, 52.02), pW: fluido(276, 659), bTopo: fluido(35.12, 90.19) },
+    botao: { largura: [285.63, 457], peso: [700, 900] },
+  },
+  'bess-armazenamento-de-energia': {
+    titulo: ['Transforme energia armazenada em disponibilidade.'],
+    texto: 'Fale com a Romasol para avaliar uma solução BESS para seu projeto.',
+    mensagem: 'Olá! Vim pelo site e quero avaliar uma solução BESS para o meu projeto.',
+    v: { tW: fluido(416.25, 744), pTopo: fluido(26.78, 52.02), pW: fluido(368, 659), bTopo: fluido(25.24, 58.38) },
+    botao: { largura: [285.63, 457], peso: [700, 900] },
+  },
+  'carregadores-para-veiculos-eletricos': {
+    titulo: ['Leve o carregamento elétrico para o seu espaço.'],
+    texto: 'Converse com a Romasol para encontrar a solução adequada.',
+    mensagem: 'Olá! Vim pelo site e quero levar o carregamento de veículos elétricos para o meu espaço.',
+    v: { topo: fluido(55, 174), tW: fluido(330, 716), pTopo: fluido(25.78, 52.02), pW: fluido(368, 659), bTopo: fluido(25.24, 58.38) },
+    botao: { largura: [285.63, 457], peso: [700, 900] },
+  },
+  'monitoramento-de-energia': {
+    titulo: ['Acompanhe de perto a', 'sua energia.'],
+    texto: 'Converse com a equipe da Romasol para saber mais sobre as possibilidades de monitoramento de energia.',
+    mensagem: 'Olá! Vim pelo site e quero saber mais sobre o monitoramento de energia.',
+    v: { tW: fluido(416.25, 716), pTopo: fluido(34.52, 52.02), pW: fluido(368, 659), bTopo: fluido(31.36, 58.38) },
+    botao: { largura: [285.63, 457], peso: [700, 900] },
+  },
+  'bicicletas-eletricas': {
+    titulo: ['Mais liberdade para', 'se movimentar.'],
+    texto: 'Converse com a equipe da Romasol para conhecer as opções de bicicletas elétricas e encontrar a alternativa mais adequada para sua rotina.',
+    mensagem: 'Olá! Vim pelo site e quero conhecer as opções de bicicletas elétricas.',
+    v: { topo: fluido(55, 174), base: fluido(39.25, 166), tW: fluido(294, 716), pTopo: fluido(26.52, 52.02), pW: fluido(304, 932), bTopo: fluido(33.48, 58.38) },
+  },
+  contato: {
+    titulo: ['Prefere conversar agora?'],
+    texto: 'Fale com a equipe pelo WhatsApp.',
+    mensagem: 'Olá! Vim pelo site e quero falar com a equipe da Romasol.',
+    v: {
+      topo: fluido(45, 128), base: fluido(45.25, 104), tFs: fluido(30, 48.36), tLh: fluido(44, 53.99), tW: fluido(416.25, 716),
+      pTopo: fluido(16, 52.01), pW: fluido(251, 420), pFs: fluido(17, 28.5), pLh: fluido(31, 31.81), bTopo: fluido(28, 52.19),
+    },
+    botao: { largura: [285.63, 457], peso: [700, 900] },
+  },
+};
+const cfg = variante && variantes[variante];
+const { whatsapp } = await getConfiguracoes();
+
+const padrao = {
+  topo: fluido(54, 174), base: fluido(54.25, 166), fH: fluido(1132, 700),
+  tFs: fluido(30.23, 48.36), tLh: fluido(33.74, 53.99), tW: fluido(416.25, 666),
+  pTopo: fluido(34.52, 41.02), pW: fluido(368, 721), pFs: fluido(17.81, 28.5), pLh: fluido(19.88, 31.81),
+  bTopo: fluido(31.36, 69.38),
+  e1x: fluido(383, 1416), e1y: fluido(279, 174), e1: fluido(141, 564), e1b: fluido(59.25, 236.98),
+  e2x: fluido(-73.25, -293), e2y: fluido(-54, -216), e2: fluido(266.75, 1067), e2b: fluido(112.08, 448.32),
+};
+const v = { ...padrao, ...cfg?.v };
+const botao = { largura: [285.63, 457] as Par, peso: 700 as number | Par, ...cfg?.botao };
+---
+{!cfg ? secao && <Pendente secao={secao} /> : (
+<section class="ctaf" style={varsCss(v)} aria-labelledby="ctaf-titulo">
+  <div class="ctaf__fundo" aria-hidden="true"><Imagem src={foto} alt="" widths={[640, 1280, 1920]} sizes="100vw" quality={65} /></div>
+  <span class="ctaf__brilho ctaf__brilho--1" aria-hidden="true"></span>
+  <span class="ctaf__brilho ctaf__brilho--2" aria-hidden="true"></span>
+  <h2 id="ctaf-titulo">{cfg.titulo.map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>
+  <p>{cfg.texto}</p>
+  <Botao class="ctaf__botao" href={linkWhatsapp(whatsapp.numero, cfg.mensagem)} externo texto="Falar conosco pelo WhatsApp" variante="vidro" peso={botao.peso}
+    largura={botao.largura} altura={[48.75, 78]} fonte={[14.26, 22.82]} alturaLinha={[15.92, 25.47]}
+    circulo={[19.83, 31.72]} seta={[10, 16]} gap={[5.36, 8.58]} borda={[0.7, 1.1]} blur={[62.4, 99.84]} />
+</section>
+)}
+
+<style>
+  .ctaf { position: relative; display: flex; flex-direction: column; align-items: center; padding: var(--topo) var(--margem) var(--base); overflow: hidden; color: var(--cor-branco); text-align: center; isolation: isolate; background: var(--cor-azul-marinho); }
+  .ctaf__fundo { position: absolute; inset: 0 0 auto; height: var(--fH); z-index: -2; }
+  .ctaf__fundo :global(img) { width: 100%; height: 100%; object-fit: cover; filter: brightness(.45); }
+  .ctaf__fundo::after { content: ''; position: absolute; inset: 0; background: var(--cor-azul-marinho-28); }
+  .ctaf__brilho { position: absolute; border-radius: 50%; z-index: -1; pointer-events: none; }
+  .ctaf__brilho--1 { left: var(--e1x); top: var(--e1y); width: var(--e1); height: var(--e1); background: var(--cor-branco); opacity: .51; filter: blur(var(--e1b)); }
+  .ctaf__brilho--2 { left: var(--e2x); top: var(--e2y); width: var(--e2); height: var(--e2); background: var(--cor-azul); opacity: .17; filter: blur(var(--e2b)); }
+
+  h2 { width: var(--tW); max-width: 100%; font: 900 var(--tFs)/var(--tLh) var(--fonte-principal); letter-spacing: -0.02em; }
+  p { width: var(--pW); max-width: 100%; margin-top: var(--pTopo); font: 400 var(--pFs)/var(--pLh) var(--fonte-principal); letter-spacing: -0.02em; }
+  .ctaf :global(.ctaf__botao) { margin-top: var(--bTopo); }
+</style>

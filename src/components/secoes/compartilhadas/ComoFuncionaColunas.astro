@@ -1,0 +1,102 @@
+---
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+
+export type VarianteColunas = 'kits-para-energia-solar' | 'sistema-solar-hibrido' | 'sistema-solar-off-grid' | 'bicicletas-eletricas';
+interface Props { variante: VarianteColunas }
+const { variante } = Astro.props;
+
+const variantes: Record<VarianteColunas, { comoFunciona: string[]; descricao: string[]; v?: Record<string, string> }> = {
+  'kits-para-energia-solar': {
+    comoFunciona: [
+      'O kit reúne os equipamentos que fazem parte de um sistema fotovoltaico em uma solução integrada.',
+      'A configuração pode variar de acordo com a potência necessária, o consumo e as características do local onde o sistema será instalado.',
+    ],
+    descricao: [
+      'Os Kits de Energia Solar são indicados para quem busca reunir os componentes necessários para desenvolver um projeto de geração fotovoltaica.',
+      'A definição dos equipamentos deve considerar as necessidades específicas de cada instalação.',
+    ],
+  },
+  'sistema-solar-hibrido': {
+    comoFunciona: [
+      'Os painéis solares geram energia para o imóvel, enquanto o sistema também pode armazenar parte dela em baterias.',
+      'Essa energia armazenada pode ser utilizada de acordo com a configuração do projeto, inclusive para manter cargas primárias em funcionamento quando necessário.',
+    ],
+    descricao: [
+      'O Sistema Solar Híbrido é indicado para quem busca unir economia, armazenamento de energia e maior autonomia.',
+      'A capacidade das baterias e os equipamentos que serão atendidos são definidos de acordo com as necessidades de cada projeto.',
+    ],
+    v: {
+      topo: fluido(36, 101), base: fluido(33, 101.7), tLh: fluido(28.2, 45.12), pTopo: fluido(17.8, 28.88), pLh: fluido(21, 33.75),
+      gap: fluido(36, 0), c1W: fluido(371, 668), c2W: fluido(371, 603), c2D: '603', c2Mr: '50', mLargura: '77.29%', mDx: fluido(-3.5, 0),
+    },
+  },
+  'sistema-solar-off-grid': {
+    comoFunciona: [
+      'Os painéis solares geram a energia necessária para o local e baterias armazenam parte dessa geração para utilização quando não houver produção solar suficiente.',
+      'Diferentemente do sistema conectado à rede, o Off-Grid pode operar de forma independente da concessionária.',
+    ],
+    descricao: [
+      'O Sistema Solar Off-Grid é indicado principalmente para propriedades rurais, locais isolados e regiões onde não existe acesso adequado à rede elétrica.',
+      'O sistema é dimensionado conforme os equipamentos que precisam ser alimentados e a necessidade de autonomia do local.',
+    ],
+    v: {
+      topo: fluido(36, 101), base: fluido(33, 101.7), tLh: fluido(28.2, 45.12), pTopo: fluido(17.8, 28.88), pLh: fluido(21, 33.75),
+      gap: fluido(36, 0), c1W: fluido(371, 638), c1D: '638', c2W: fluido(371, 603), c2D: '603', c2Mr: '50', mLargura: '77.29%', mDx: fluido(-3.5, 0),
+    },
+  },
+  'bicicletas-eletricas': {
+    comoFunciona: [
+      'As bicicletas elétricas utilizam um motor elétrico para auxiliar a pedalada, tornando os deslocamentos mais leves e confortáveis.',
+      'A assistência elétrica ajuda em trajetos urbanos, subidas e percursos mais longos, oferecendo mais praticidade para diferentes tipos de uso.',
+    ],
+    descricao: [
+      'As Bicicletas Elétricas são uma solução de eletromobilidade para quem busca praticidade, economia e eficiência nos deslocamentos.',
+      'Podem ser utilizadas no dia a dia, em momentos de lazer ou na rotina de trabalho, oferecendo uma alternativa moderna de mobilidade com apoio da tecnologia elétrica.',
+    ],
+    v: {
+      topo: fluido(36, 101), base: fluido(33, 101.7), tLh: fluido(28.2, 45.12), pTopo: fluido(17.8, 28.88), p2Topo: fluido(12.8, 28.88), pFs: fluido(16, 26), pLh: fluido(21, 33.75),
+      gap: fluido(41, 0), c1W: fluido(371, 549), c1D: '549', c1Ml: '4', c2W: fluido(371, 670), c2D: '670', c2Mr: '50', mLargura: '77.29%', mDx: fluido(-3.5, 0),
+    },
+  },
+};
+const cfg = variantes[variante];
+
+const padrao = {
+  topo: fluido(46, 101), base: fluido(47, 101.5),
+  tFs: fluido(25, 40), tLh: fluido(25.19, 45.12), pTopo: fluido(17.03, 28.88), pFs: fluido(16, 26), pLh: fluido(18.85, 33.75),
+  gap: fluido(34.68, 0), c1W: fluido(373, 668), c2W: fluido(363, 584),
+  c1D: '668', c2D: '584', c2Mr: '81', mLargura: 'calc(373 / 480 * 100%)',
+};
+const v = { ...padrao, ...cfg.v };
+---
+<section class="cfc" style={varsCss(v)} aria-labelledby="cfc-titulo">
+  <div class="cfc__conteudo">
+    <div class="cfc__coluna cfc__coluna--1">
+      <h2 id="cfc-titulo">Como <strong>funciona?</strong></h2>
+      <div class="cfc__texto">{cfg.comoFunciona.map((t) => <p>{t}</p>)}</div>
+    </div>
+    <div class="cfc__coluna cfc__coluna--2">
+      <h2 class="cfc__descricao">Descrição</h2>
+      <div class="cfc__texto">{cfg.descricao.map((t) => <p>{t}</p>)}</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cfc { padding: var(--topo) 0 var(--base); background: var(--cor-cinza-fundo); color: var(--cor-azul-marinho); }
+  .cfc__conteudo { display: flex; flex-direction: column; gap: var(--gap); width: var(--mLargura); margin-inline: auto; position: relative; left: var(--mDx, 0px); }
+  .cfc__coluna--1 { max-width: var(--c1W); }
+  .cfc__coluna--2 { max-width: var(--c2W); }
+  .cfc h2 { font: 400 var(--tFs)/var(--tLh) var(--fonte-principal); }
+  .cfc h2 strong, .cfc .cfc__descricao { font-weight: 900; color: var(--cor-azul); }
+  .cfc__texto { margin-top: var(--pTopo); font: 400 var(--pFs)/var(--pLh) var(--fonte-principal); }
+  .cfc__coluna--2 .cfc__texto { margin-top: var(--p2Topo, var(--pTopo)); }
+  .cfc__texto p + p { margin-top: var(--pLh); } /* linha em branco entre os parágrafos */
+
+  @media (min-width: 1024px) {
+    .cfc__conteudo { flex-direction: row; justify-content: space-between; width: auto; max-width: calc(var(--conteudo) + 2 * var(--margem)); padding-inline: var(--margem); }
+    .cfc__coluna--1 { width: calc(var(--c1D) / 1440 * 100%); max-width: none; margin-left: calc(var(--c1Ml, 14) / 1440 * 100%); }
+    .cfc__coluna--2 { width: calc(var(--c2D) / 1440 * 100%); max-width: none; margin-right: calc(var(--c2Mr) / 1440 * 100%); }
+  }
+</style>

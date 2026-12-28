@@ -1,0 +1,255 @@
+---
+import Vetor from '@/components/ui/Vetor.astro';
+import Icone from '@/components/ui/Icone.astro';
+import Pendente from '@/components/ui/Pendente.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import type { SecaoFigma } from '@/lib/figma';
+
+export type VarianteFormulario = 'contato' | 'trabalhe-conosco';
+interface Props { variante?: VarianteFormulario; secao?: SecaoFigma }
+const { variante, secao } = Astro.props;
+
+const ACAO = '/api/contato.php';
+const ANEXO_MAX_MB = 5;
+
+interface Campo {
+  id: string;
+  nome: string;
+  rotulo: string;
+  tipo: 'texto' | 'tel' | 'email' | 'select' | 'moeda' | 'arquivo' | 'mensagem';
+  placeholder?: string;
+  opcoes?: string[];
+  obrigatorio?: boolean;
+  /** ocupa as duas colunas no desktop */
+  largo?: boolean;
+  autocomplete?: string;
+  inputmode?: 'text' | 'tel' | 'email' | 'url' | 'decimal';
+  max?: number;
+}
+interface Variante {
+  titulo: [string, string];
+  assunto: string;
+  obrigado: string;
+  campos: Campo[];
+  /** fundo da seção */
+  fundo?: string;
+  v: Record<string, string>;
+}
+
+const nome: Campo = { id: 'nome', nome: 'nome', rotulo: 'Nome completo', tipo: 'texto', placeholder: 'Digite seu nome', obrigatorio: true, largo: true, autocomplete: 'name', max: 120 };
+const whatsapp: Campo = { id: 'whatsapp', nome: 'whatsapp', rotulo: 'WhatsApp', tipo: 'tel', placeholder: 'Informe um número para contato', obrigatorio: true, autocomplete: 'tel-national' };
+const email: Campo = { id: 'email', nome: 'email', rotulo: 'E-mail', tipo: 'email', placeholder: 'Exemplo: nome@empresa.com', obrigatorio: true, autocomplete: 'email', max: 160 };
+
+const variantes: Record<VarianteFormulario, Variante> = {
+  contato: {
+    titulo: ['Formulário de ', 'Contato'],
+    assunto: 'Novo contato pelo site da Romasol',
+    obrigado: '/contato/obrigado/',
+    campos: [
+      nome, whatsapp, email,
+      { id: 'solucao', nome: 'solucao', rotulo: 'Qual solução você procura?', tipo: 'select', placeholder: 'Selecione a solução', obrigatorio: true,
+        opcoes: ['Energia Solar', 'Kits de Energia Solar', 'Sistema Solar Híbrido', 'Sistema Solar Off-Grid', 'BESS - Armazenamento de Energia',
+          'Carregadores para Veículos Elétricos', 'Monitoramento de Energia', 'Bicicletas Elétricas', 'Outra / ainda não sei'] },
+      { id: 'conta', nome: 'conta', rotulo: 'Valor médio da conta de energia', tipo: 'moeda', max: 12 },
+      { id: 'mensagem', nome: 'mensagem', rotulo: 'Mensagem', tipo: 'mensagem', placeholder: 'Conte brevemente o que você precisa', obrigatorio: true, largo: true, max: 2000 },
+    ],
+    v: {
+      topo: fluido(44, 96), base: fluido(41.64, 63.9),
+      tFs: fluido(25.83, 40), tLh: fluido(29.14, 45.12), fTopo: fluido(42.86, 75.88), fW: 'calc(370 / 480 * 100%)',
+      lFs: fluido(15.11, 25.96), lGap: fluido(5.6, 10),
+      cH: fluido(39.56, 68), mH: fluido(104.72, 178), cR: fluido(4.7, 8), cB: fluido(0.6, 1), cPx: fluido(11.6, 20), cPy: fluido(11.6, 20),
+      cFs: fluido(14.07, 24.18), seta: fluido(7.56, 13), ico: fluido(13.52, 24), icoGap: fluido(5.63, 10),
+      gap: fluido(15.41, 36), bTopo: fluido(15.41, 31),
+    },
+  },
+  'trabalhe-conosco': {
+    titulo: ['', 'Formulário'],
+    assunto: 'Novo currículo pelo site da Romasol (Trabalhe Conosco)',
+    obrigado: '/trabalhe-conosco/obrigado/',
+    fundo: 'var(--cor-cinza-fundo-3)',
+    campos: [
+      nome, whatsapp, email,
+      { id: 'cidade', nome: 'cidade', rotulo: 'Cidade / Estado', tipo: 'texto', placeholder: 'Informe sua cidade e estado aqui', obrigatorio: true, autocomplete: 'address-level2', max: 80 },
+      { id: 'area', nome: 'area', rotulo: 'Área de interesse', tipo: 'texto', placeholder: 'Informe a área de interesse', obrigatorio: true, max: 80 },
+      { id: 'linkedin', nome: 'linkedin', rotulo: 'LinkedIn', tipo: 'texto', placeholder: 'Cole o link do seu perfil no LinkedIn aqui', inputmode: 'url', autocomplete: 'url', max: 200 },
+      { id: 'curriculo', nome: 'curriculo', rotulo: 'Anexar currículo', tipo: 'arquivo', placeholder: 'Selecionar arquivo (PDF/Word)', obrigatorio: true },
+      { id: 'mensagem', nome: 'mensagem', rotulo: 'Mensagem', tipo: 'mensagem', placeholder: 'Conte brevemente o que você precisa', largo: true, max: 2000 },
+    ],
+    v: {
+      topo: fluido(51, 96), base: fluido(53.15, 95.8),
+      tFs: fluido(26, 40), tLh: fluido(11.28, 45.12), fTopo: fluido(43.72, 75.88), fW: 'calc(365 / 480 * 100%)',
+      lFs: fluido(14.63, 25.96), lGap: fluido(5.03, 10),
+      cH: fluido(38.3, 68), mH: fluido(101.39, 178), cR: fluido(4.5, 8), cB: fluido(0.6, 1), cPx: fluido(11.3, 20), cPy: fluido(11.3, 20),
+      cFs: fluido(13.62, 24.18), seta: fluido(7.56, 13), ico: fluido(13.52, 24), icoGap: fluido(5.63, 10),
+      gap: fluido(15.77, 36), bTopo: fluido(15.77, 36),
+    },
+  },
+};
+const cfg = variante && variantes[variante];
+const estilo = cfg && varsCss({ ...cfg.v, ...(cfg.fundo ? { fundo: cfg.fundo } : {}) });
+const fid = (c: Campo) => `f-${c.id}`;
+---
+{!cfg ? secao && <Pendente secao={secao} /> : (
+<section class="form" style={estilo} aria-labelledby="form-titulo">
+  <h2 id="form-titulo">{cfg.titulo[0]}<strong>{cfg.titulo[1]}</strong></h2>
+  <form class="form__campos" action={ACAO} method="POST" enctype="multipart/form-data" data-anexo-max={ANEXO_MAX_MB} data-obrigado={cfg.obrigado}>
+    <input type="hidden" name="_tipo" value={variante} />
+    <input type="text" name="_honey" class="form__armadilha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    {cfg.campos.map((c) => (
+      <div class:list={['campo', { 'campo--largo': c.largo }]}>
+        <label for={fid(c)}>{c.rotulo}</label>
+        {c.tipo === 'texto' || c.tipo === 'email' ? (
+          <input id={fid(c)} name={c.nome} type={c.tipo === 'email' ? 'email' : 'text'} placeholder={c.placeholder} autocomplete={c.autocomplete}
+            inputmode={c.inputmode} required={c.obrigatorio} maxlength={c.max} />
+        ) : c.tipo === 'tel' ? (
+          <input id={fid(c)} class="campo__tel" name={c.nome} type="tel" placeholder={c.placeholder} autocomplete={c.autocomplete} inputmode="tel"
+            required={c.obrigatorio} maxlength="20" pattern="[\d\s()+-]{10,20}" title="Informe o DDD e o número, por exemplo (34) 99999-9999." />
+        ) : c.tipo === 'select' ? (
+          <div class="campo__select">
+            <select id={fid(c)} name={c.nome} required={c.obrigatorio}>
+              <option value="" disabled selected>{c.placeholder}</option>
+              {c.opcoes!.map((o) => <option>{o}</option>)}
+            </select>
+            <Vetor class="campo__seta" arquivo="polygon-3-eb90c24d.svg" />
+          </div>
+        ) : c.tipo === 'moeda' ? (
+          <>
+            <div class="campo__caixa campo__moeda">
+              <span aria-hidden="true">R$</span>
+              <input id={fid(c)} name={c.nome} type="text" inputmode="decimal" autocomplete="off" maxlength={c.max} aria-describedby={`${fid(c)}-ajuda`} />
+            </div>
+            <span id={`${fid(c)}-ajuda`} class="sr-only">Em reais, por mês. Opcional.</span>
+          </>
+        ) : c.tipo === 'arquivo' ? (
+          <>
+            <div class="campo__caixa campo__arquivo">
+              <input id={fid(c)} name={c.nome} type="file" required={c.obrigatorio} aria-describedby={`${fid(c)}-ajuda`}
+                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+              <Icone class="campo__ico" name="akar-icons--download" />
+              <span class="campo__arquivo-nome" data-vazio={c.placeholder}>{c.placeholder}</span>
+            </div>
+            <span id={`${fid(c)}-ajuda`} class="sr-only">PDF ou Word, até {ANEXO_MAX_MB} MB.</span>
+          </>
+        ) : (
+          <textarea id={fid(c)} name={c.nome} placeholder={c.placeholder} required={c.obrigatorio} maxlength={c.max}></textarea>
+        )}
+      </div>
+    ))}
+    <p class="form__status" role="alert" hidden></p>
+    <button class="form__enviar" type="submit">Enviar</button>
+  </form>
+</section>
+)}
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('.form__campos')) {
+    // máscara do WhatsApp: (34) 99999-9999
+    form.querySelector<HTMLInputElement>('.campo__tel')?.addEventListener('input', (e) => {
+      const tel = e.currentTarget as HTMLInputElement;
+      const d = tel.value.replace(/\D/g, '').slice(0, 11);
+      tel.value = d.length <= 2 ? d.replace(/^(\d{1,2})/, '($1')
+        : d.length <= 6 ? d.replace(/^(\d{2})(\d+)/, '($1) $2')
+        : d.length <= 10 ? d.replace(/^(\d{2})(\d{4})(\d+)/, '($1) $2-$3')
+        : d.replace(/^(\d{2})(\d{5})(\d+)/, '($1) $2-$3');
+    });
+
+    // anexo: mostra o nome do arquivo e recusa tipos e tamanhos fora do aceito
+    const arquivo = form.querySelector<HTMLInputElement>('input[type="file"]');
+    const nome = form.querySelector<HTMLElement>('.campo__arquivo-nome');
+    const maxMb = Number(form.dataset.anexoMax);
+    arquivo?.addEventListener('change', () => {
+      const f = arquivo.files?.[0];
+      let erro = '';
+      if (f && !/\.(pdf|docx?)$/i.test(f.name)) erro = 'Envie o currículo em PDF ou Word.';
+      else if (f && f.size > maxMb * 1024 * 1024) erro = `O arquivo tem mais de ${maxMb} MB. Envie uma versão menor.`;
+      arquivo.setCustomValidity(erro);
+      if (erro) arquivo.reportValidity();
+      if (nome) nome.textContent = f && !erro ? f.name : nome.dataset.vazio ?? '';
+    });
+
+    const botao = form.querySelector<HTMLButtonElement>('.form__enviar')!;
+    const status = form.querySelector<HTMLElement>('.form__status')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (botao.disabled) return;
+      status.hidden = true;
+      botao.disabled = true;
+      botao.textContent = 'Enviando…';
+      try {
+        const resposta = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const dados = await resposta.json().catch(() => null);
+        if (resposta.ok && dados?.ok) {
+          window.location.href = dados.redirect || form.dataset.obrigado || '/';
+          return;
+        }
+        throw new Error(typeof dados?.message === 'string' ? dados.message : 'Não foi possível enviar agora. Tente novamente em alguns instantes ou fale com nossa equipe pelo WhatsApp.');
+      } catch (erro) {
+        status.textContent = erro instanceof TypeError
+          ? 'Não foi possível conectar. Verifique sua internet e tente novamente.'
+          : (erro as Error).message;
+        status.hidden = false;
+        botao.disabled = false;
+        botao.textContent = 'Enviar';
+      }
+    });
+  }
+</script>
+
+<style>
+  .form { padding: var(--topo) 0 var(--base); background: var(--fundo, var(--cor-branco)); color: var(--cor-azul-marinho); }
+  .form h2 { font: 400 var(--tFs)/var(--tLh) var(--fonte-principal); text-align: center; }
+  .form h2 strong { font-weight: 900; color: var(--cor-azul); }
+
+  .form__campos { display: grid; gap: var(--gap); width: var(--fW); margin: var(--fTopo) auto 0; }
+  .form__armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .form__status { grid-column: 1 / -1; padding: 14px 18px; border-radius: var(--cR); background: #FEE2E2; color: #7F1D1D; font: 700 var(--cFs)/1.4 var(--fonte-principal); animation: mov-subir .4s var(--ease-suave) both; }
+  .form__status[hidden] { display: none; }
+  .form__enviar:disabled { opacity: .7; cursor: wait; }
+
+  .campo { display: flex; flex-direction: column; gap: var(--lGap); min-width: 0; }
+  .campo label { font: 700 var(--lFs)/1.35 var(--fonte-principal); color: var(--cor-azul); }
+  .campo input, .campo select, .campo textarea, .campo__caixa {
+    width: 100%; height: var(--cH); padding: 0 var(--cPx); border: var(--cB) solid var(--cor-azul-marinho); border-radius: var(--cR);
+    background: var(--cor-branco); font: 400 var(--cFs)/1.35 var(--fonte-principal); color: var(--cor-azul-marinho);
+  }
+  .campo ::placeholder { color: var(--cor-azul-marinho); opacity: 1; }
+  .campo textarea { height: var(--mH); padding-block: var(--cPy); resize: none; }
+  .campo input:focus-visible, .campo select:focus-visible, .campo textarea:focus-visible, .campo__caixa:focus-within { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
+  .campo__caixa input:focus-visible { outline: none; }
+
+  .campo__select { position: relative; }
+  .campo select { appearance: none; padding-right: calc(var(--cPx) * 2 + var(--seta)); cursor: pointer; }
+  .campo :global(.campo__seta) { position: absolute; right: var(--cPx); top: 50%; width: var(--seta); transform: translateY(-50%) rotate(180deg); pointer-events: none; }
+
+  .campo__caixa { display: flex; align-items: center; }
+  .campo__moeda { gap: 0.3em; }
+  .campo__moeda input { height: 100%; padding: 0; border: 0; border-radius: 0; }
+
+  /* anexo: o input de arquivo fica transparente por cima da caixa inteira (clicável e focável) */
+  .campo__arquivo { position: relative; gap: var(--icoGap); cursor: pointer; }
+  .campo__arquivo input { position: absolute; inset: 0; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+  .campo__arquivo :global(.campo__ico) { flex: none; width: var(--ico); height: var(--ico); }
+  .campo__arquivo :global(.campo__ico svg) { width: 100%; height: 100%; }
+  .campo__arquivo-nome { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+  .form__enviar {
+    height: var(--cH); margin-top: calc(var(--bTopo) - var(--gap)); border: 0; border-radius: var(--cR); background: var(--cor-azul); cursor: pointer;
+    font: 900 var(--cFs)/1.35 var(--fonte-principal); text-transform: uppercase; color: var(--cor-branco);
+  }
+  .form__enviar:hover { background: var(--cor-azul-marinho); }
+  .form__enviar:focus-visible { outline: 2px solid var(--cor-azul-marinho); outline-offset: 3px; }
+  .form__enviar:disabled { opacity: .7; cursor: progress; }
+
+  @media (min-width: 1024px) {
+    .form { padding-inline: var(--margem); }
+    .form__campos { grid-template-columns: 1fr 1fr; column-gap: calc(22 / 1440 * 100%); width: auto; max-width: var(--conteudo); }
+    .campo--largo, .form__enviar { grid-column: 1 / -1; }
+  }
+  .campo input, .campo select, .campo textarea, .campo__caixa { transition: border-color var(--dur-rapida) ease, box-shadow var(--dur) var(--ease-suave); }
+  .campo input:hover, .campo select:hover, .campo textarea:hover, .campo__caixa:hover { box-shadow: 0 6px 16px -10px #02085466; }
+  .form__enviar { transition: translate var(--dur) var(--ease-mola), background-color var(--dur-rapida) ease, box-shadow var(--dur) var(--ease-suave); }
+  .form__enviar:hover { translate: 0 -3px; box-shadow: 0 14px 28px -12px #0208549E; }
+  .form__enviar:active { translate: 0 -1px; }
+</style>

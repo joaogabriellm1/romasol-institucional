@@ -1,0 +1,18 @@
+[
+  {
+    "id": "c29e7de6-053d-427b-9438-14e3c150311a",
+    "rotulo": "Rural"
+  },
+  {
+    "id": "404a675b-52b3-4f60-a00e-9a85ff97916c",
+    "rotulo": "Empresarial"
+  },
+  {
+    "id": "63cacae9-0a73-4517-8872-b378a2085682",
+    "rotulo": "Residencial"
+  },
+  {
+    "id": "1911dd92-1304-4141-b79e-d65a798b84f0",
+    "rotulo": "Industrial"
+  }
+]

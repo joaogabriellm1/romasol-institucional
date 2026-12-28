@@ -1,0 +1,32 @@
+---
+/**
+ * Painel de conteúdo (Sveltia CMS): /admin/
+ * A configuração fica em public/admin/config.yml. Esta página está em src/pages (e não em public/)
+ * para o painel funcionar também no `npm run dev`. Fica fora do sitemap e com noindex.
+ */
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Painel | Romasol Engenharia</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url" />
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' https://unpkg.com 'unsafe-inline' 'unsafe-eval';
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net;
+      font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net;
+      img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com;
+      connect-src 'self' data: https://unpkg.com https://api.github.com https://raw.githubusercontent.com https://www.githubstatus.com;
+      manifest-src 'self' blob:;
+      frame-src 'self' blob:;
+      form-action 'self';
+    " />
+  </head>
+  <body>
+    <script is:inline src="https://unpkg.com/@sveltia/cms@0.250.1/dist/sveltia-cms.js"></script>
+  </body>
+</html>

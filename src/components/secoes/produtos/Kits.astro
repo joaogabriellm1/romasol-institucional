@@ -1,0 +1,76 @@
+---
+/** Grade de modelos de kit. Os kits vêm do painel (src/content/kits); a caixa do cartão cresce se a descrição for longa. */
+import Imagem from '@/components/ui/Imagem.astro';
+import Pendente from '@/components/ui/Pendente.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { tamanhoColuna } from '@/lib/imagens';
+import { getKits } from '@/lib/conteudo';
+import type { SecaoFigma } from '@/lib/figma';
+
+interface Props {
+  /** slug da página de produto (filtra os kits pelo campo "Páginas" do painel) */
+  pagina?: string;
+  /** título da seção */
+  titulo?: string;
+  /** páginas ainda não implementadas */
+  secao?: SecaoFigma;
+}
+const { pagina, titulo = 'Kits de Energia Solar', secao } = Astro.props;
+const kits = pagina ? await getKits(pagina) : [];
+
+const v = {
+  cuM: fluido(0.7053, 1),
+  topo: fluido(38, 87), base: fluido(56.08, 79.96),
+  tFs: fluido(30.26, 48), tLh: fluido(57.63, 91.41), gTopo: fluido(47.27, 88.59),
+};
+---
+{!pagina ? secao && <Pendente secao={secao} /> : (
+<section class="kits" style={varsCss(v)} aria-labelledby="kits-titulo">
+  <h2 id="kits-titulo">{titulo}</h2>
+  {kits.length > 0 ? (
+    <ul class="kits__grade">
+      {kits.map((k) => (
+        <li class="kit">
+          <Imagem class="kit__foto" src={k.data.imagem} alt={k.data.imagemAlt} widths={[320, 640, 960]} sizes={`(min-width: 1024px) ${tamanhoColuna(461.2, 1439.2)}, calc(461.2 * ${v.cuM})`} proporcao={461.2 / 302.62} />
+          <div class="kit__caixa">
+            <h3>{k.data.titulo}</h3>
+            <p>{k.data.descricao}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="kits__vazio">Em breve, os modelos de kit estarão disponíveis aqui. Fale com a Romasol pelo WhatsApp para uma indicação.</p>
+  )}
+</section>
+)}
+
+<style>
+  .kits { --cu: var(--cuM); padding: var(--topo) 0 var(--base); background: var(--cor-branco); text-align: center; }
+  .kits h2 { font: 900 var(--tFs)/var(--tLh) var(--fonte-principal); color: var(--cor-azul-marinho); }
+
+  .kits__grade { display: flex; flex-direction: column; align-items: center; gap: calc(44.96 * var(--cu)); margin: var(--gTopo) 0 0; padding: 0; list-style: none; text-align: left; }
+  .kit { position: relative; display: flex; flex-direction: column; width: calc(461.2 * var(--cu)); }
+  .kit :global(.kit__foto) { display: block; width: 100%; height: auto; aspect-ratio: 461.2 / 302.62; border-radius: calc(10.2 * var(--cu)); object-fit: cover; }
+  .kit__caixa {
+    position: relative; flex: 1;
+    width: calc(445.94 * var(--cu)); min-height: calc(326.86 * var(--cu)); margin: calc(-25.44 * var(--cu)) auto 0;
+    padding: calc(32.82 * var(--cu)) calc(26.37 * var(--cu)) calc(32 * var(--cu));
+    border-radius: calc(10.2 * var(--cu)); background: var(--cor-branco); box-shadow: 0 calc(12.72 * var(--cu)) calc(25.44 * var(--cu)) #08002A14;
+  }
+  .kit h3 { font: 900 calc(25.44 * var(--cu))/calc(30.52 * var(--cu)) var(--fonte-principal); letter-spacing: calc(0.64 * var(--cu)); color: var(--cor-texto-escuro); }
+  .kit p { margin-top: calc(38.48 * var(--cu)); font: 500 calc(20.35 * var(--cu))/calc(25.44 * var(--cu)) var(--fonte-principal); letter-spacing: calc(0.13 * var(--cu)); color: var(--cor-cinza-texto); white-space: pre-line; }
+  .kits__vazio { max-width: 34em; margin: var(--gTopo) auto 0; padding-inline: var(--margem); font: 500 18px/1.5 var(--fonte-principal); color: var(--cor-cinza-texto); }
+
+  @media (min-width: 1024px) {
+    .kits__grade {
+      --cu: min(1px, calc((100vw - 2 * var(--margem)) / 1439.2));
+      display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: calc(44.96 * var(--cu)) calc(27.8 * var(--cu));
+    }
+  }
+  .kit { transition: translate var(--dur) var(--ease-suave); }
+  .kit:hover { translate: 0 -6px; }
+  .kit__caixa { transition: box-shadow var(--dur) var(--ease-suave); }
+  .kit:hover .kit__caixa { box-shadow: 0 calc(22 * var(--cu)) calc(40 * var(--cu)) #08002A26; }
+</style>

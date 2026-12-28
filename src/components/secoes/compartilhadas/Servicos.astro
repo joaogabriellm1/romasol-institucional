@@ -1,0 +1,146 @@
+---
+import Botao from '@/components/ui/Botao.astro';
+import Seta from '@/components/ui/Seta.astro';
+import CartaoServico, { type Servico } from '@/components/ui/CartaoServico.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { tamanhoColuna } from '@/lib/imagens';
+import imgEnergia from '@/assets/imagens/home-servicos-energia-solar.jpg';
+import imgKits from '@/assets/imagens/home-servicos-2.jpg';
+import imgOnGrid from '@/assets/imagens/home-servicos-3.jpg';
+import imgHibrido from '@/assets/imagens/solucoes-e-produtos-servicos-3.jpg';
+import imgOffGrid from '@/assets/imagens/solucoes-e-produtos-servicos-4.jpg';
+import imgBess from '@/assets/imagens/solucoes-servicos-bess.jpg';
+import imgCarregadores from '@/assets/imagens/solucoes-servicos-carregadores.jpg';
+import imgMonitoramento from '@/assets/imagens/solucoes-servicos-monitoramento.jpg';
+import imgBicicletas from '@/assets/imagens/solucoes-servicos-bicicletas.jpg';
+
+interface Props {
+  /** carrossel: Home · grade: Soluções e Produtos */
+  modo: 'carrossel' | 'grade';
+}
+const { modo } = Astro.props;
+
+const P = '/solucoes-e-produtos/';
+const servicos: (Servico & { ordemMobile: number })[] = [
+  { titulo: 'Energia Solar', href: P + 'energia-solar-residencial', img: imgEnergia, ajuste: 'fill', ih: 455.05, pt: 314.32,
+    texto: 'Projetos personalizados para reduzir a conta de energia, aumentar a eficiência do imóvel e gerar economia para sua residência, empresa ou campo.',
+    tx: 42, ty: 369, dx: 46, dy: 426, dw: 347, ordemMobile: 1 },
+  { titulo: 'Kits de Energia Solar', href: P + 'kits-para-energia-solar', img: imgKits, ajuste: 'cover',
+    texto: 'Kits completos com painéis solares, inversores, estruturas, proteções e todos os equipamentos necessários para a instalação do sistema.',
+    tx: 46, ty: 360, dx: 46, dy: 437, dw: 307.28, ordemMobile: 2 },
+  { titulo: 'Sistema Solar On-Grid', href: P + 'sistema-solar-on-grid', img: imgOnGrid, ajuste: 'cover', ih: 387,
+    texto: 'Sistema conectado à rede elétrica que utiliza a geração solar para reduzir o consumo de energia fornecida pela concessionária.',
+    tx: 46, ty: 360, dx: 43, dy: 437, dw: 340, ordemMobile: 3 },
+  { titulo: 'Sistema Solar Híbrido', href: P + 'sistema-solar-hibrido', img: imgHibrido, ajuste: 'cover',
+    texto: 'Solução que integra painéis solares, rede elétrica e baterias, proporcionando economia, autonomia e maior segurança energética.',
+    tx: 46, ty: 360, dx: 42, dy: 437, dw: 335, bx: 45, ordemMobile: 4 },
+  { titulo: 'Sistema Solar Off-Grid', href: P + 'sistema-solar-off-grid', img: imgOffGrid, ajuste: 'cover', pt: 305,
+    texto: 'Sistema independente da rede elétrica, indicado para propriedades rurais, locais isolados e regiões sem acesso à concessionária.',
+    tx: 46, ty: 357, dx: 46, dy: 433, dw: 307.28, ordemMobile: 6 },
+  { titulo: 'BESS - Armazenamento\nde Energia', href: P + 'bess-armazenamento-de-energia', img: imgBess, ajuste: 'fill', pt: 305,
+    texto: 'Sistema inteligente de baterias que armazena energia para utilização em horários estratégicos, períodos sem geração solar ou durante interrupções da rede elétrica.',
+    tx: 46, ty: 334, dx: 46, dy: 421, dw: 353, ordemMobile: 5 },
+  { titulo: 'Carregadores para\nVeículos Elétricos', href: P + 'carregadores-para-veiculos-eletricos', img: imgCarregadores, ajuste: 'cover', ih: 388, pt: 305,
+    texto: 'Soluções de carregamento para veículos elétricos em residências, empresas, condomínios e estabelecimentos comerciais.',
+    tx: 46, ty: 338, dx: 46, dy: 422, dw: 335, ordemMobile: 7 },
+  { titulo: 'Monitoramento de Energia', href: P + 'monitoramento-de-energia', img: imgMonitoramento, ajuste: 'cover', ih: 388, pt: 305,
+    texto: 'Tecnologia para acompanhar, em tempo real, a geração, o consumo e o desempenho do sistema de energia solar.',
+    tx: 46, ty: 349, dx: 46, dy: 417, dw: 309, ordemMobile: 8 },
+  { titulo: 'Bicicletas Elétricas', href: P + 'bicicletas-eletricas', img: imgBicicletas, ajuste: 'fill', ih: 412, pt: 305,
+    texto: 'Mobilidade prática, econômica e sustentável para seus deslocamentos diários, com mais conforto, autonomia e liberdade.',
+    tx: 46, ty: 349, dx: 46, dy: 422, dw: 327, ordemMobile: 9 },
+];
+
+// A Home mostra todos os itens de Soluções e Produtos (o On-Grid não tem página própria, decisão da Romasol).
+const grade = servicos.filter((s) => !s.href.endsWith('sistema-solar-on-grid'));
+const home = grade.map((s, i) => (i === 0 ? { ...s, ih: 393, pt: 314 } : { ...s, ih: 393 }));
+const tamanhosCarrossel = (largura: number) => `(min-width: 1024px) ${fluido(largura * .5, largura)}, min(${largura * .9}px, ${78 * largura / 453}vw)`;
+const tamanhosGrade = (largura: number) => `(min-width: 1024px) ${tamanhoColuna(largura, 1434)}, ${fluido(largura * .8013, largura)}`;
+
+const vCarrossel = {
+  cu: fluido(0.5, 1),
+  tTopo: fluido(44, 100), tFs: fluido(20, 40), tLh: fluido(11.28, 45.12),
+  cTopo: fluido(45, 80), bTopo: fluido(20, 34), bBase: fluido(44.9, 116.9),
+  setaTopo: fluido(244, 532), setaEsq: fluido(178.5, 817), setaDir: fluido(153.5, 774), setaT: fluido(26, 52), setaL: fluido(11.95, 23.9),
+};
+const vGrade = {
+  cu: fluido(0.8013, 1), texto: fluido(16, 19),
+  tTopo: fluido(41, 107), tFs: fluido(20.98, 40), tLh: fluido(23.67, 45.12),
+  cTopo: fluido(38, 70), bBase: fluido(59.1, 192), gapL: fluido(20.4, 24),
+};
+---
+{modo === 'carrossel' && (
+<section class="serv" style={varsCss(vCarrossel)} aria-labelledby="serv-titulo" aria-roledescription="carrossel" data-carrossel>
+  <h2 class="serv__titulo" id="serv-titulo">Energia pensada para a <strong>sua realidade</strong></h2>
+  <div class="serv__janela" id="carrossel-servicos" data-carrossel-janela tabindex="0" role="group" aria-label="Soluções e produtos">
+    <ul class="serv__trilho" data-carrossel-trilho>
+      {home.map((s) => <CartaoServico s={s} sizes={tamanhosCarrossel(453)} sizesMarca={tamanhosCarrossel(53.13)} />)}
+    </ul>
+  </div>
+  <button class="serv__seta serv__seta--ant" type="button" aria-label="Serviço anterior" data-carrossel-anterior aria-controls="carrossel-servicos"><Seta largura="var(--setaL)" /></button>
+  <button class="serv__seta serv__seta--prox" type="button" aria-label="Próximo serviço" data-carrossel-proximo aria-controls="carrossel-servicos"><Seta largura="var(--setaL)" /></button>
+  <p class="sr-only" aria-live="polite" aria-atomic="true" data-carrossel-status></p>
+  <Botao class="serv__botao" href="/solucoes-e-produtos" texto="Ver todos os serviços" variante="azul"
+    largura={[234.67, 391.11]} altura={[46.8, 78]} fonte={[13.69, 22.82]} alturaLinha={[15.28, 25.47]}
+    circulo={[19.03, 31.72]} seta={[8.75, 14.58]} gap={[5.2, 8.6]} borda={[0.7, 1.1]} blur={[59.9, 99.84]} />
+</section>
+)}
+
+{modo === 'grade' && (
+<section class="serv serv--grade" style={varsCss(vGrade)} aria-labelledby="serv-titulo">
+  <h2 class="serv__titulo" id="serv-titulo">Energia pensada para a <strong>sua realidade</strong></h2>
+  <ul class="serv__grade">
+    {grade.map((s) => <CartaoServico s={s} ordem={s.ordemMobile} sizes={tamanhosGrade(453)} sizesMarca={tamanhosGrade(53.13)} />)}
+  </ul>
+</section>
+)}
+
+<script>
+  import { iniciarCarrossel } from '@/scripts/carrossel';
+  document.querySelectorAll<HTMLElement>('[data-carrossel]').forEach((raiz) => iniciarCarrossel(raiz, { inicio: 1 }));
+</script>
+
+<style>
+  .serv { position: relative; padding: var(--tTopo) 0 var(--bBase); overflow: hidden; background: var(--cor-branco); text-align: center; }
+  .serv__titulo { font: 400 var(--tFs)/var(--tLh) var(--fonte-principal); color: var(--cor-azul-marinho); }
+  .serv__titulo strong { font-weight: 900; color: var(--cor-azul); }
+
+  /* ---------- carrossel ---------- */
+  .serv__janela { margin-top: calc(var(--cTopo) - 8px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-block: 8px; margin-bottom: -8px; }
+  .serv__janela::-webkit-scrollbar { display: none; }
+  .serv__janela:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: -2px; }
+  .serv__trilho { position: relative; display: flex; gap: calc(37 * var(--cu)); width: max-content; min-width: 100%; list-style: none; padding: 0; margin: 0; }
+  .serv__trilho > :global(.card) { scroll-snap-align: center; opacity: var(--carrossel-opacidade, 1); }
+  .serv__trilho :global(.card__img) { transition-duration: var(--dur); }
+
+  .serv__seta { position: absolute; top: var(--setaTopo); display: grid; place-items: center; width: var(--setaT); height: var(--setaT); border-radius: 50%; background: var(--cor-azul-marinho); color: var(--cor-branco); z-index: 1; }
+  .serv__seta--ant { left: calc(50% - var(--setaEsq)); }
+  .serv__seta--ant :global(.seta) { transform: rotate(180deg); }
+  .serv__seta--prox { left: calc(50% + var(--setaDir)); }
+  .serv__seta:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 3px; }
+  .serv :global(.serv__botao) { margin-top: var(--bTopo); }
+
+  /* mobile/tablet: cartão central maior (78% da tela) e setas presas às bordas dele */
+  @media (max-width: 1023.98px) {
+    .serv[data-carrossel] { --cm: min(0.9px, calc(78vw / 453)); }
+    .serv__trilho { --cu: var(--cm); }
+    .serv__seta { top: calc(var(--tTopo) + var(--tLh) + var(--cTopo) + 331 * var(--cm) - var(--setaT) / 2 - 9px); }
+    .serv__seta--ant { left: calc(50% - 226.5 * var(--cm) - var(--setaT) / 2); }
+    .serv__seta--prox { left: calc(50% + 226.5 * var(--cm) - var(--setaT) / 2); }
+  }
+
+  /* ---------- grade ---------- */
+  .serv--grade { --cartao-texto: var(--texto); }
+  .serv__grade { display: flex; flex-direction: column; align-items: center; gap: var(--gapL); margin: var(--cTopo) 0 0; padding: 0; list-style: none; }
+  .serv__grade > :global(.card) { order: var(--om, 0); }
+
+  @media (min-width: 1024px) {
+    /* declarado no <ul> porque o --cu fluido da seção vem em estilo inline */
+    .serv__grade { --cu: min(1px, calc((100vw - 2 * var(--margem)) / 1434)); --cartao-texto: calc(19 * var(--cu)); display: flex; flex-flow: row wrap; justify-content: center; width: calc(1433 * var(--cu)); margin-inline: auto; gap: calc(24 * var(--cu)) calc(37 * var(--cu)); } /* 3 por linha; a última linha incompleta fica centralizada */
+    .serv__grade > :global(.card) { order: 0; }
+  }
+  .serv__seta { transition: scale var(--dur) var(--ease-mola), background-color var(--dur-rapida) ease, box-shadow var(--dur) var(--ease-suave); }
+  .serv__seta:hover { scale: 1.12; background: var(--cor-azul); box-shadow: 0 10px 22px -8px #0048FE99; }
+  .serv__seta:active { scale: .94; }
+</style>

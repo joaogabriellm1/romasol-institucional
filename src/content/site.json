@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "Romasol Engenharia | Energia solar sob medida",
+    "description": "Reduza sua conta de energia com um projeto solar personalizado, engenharia especializada, equipamentos confiáveis e suporte da Romasol.",
+    "language": "pt-BR",
+    "locale": "pt_BR",
+    "favicon": "/favicon.png"
+  },
+  "brand": {
+    "name": "Romasol Engenharia",
+    "homeLabel": "Romasol — início",
+    "lightLogo": "brand-logo-light.png",
+    "defaultLogo": "brand-logo-default.png"
+  },
+  "whatsappLeadForm": {
+    "title": "Receba seu orçamento solar",
+    "description": "Preencha seus dados. Eles serão enviados para nossa equipe e, em seguida, você continuará pelo WhatsApp.",
+    "subject": "Novo lead pelo botão do WhatsApp",
+    "message": "Olá Romasol Engenharia! Vim pelo site e quero meu orçamento solar exato.",
+    "fields": [
+      {
+        "id": "whatsapp-popup-nome",
+        "label": "Nome",
+        "name": "nome",
+        "type": "text",
+        "autocomplete": "name",
+        "placeholder": "Digite seu nome",
+        "required": true
+      },
+      {
+        "id": "whatsapp-popup-telefone",
+        "label": "Telefone",
+        "name": "whatsapp",
+        "type": "tel",
+        "inputmode": "tel",
+        "autocomplete": "tel",
+        "placeholder": "(99) 99999-9999",
+        "pattern": "(?:[+]?55[ ]?)?[(]?[0-9]{2}[)]?[ ]?[0-9]{4,5}-?[0-9]{4}",
+        "title": "Informe um telefone válido com DDD e, opcionalmente, o código +55.",
+        "mask": "phone",
+        "required": true
+      },
+      {
+        "id": "whatsapp-popup-cidade",
+        "label": "Cidade",
+        "name": "cidade",
+        "type": "text",
+        "autocomplete": "address-level2",
+        "placeholder": "Digite sua cidade",
+        "list": "service-area-cities",
+        "required": true
+      }
+    ],
+    "submitLabel": "Enviar e abrir WhatsApp",
+    "submittingLabel": "Enviando...",
+    "successMessage": "Dados enviados. Abrindo o WhatsApp...",
+    "errorMessage": "Não foi possível enviar agora. Tente novamente em alguns instantes.",
+    "closeLabel": "Fechar formulário"
+  },
+  "navigation": [
+    {
+      "label": "Calculadora",
+      "href": "#calculadora"
+    },
+    {
+      "label": "Soluções",
+      "href": "#solucoes"
+    },
+    {
+      "label": "Diferenciais",
+      "href": "#diferenciais"
+    },
+    {
+      "label": "WEG",
+      "href": "#weg"
+    },
+    {
+      "label": "Contato",
+      "href": "#contato"
+    }
+  ],
+  "socialLinks": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/gruporomasol/",
+      "icon": "mdi:instagram"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/company/romasol-engenharia/posts/?feedView=all",
+      "icon": "mdi:linkedin"
+    },
+    {
+      "label": "Whatsapp",
+      "href": "https://wa.me/5534997783777?text=Ol%C3%A1,%20encontrei%20voc%C3%AAs%20na%20internet%20e%20gostaria%20de%20fazer%20um%20or%C3%A7amento.",
+      "icon": "mdi:whatsapp"
+    },
+    {
+      "label": "Facebook",
+      "href": "https://www.facebook.com/romasolengenharia/videos/",
+      "icon": "mdi:facebook"
+    }
+  ]
+}

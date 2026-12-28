@@ -1,0 +1,32 @@
+---
+import Icone from '@/components/ui/Icone.astro';
+import { fluido } from '@/lib/fluido';
+import { getConfiguracoes, linkWhatsapp } from '@/lib/conteudo';
+
+const { whatsapp } = await getConfiguracoes();
+const href = linkWhatsapp(whatsapp.numero, whatsapp.mensagem);
+---
+<a class="wpp" href={href} target="_blank" rel="noopener" aria-label="Falar com a Romasol pelo WhatsApp"
+   style={`--t:${fluido(50.5, 81)};--i:${fluido(24.7, 39.62)};--d:${fluido(44.5, 60)};--sy:${fluido(2.49, 4)};--sb:${fluido(12.47, 20)}`}>
+  <Icone name="akar-icons--whatsapp-fill" glifo={['var(--i)', 'var(--i)']} />
+</a>
+
+<style>
+  .wpp {
+    position: fixed; right: var(--d); bottom: var(--d); z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+    width: var(--t); height: var(--t); border-radius: var(--raio-pill);
+    background: var(--cor-verde); color: var(--cor-branco);
+    box-shadow: 0 var(--sy) var(--sb) 0 #00000040;
+  }
+  .wpp { transition: scale var(--dur) var(--ease-mola), box-shadow var(--dur) var(--ease-suave); }
+  .wpp:hover { scale: 1.1; box-shadow: 0 14px 30px -6px #01B04080; }
+  .wpp:active { scale: .96; }
+  .wpp::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--cor-verde);
+    z-index: -1; animation: wpp-pulso 3.2s var(--ease-suave) 2s infinite;
+  }
+  @keyframes wpp-pulso { 0% { scale: 1; opacity: .55; } 45%, 100% { scale: 1.6; opacity: 0; } }
+  .wpp :global(.icone) { transition: rotate var(--dur) var(--ease-mola); }
+  .wpp:hover :global(.icone) { rotate: -10deg; }
+</style>

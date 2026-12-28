@@ -1,0 +1,12 @@
+{
+  "imagem": "/src/assets/kits/kit-fotovoltaico-exemplo.jpg",
+  "imagemAlt": "Kit de 8 placas",
+  "titulo": "Kit de 8 placas",
+  "descricao": "Kit com 8 placas e dois microinversores",
+  "paginas": [
+    "kits-para-energia-solar",
+    "sistema-solar-hibrido"
+  ],
+  "ordem": 1,
+  "publicado": true
+}

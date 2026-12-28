@@ -1,0 +1,115 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { getAvaliacoes } from '@/lib/conteudo';
+
+interface Props { variante: 'home' | 'projetos' }
+const { variante } = Astro.props;
+
+const depoimentos = await getAvaliacoes();
+const tamanho = (texto: string) => (texto.length <= 70 ? 'curto' : texto.length <= 180 ? 'medio' : 'longo');
+
+const v = {
+  h: fluido(432, 700), tTopo: fluido(30, 117), tFs: fluido(21.97, 40), cTopo: fluido(30, 82), pTopo: fluido(29.6, 51), base: fluido(31.1, 73.7),
+  cW: fluido(316.97, 687), cH: fluido(242.39, 312), cR: fluido(22.5, 29), sy: fluido(3.11, 4), sb: fluido(16.16, 20.8),
+  lW: fluido(155.38, 331), lH: fluido(114.98, 150.32), lR: fluido(10.9, 14), lTopo: fluido(65.26, 81), gap: fluido(26.4, 56),
+};
+const estilo = varsCss(v);
+---
+<section class:list={['dep', { 'dep--projetos': variante === 'projetos' }]} style={estilo} aria-labelledby="dep-titulo" aria-roledescription="carrossel" data-depoimentos>
+  <h2 class="dep__titulo" id="dep-titulo">A experiência de quem já <strong>escolheu a Romasol</strong></h2>
+
+  <div class="dep__faixa" id={`carrossel-depoimentos-${variante}`} data-carrossel-janela tabindex="0" role="group" aria-label="Depoimentos de clientes">
+    <div class="dep__trilho" data-carrossel-trilho>
+      {depoimentos.map((d, i) => (
+        <figure class:list={['dep__cartao', `dep__cartao--${tamanho(d.data.texto)}`]} data-carrossel-escondido={i !== 0 ? '' : undefined} aria-hidden={i === 0 ? undefined : 'true'}
+          aria-roledescription="depoimento" aria-label={`${i + 1} de ${depoimentos.length}`}>
+          <div class="dep__corpo"><div class="dep__conteudo">
+            <figcaption class="dep__autor">
+              <span class="dep__avatar"><Imagem src={d.data.foto} alt="" widths={[40, 80]} sizes="40px" proporcao={1} /></span>
+              <span class="dep__nome">{d.data.nome}</span>
+              <span class="dep__info">{d.data.info}</span>
+            </figcaption>
+            <p class="dep__nota">
+              <span class="dep__estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+              <span>no Google</span>
+            </p>
+            <blockquote class="dep__texto">{d.data.texto}</blockquote>
+          </div></div>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  <p class="sr-only" aria-live="polite" aria-atomic="true" data-carrossel-status></p>
+  <div class="dep__controles">
+    <button class="dep__seta" type="button" aria-label="Depoimento anterior" data-carrossel-anterior aria-controls={`carrossel-depoimentos-${variante}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z" /></svg>
+    </button>
+    <button class="dep__seta" type="button" aria-label="Próximo depoimento" data-carrossel-proximo aria-controls={`carrossel-depoimentos-${variante}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.59 16.59L10 18l6-6l-6-6l-1.41 1.41L13.17 12z" /></svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  import { iniciarCarrossel } from '@/scripts/carrossel';
+  document.querySelectorAll<HTMLElement>('[data-depoimentos]').forEach((raiz) => iniciarCarrossel(raiz, { miniaturas: true, autoplay: 7000 }));
+</script>
+
+<style>
+  .dep { display: flex; flex-direction: column; align-items: center; padding: var(--tTopo) 0 var(--base); overflow: hidden; background: var(--cor-branco); }
+  .dep__titulo { width: calc(290 / 480 * 100%); font: 400 var(--tFs)/1.35 var(--fonte-principal); color: var(--cor-azul-marinho); text-align: center; }
+  .dep__titulo strong { font-weight: 900; color: var(--cor-azul); }
+
+  .dep__faixa { margin-top: calc(var(--cTopo) - var(--sb)); width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-block: var(--sb); margin-bottom: calc(-1 * var(--sb)); }
+  .dep__faixa::-webkit-scrollbar { display: none; }
+  .dep__faixa:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: -2px; }
+  .dep__trilho { position: relative; display: flex; align-items: flex-start; width: max-content; min-width: 100%; gap: var(--gap); }
+
+  .dep__cartao { flex: none; width: calc((var(--cW) + var(--lW)) / 2); margin: 0; scroll-snap-align: center; cursor: pointer; }
+  .dep__cartao[data-carrossel-escondido] { visibility: hidden; }
+  .dep__corpo { width: var(--cW); margin-left: calc((var(--lW) - var(--cW)) / 4); transform-origin: 50% 0; }
+  .dep__conteudo { min-height: var(--cH); justify-content: center; box-shadow: 0 var(--sy) var(--sb) 0 #00000014; }
+
+  .dep__conteudo {
+    box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 24px 28px;
+    background: var(--cor-branco); border-radius: var(--cR); text-align: left;
+    font-family: 'Roboto', Arial, sans-serif; color: #202124;
+  }
+
+
+  .dep__autor { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  .dep__avatar { grid-column: 1; grid-row: 1 / span 2; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; }
+  .dep__avatar :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .dep__nome { grid-column: 2; grid-row: 1; font-size: 15px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dep__info { grid-column: 2; grid-row: 2; font-size: 13px; line-height: 18px; color: #70757a; }
+  .dep__nota { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: #70757a; }
+  .dep__estrelas { color: #FBBC04; font-size: 15px; letter-spacing: 1px; }
+  .dep__texto { margin: 10px 0 0; font-size: 15px; line-height: 24px; white-space: pre-line; }
+  .dep__trilho .dep__cartao--medio .dep__texto { font-size: 18px; line-height: 28px; }
+  .dep__trilho .dep__cartao--curto .dep__texto { margin-top: 14px; font-size: 22px; line-height: 32px; }
+
+  .dep__controles { display: flex; align-items: center; gap: 14px; margin-top: var(--pTopo); }
+  .dep__seta { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--cor-azul-marinho); }
+  .dep__seta:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
+  .dep__seta svg { width: 22px; height: 22px; }
+
+  .dep--projetos { background: var(--cor-cinza-fundo-2); }
+
+  @media (max-width: 1023.98px) {
+    .dep__trilho .dep__conteudo { padding: 18px 18px 20px; }
+    .dep__trilho .dep__texto { font-size: 14px; line-height: 21px; }
+    .dep__trilho .dep__cartao--medio .dep__texto { font-size: 16px; line-height: 24px; }
+    .dep__trilho .dep__cartao--curto .dep__texto { font-size: 19px; line-height: 27px; }
+  }
+
+  @media (min-width: 1024px) {
+    .dep__titulo { width: auto; }
+    .dep--projetos .dep__trilho .dep__conteudo { box-shadow: none; }
+  }
+  .dep__seta { transition: background-color var(--dur-rapida) ease, color var(--dur-rapida) ease, scale var(--dur) var(--ease-mola); }
+  .dep__seta:hover { background: var(--cor-azul); color: var(--cor-branco); scale: 1.12; }
+  .dep__seta:active { scale: .94; }
+</style>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroHome from '@/components/secoes/home/HeroHome.astro';
+import Servicos from '@/components/secoes/compartilhadas/Servicos.astro';
+import PorQueRomasol from '@/components/secoes/home/PorQueRomasol.astro';
+import ProjetosGaleria from '@/components/secoes/compartilhadas/ProjetosGaleria.astro';
+import Depoimentos from '@/components/secoes/compartilhadas/Depoimentos.astro';
+import VideoInstitucional from '@/components/secoes/home/VideoInstitucional.astro';
+import Weg from '@/components/secoes/compartilhadas/Weg.astro';
+import SobreResumo from '@/components/secoes/home/SobreResumo.astro';
+import CtaSimulador from '@/components/secoes/home/CtaSimulador.astro';
+---
+<BaseLayout titulo="Início">
+  <HeroHome />
+  <Servicos modo="carrossel" />
+  <PorQueRomasol />
+  <ProjetosGaleria variante="home" />
+  <Depoimentos variante="home" />
+  <VideoInstitucional />
+  <Weg />
+  <SobreResumo />
+  <CtaSimulador />
+</BaseLayout>

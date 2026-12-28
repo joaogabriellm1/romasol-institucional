@@ -1,0 +1,166 @@
+---
+/**
+ * Lista de posts. Busca e filtro rodam no navegador sobre os posts já presentes no HTML:
+ *   - busca: título, resumo e categoria, sem diferenciar acentos e maiúsculas;
+ *   - a URL guarda o estado (?busca=…&categoria=…), então dá para compartilhar um filtro.
+ * Acima de POR_PAGINA posts aparece "Ver mais notícias".
+ */
+import Icone from '@/components/ui/Icone.astro';
+import GradePosts from '@/components/blog/GradePosts.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { slugificar, type Post } from '@/lib/conteudo';
+
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+const POR_PAGINA = 9;
+const categorias = [...new Set(posts.map((p) => p.data.categoria))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+const v = {
+  topo: fluido(37, 104), base: fluido(37.38, 140),
+  tFs: fluido(26.96, 40), tGap: fluido(19.6, 0),
+  bH: fluido(36, 44), bR: fluido(4.7, 6), bIx: fluido(11, 14), bI: fluido(13, 16), bTx: fluido(30, 38), bFs: fluido(13.5, 16),
+  fTopo: fluido(7.06, 8), fW: fluido(19, 24), fH: fluido(16.4, 20.7), fGap: fluido(7, 9), fY: fluido(4.7, 6), fFs: fluido(16, 20),
+  gTopo: fluido(36.03, 79), gap: fluido(18.48, 36), /* gap: usado pelo botão "ver mais" */
+};
+---
+<section class="lista" style={varsCss(v)} aria-labelledby="lista-titulo" data-lista-posts data-por-pagina={POR_PAGINA}>
+  <div class="lista__topo">
+    <h2 class="lista__titulo" id="lista-titulo">Últimas <strong>notícias</strong></h2>
+    <div class="lista__ferramentas">
+      <form class="lista__busca" role="search" action="/blog/" data-busca>
+        <label class="sr-only" for="busca-posts">Pesquisar no blog</label>
+        <Icone class="lista__lupa" name="heroicons--magnifying-glass-20-solid" size="var(--bI)" />
+        <input id="busca-posts" name="busca" type="search" placeholder="Pesquisar" autocomplete="off" enterkeyhint="search" />
+      </form>
+      <div class="lista__filtro">
+        <button class="lista__filtrar" type="button" aria-expanded="false" aria-controls="filtro-categorias" data-filtrar>
+          <svg viewBox="0 0 36.47 31.5" aria-hidden="true">
+            <g fill="currentColor"><rect y="3.87" width="36.47" height="1.66" rx=".83" /><rect y="14.92" width="36.47" height="1.66" rx=".83" /><rect y="25.98" width="36.47" height="1.66" rx=".83" /></g>
+            <g fill="#fff" stroke="currentColor" stroke-width="1.7"><circle cx="26.8" cy="4.7" r="3.85" /><circle cx="11.88" cy="15.75" r="3.85" /><circle cx="24.03" cy="26.8" r="3.85" /></g>
+          </svg>
+          <span>Filtrar</span>
+        </button>
+        <div class="lista__categorias" id="filtro-categorias" hidden data-categorias>
+          <p class="sr-only">Filtrar por categoria</p>
+          <button type="button" aria-pressed="true" data-categoria="">Todas</button>
+          {categorias.map((c) => <button type="button" aria-pressed="false" data-categoria={slugificar(c)}>{c}</button>)}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <GradePosts class="lista__grade" posts={posts} />
+  <p class="lista__vazio" hidden data-vazio role="status">Nenhuma notícia encontrada. Tente outra palavra ou categoria.</p>
+  {posts.length > POR_PAGINA && <button class="lista__mais" type="button" data-mais>Ver mais notícias</button>}
+</section>
+
+<script>
+  const normalizar = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-lista-posts]')) {
+    const cartoes = [...raiz.querySelectorAll<HTMLElement>('[data-post]')];
+    const campo = raiz.querySelector<HTMLInputElement>('[data-busca] input')!;
+    const botaoFiltro = raiz.querySelector<HTMLButtonElement>('[data-filtrar]')!;
+    const painel = raiz.querySelector<HTMLElement>('[data-categorias]')!;
+    const vazio = raiz.querySelector<HTMLElement>('[data-vazio]')!;
+    const mais = raiz.querySelector<HTMLButtonElement>('[data-mais]');
+    const porPagina = Number(raiz.dataset.porPagina);
+
+    const url = new URL(location.href);
+    let busca = url.searchParams.get('busca') ?? '';
+    let categoria = url.searchParams.get('categoria') ?? '';
+    let limite = porPagina;
+    campo.value = busca;
+
+    const aplicar = () => {
+      const termo = normalizar(busca);
+      const visiveis = cartoes.filter((c) =>
+        (!categoria || c.dataset.categoria === categoria) && (!termo || normalizar(c.dataset.busca ?? '').includes(termo)));
+      cartoes.forEach((c) => { c.hidden = !visiveis.slice(0, limite).includes(c); });
+      vazio.hidden = visiveis.length > 0;
+      if (mais) mais.hidden = visiveis.length <= limite;
+      for (const b of painel.querySelectorAll<HTMLButtonElement>('[data-categoria]')) b.setAttribute('aria-pressed', String(b.dataset.categoria === categoria));
+      botaoFiltro.classList.toggle('ativo', Boolean(categoria));
+      // estado na URL sem recarregar a página
+      const nova = new URL(location.href);
+      busca ? nova.searchParams.set('busca', busca) : nova.searchParams.delete('busca');
+      categoria ? nova.searchParams.set('categoria', categoria) : nova.searchParams.delete('categoria');
+      history.replaceState(null, '', nova);
+    };
+
+    campo.addEventListener('input', () => { busca = campo.value; limite = porPagina; aplicar(); });
+    raiz.querySelector('[data-busca]')!.addEventListener('submit', (e) => e.preventDefault());
+    mais?.addEventListener('click', () => { limite += porPagina; aplicar(); });
+
+    const abrirPainel = (aberto: boolean) => { painel.hidden = !aberto; botaoFiltro.setAttribute('aria-expanded', String(aberto)); };
+    botaoFiltro.addEventListener('click', () => abrirPainel(painel.hasAttribute('hidden')));
+    painel.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-categoria]');
+      if (!b) return;
+      categoria = b.dataset.categoria ?? ''; limite = porPagina; aplicar(); abrirPainel(false); botaoFiltro.focus();
+    });
+    document.addEventListener('click', (e) => { if (!raiz.querySelector('.lista__filtro')!.contains(e.target as Node)) abrirPainel(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !painel.hidden) { abrirPainel(false); botaoFiltro.focus(); } });
+
+    aplicar();
+  }
+</script>
+
+<style>
+  .lista { padding: var(--topo) 0 var(--base); background: var(--cor-branco); color: var(--cor-azul-marinho); }
+
+  /* ---------- título, busca e filtro ---------- */
+  .lista__topo { display: flex; flex-direction: column; align-items: center; }
+  .lista__titulo { font: 400 var(--tFs)/1.35 var(--fonte-principal); }
+  .lista__titulo strong { font-weight: 900; color: var(--cor-azul); }
+
+  .lista__ferramentas { display: flex; align-items: flex-start; justify-content: space-between; width: calc(318.59 / 480 * 100%); margin-top: var(--tGap); }
+  .lista__busca { position: relative; width: calc(209.28 / 318.59 * 100%); }
+  .lista__busca :global(.lista__lupa) { position: absolute; left: var(--bIx); top: calc(50% - var(--bI) / 2); color: var(--cor-azul-marinho); pointer-events: none; }
+  .lista__busca input {
+    width: 100%; height: var(--bH); padding: 0 12px 0 calc(var(--bTx) - 1px);
+    border: 1px solid #02085499; border-radius: var(--bR); background: var(--cor-branco);
+    font: 400 var(--bFs)/1.35 var(--fonte-principal); color: var(--cor-azul-marinho);
+  }
+  .lista__busca input::placeholder { color: var(--cor-azul-marinho); opacity: 1; }
+  .lista__busca input:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
+  .lista__busca input::-webkit-search-cancel-button { cursor: pointer; }
+
+  .lista__filtro { position: relative; margin-top: var(--fTopo); }
+  .lista__filtrar { display: flex; align-items: flex-start; gap: var(--fGap); color: var(--cor-azul-marinho); }
+  .lista__filtrar svg { width: var(--fW); height: var(--fH); margin-top: var(--fY); }
+  .lista__filtrar span { font: 500 var(--fFs)/1.35 var(--fonte-principal); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .08em; }
+  .lista__filtrar.ativo span::after { content: ' •'; color: var(--cor-azul); } /* há uma categoria escolhida */
+  .lista__filtrar:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 4px; border-radius: 4px; }
+
+  .lista__categorias {
+    position: absolute; right: 0; top: calc(100% + 10px); z-index: 5; display: grid; gap: 4px; min-width: 220px; padding: 10px;
+    border-radius: 12px; background: var(--cor-branco); box-shadow: 0 10px 30px #02085426;
+  }
+  .lista__categorias[hidden] { display: none; }
+  .lista__categorias button { padding: 10px 14px; border-radius: 8px; text-align: left; font: 500 16px/1.2 var(--fonte-principal); color: var(--cor-azul-marinho); }
+  .lista__categorias button:hover { background: var(--cor-cinza-fundo); }
+  .lista__categorias button[aria-pressed='true'] { background: var(--cor-azul-marinho); color: var(--cor-branco); }
+
+  /* ---------- grade (ver blog/GradePosts.astro) ---------- */
+  .lista :global(.lista__grade) { margin-top: var(--gTopo); }
+  .lista__vazio { margin-top: var(--gTopo); text-align: center; font: 500 18px/1.4 var(--fonte-principal); }
+  .lista__mais {
+    display: block; margin: var(--gap) auto 0; padding: 16px 40px; border: 1px solid var(--cor-azul-marinho); border-radius: var(--raio-pill);
+    font: 700 18px/1 var(--fonte-principal); color: var(--cor-azul-marinho);
+  }
+  .lista__mais:hover { background: var(--cor-azul-marinho); color: var(--cor-branco); }
+  .lista__mais[hidden] { display: none; }
+
+  @media (min-width: 1024px) {
+    .lista__topo { flex-direction: row; align-items: flex-start; max-width: calc(var(--conteudo) + 2 * var(--margem)); margin-inline: auto; padding-inline: var(--margem); }
+    .lista__busca input { border-color: var(--cor-azul-marinho); }
+    .lista__titulo { flex: none; margin: 5px 0 0 1px; }
+    .lista__ferramentas { flex: 1; width: auto; margin: 0 0 0 calc(177 / 1440 * 100%); }
+    .lista__busca { width: calc(440 / (1440 - 289 - 177) * 100%); max-width: 440px; }
+    .lista__filtro { margin-right: calc(26 / 1440 * 100vw); }
+  }
+  .lista__mais { transition: background-color var(--dur-rapida) ease, color var(--dur-rapida) ease, translate var(--dur) var(--ease-mola), box-shadow var(--dur) var(--ease-suave); }
+  .lista__mais:hover { translate: 0 -3px; box-shadow: 0 14px 28px -14px #020854A6; }
+</style>

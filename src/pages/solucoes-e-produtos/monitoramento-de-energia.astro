@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import Apresentacao from '@/components/secoes/produtos/Apresentacao.astro';
+import ComoFunciona from '@/components/secoes/compartilhadas/ComoFunciona.astro';
+import CtaFinal from '@/components/secoes/compartilhadas/CtaFinal.astro';
+
+const variante = 'monitoramento-de-energia';
+const site = Astro.site!;
+const servico = {
+  '@type': 'Service',
+  name: 'Monitoramento de Energia',
+  serviceType: 'Monitoramento de sistemas de energia solar fotovoltaica',
+  description: 'Acompanhamento da geração, do consumo e do desempenho de instalações fotovoltaicas a partir dos dados dos equipamentos.',
+  provider: { '@id': `${site.href}#empresa` },
+  areaServed: 'Uberlândia e região',
+};
+const trilha = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: site.href },
+    { '@type': 'ListItem', position: 2, name: 'Soluções e Produtos', item: new URL('/solucoes-e-produtos/', site).href },
+    { '@type': 'ListItem', position: 3, name: 'Monitoramento de Energia', item: new URL(Astro.url.pathname, site).href },
+  ],
+};
+---
+<BaseLayout
+  titulo="Monitoramento de Energia"
+  descricao="Monitoramento de energia solar: acompanhe a geração, o consumo e o desempenho da sua instalação fotovoltaica com a Romasol, em Uberlândia."
+  dadosEstruturados={[servico, trilha]}
+>
+  <HeroPagina variante={variante} />
+  <Apresentacao variante={variante} />
+  <ComoFunciona variante={variante} />
+  <CtaFinal variante={variante} />
+</BaseLayout>

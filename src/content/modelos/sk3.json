@@ -1,0 +1,13 @@
+{
+  "titulo": "SK3 (Pré-Venda)",
+  "imagem": "/src/assets/modelos/sk3.jpg",
+  "imagemAlt": "Moto elétrica SK3 preta",
+  "etiqueta": "Elétrico",
+  "categoria": "Motos | Linha Horwin",
+  "velocidade": "90km/h",
+  "carga": "282kg",
+  "potencia": "6.300W",
+  "autonomia": "80km",
+  "ordem": 2,
+  "publicado": true
+}

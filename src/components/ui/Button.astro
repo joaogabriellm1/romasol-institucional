@@ -1,0 +1,76 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Variant = "primary" | "text" | "icon";
+type Size = "content" | "md" | "lg" | "icon-sm" | "icon-lg";
+type Shape = "none" | "rounded" | "pill";
+
+type NativeProps = HTMLAttributes<"button"> & HTMLAttributes<"a">;
+
+interface Props extends Omit<NativeProps, "class" | "href" | "type"> {
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  variant?: Variant;
+  size?: Size;
+  shape?: Shape;
+  block?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  type = "button",
+  variant = "primary",
+  size,
+  shape,
+  block = false,
+  class: className,
+  ...attributes
+} = Astro.props;
+
+const variantClasses: Record<Variant, string> = {
+  primary:
+    "inline-flex justify-center items-center bg-primary hover:bg-primary-dark text-white",
+  text: "inline-flex items-center",
+  icon: "place-items-center grid",
+};
+
+const sizeClasses: Record<Size, string> = {
+  content: "",
+  md: "h-12 px-6",
+  lg: "h-14 px-6",
+  "icon-sm": "size-10",
+  "icon-lg": "size-20 sm:size-24",
+};
+
+const shapeClasses: Record<Shape, string> = {
+  none: "",
+  rounded: "rounded-xl",
+  pill: "rounded-full",
+};
+
+const resolvedSize =
+  size ?? (variant === "primary" ? "md" : variant === "icon" ? "icon-sm" : "content");
+const resolvedShape =
+  shape ?? (variant === "text" ? "none" : "pill");
+const classes = [
+  "cursor-pointer transition",
+  variantClasses[variant],
+  sizeClasses[resolvedSize],
+  shapeClasses[resolvedShape],
+  block && "w-full",
+  className,
+];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes} {...attributes}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={classes} {...attributes}>
+      <slot />
+    </button>
+  )
+}

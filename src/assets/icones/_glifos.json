@@ -1,0 +1,92 @@
+{
+ "akar-icons--download": {
+  "viewBox": "0 0 24 24",
+  "glifo": [
+   2,
+   3,
+   20,
+   18
+  ]
+ },
+ "akar-icons--whatsapp-fill": {
+  "viewBox": "0 0 24 24",
+  "glifo": [
+   0,
+   -0.0,
+   23.885,
+   24.0
+  ]
+ },
+ "ant-design--clock-circle-filled": {
+  "viewBox": "0 0 1024 1024",
+  "glifo": [
+   64,
+   64,
+   896,
+   896
+  ]
+ },
+ "brandico--facebook": {
+  "viewBox": "0 0 486.037 1000",
+  "glifo": [
+   0,
+   0,
+   486.037,
+   1000
+  ]
+ },
+ "clarity--date-solid": {
+  "viewBox": "0 0 36 36",
+  "glifo": [
+   0,
+   0,
+   36,
+   36
+  ]
+ },
+ "fa--phone": {
+  "viewBox": "0 0 1408 1408",
+  "glifo": [
+   0,
+   0,
+   1408,
+   1408
+  ]
+ },
+ "heroicons--magnifying-glass-20-solid": {
+  "viewBox": "0 0 20 20",
+  "glifo": [
+   2.0,
+   2.001,
+   16.019,
+   16.018
+  ]
+ },
+ "mdi--instagram": {
+  "viewBox": "0 0 24 24",
+  "glifo": [
+   2,
+   2,
+   20,
+   20
+  ]
+ },
+ "mdi--youtube": {
+  "viewBox": "0 0 24 24",
+  "glifo": [
+   2,
+   5,
+   20,
+   14
+  ]
+ },
+ "ri--linkedin-fill": {
+  "viewBox": "0 0 24 24",
+  "glifo": [
+   2.94,
+   3.0,
+   19.06,
+   18.0
+  ]
+ }
+}

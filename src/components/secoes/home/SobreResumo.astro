@@ -1,0 +1,56 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import Botao from '@/components/ui/Botao.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { tamanhoColuna } from '@/lib/imagens';
+import foto from '@/assets/imagens/home-sobre.jpg';
+
+const v = {
+  h: fluido(765, 626), fTopo: fluido(40, 58), base: fluido(68.3, 48.28),
+  gW: fluido(343, 519.47), gH: fluido(343.16, 519.72), fW: fluido(323.85, 490.47), fH: fluido(322.85, 488.95), fX: fluido(19.15, 29), fR: fluido(16.6, 25.2),
+  rW: fluido(118.39, 179.3), rH: fluido(109.42, 165.72), rTopo: fluido(233.74, 354),
+  tTopo: fluido(29.34, 124.27), tW: fluido(382, 504), t1: fluido(32.51, 42.89), t1Lh: fluido(42.08, 55.52),
+  pTopo: fluido(31.78, 42.66), p: fluido(19.51, 25.74), pLh: fluido(26.01, 34.31), bTopo: fluido(42.92, 57.16),
+  aX: fluido(-108, -215), aY: fluido(-236, -656), aT: fluido(388.75, 974), aB: fluido(26.7, 67),
+};
+const estilo = varsCss(v);
+---
+<section class="sob" style={estilo} aria-labelledby="sob-titulo">
+  <span class="sob__anel" aria-hidden="true"></span>
+  <div class="sob__conteudo">
+    <div class="sob__foto">
+      <span class="sob__bloco" aria-hidden="true"></span>
+      <Imagem src={foto} alt="Fachada da sede da Romasol" widths={[384, 768, 1024]} sizes={`(min-width: 1024px) ${tamanhoColuna(490.47)}, calc(min(${v.gW}, 100vw - 2 * ${fluido(35, 240)}) * ${490.47 / 519.47})`} />
+    </div>
+    <div class="sob__texto">
+      <h2 id="sob-titulo">Sobre a <strong>Romasol</strong></h2>
+      <p>A trajetória da Romasol no setor de energia solar começou em 2015, com o objetivo de oferecer mais do que a instalação de painéis fotovoltaicos.</p>
+      <Botao class="sob__botao" href="/sobre" texto="Consultar possibilidades" variante="branco" peso={700}
+        largura={[382, 448.24]} altura={[63.4, 83.64]} fonte={[18.54, 24.47]} alturaLinha={[20.7, 27.31]}
+        circulo={[25.78, 34.02]} seta={[13.71, 16.09]} gap={[7, 9.2]} blur={[81.15, 107.06]} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .sob { position: relative; overflow: hidden; background: var(--cor-azul-marinho); color: var(--cor-branco); }
+  .sob__anel { position: absolute; left: var(--aX); top: var(--aY); width: var(--aT); height: var(--aT); border: var(--aB) solid var(--cor-branco); border-radius: 50%; }
+
+  .sob__conteudo { position: relative; display: flex; flex-direction: column; align-items: center; padding: var(--fTopo) 0 var(--base); }
+  .sob__foto { position: relative; flex: none; width: var(--gW); max-width: calc(100% - 2 * var(--margem)); aspect-ratio: 519.47 / 519.72; /* o bloco branco passa da foto */ }
+  .sob__bloco { position: absolute; left: 0; bottom: 0; width: calc(179.3 / 519.47 * 100%); aspect-ratio: 179.3 / 165.72; border-radius: var(--fR); background: var(--cor-branco); }
+  .sob__foto :global(img) { position: relative; display: block; width: calc(490.47 / 519.47 * 100%); height: auto; aspect-ratio: 490.47 / 488.95; margin-left: auto; border-radius: var(--fR); object-fit: cover; }
+
+  .sob__texto { width: var(--tW); max-width: calc(100% - 2 * var(--margem)); margin-top: var(--tTopo); }
+  .sob__texto h2 { font: 400 var(--t1)/var(--t1Lh) var(--fonte-principal); letter-spacing: -0.02em; }
+  .sob__texto h2 strong { font-weight: 900; }
+  .sob__texto p { margin-top: var(--pTopo); font: 400 var(--p)/var(--pLh) var(--fonte-principal); }
+  .sob :global(.sob__botao) { margin-top: var(--bTopo); }
+
+  @media (min-width: 1024px) {
+    .sob__conteudo { flex-direction: row; align-items: flex-start; width: 100%; max-width: calc(var(--conteudo) + 2 * var(--margem)); margin-inline: auto; padding: 0 var(--margem) var(--base); }
+    .sob__foto { width: calc(519.47 / 1440 * 100%); max-width: none; margin: var(--fTopo) 0 0 calc(86 / 1440 * 100%); }
+    .sob__texto { flex: 1; max-width: var(--tW); margin: var(--tTopo) 0 0 calc(184.53 / 1440 * 100%); }
+  }
+</style>

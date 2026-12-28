@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import Apresentacao from '@/components/secoes/produtos/Apresentacao.astro';
+import ComoFunciona from '@/components/secoes/compartilhadas/ComoFunciona.astro';
+import CtaFinal from '@/components/secoes/compartilhadas/CtaFinal.astro';
+
+const variante = 'energia-solar-residencial';
+const site = Astro.site!;
+const servico = {
+  '@type': 'Service',
+  name: 'Energia solar residencial, empresarial e rural',
+  serviceType: 'Projeto e instalação de sistemas de energia solar fotovoltaica',
+  description: 'Projetos personalizados de energia solar desenvolvidos de acordo com o consumo, a estrutura e as necessidades de residências, empresas e propriedades rurais.',
+  provider: { '@id': `${site.href}#empresa` },
+  areaServed: 'Uberlândia e região',
+};
+const trilha = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: site.href },
+    { '@type': 'ListItem', position: 2, name: 'Soluções e Produtos', item: new URL('/solucoes-e-produtos/', site).href },
+    { '@type': 'ListItem', position: 3, name: 'Energia Solar', item: new URL(Astro.url.pathname, site).href },
+  ],
+};
+---
+<BaseLayout
+  titulo="Energia Solar Residencial"
+  descricao="Projetos personalizados de energia solar para residências, empresas e propriedades rurais, dimensionados de acordo com o seu consumo e a estrutura do imóvel."
+  dadosEstruturados={[servico, trilha]}
+>
+  <HeroPagina variante={variante} />
+  <Apresentacao variante={variante} />
+  <ComoFunciona variante={variante} />
+  <CtaFinal variante={variante} />
+</BaseLayout>

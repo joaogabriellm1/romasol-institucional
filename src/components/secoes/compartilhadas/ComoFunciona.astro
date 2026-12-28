@@ -1,0 +1,181 @@
+---
+import { getImage } from 'astro:assets';
+import Imagem from '@/components/ui/Imagem.astro';
+import Pendente from '@/components/ui/Pendente.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { opcoesImagem, tamanhoColuna } from '@/lib/imagens';
+import type { SecaoFigma } from '@/lib/figma';
+import fotoResidencial from '@/assets/imagens/energia-solar-residencial-secao-2.jpg';
+import fotoBess from '@/assets/imagens/bess-como-funciona-recorte.jpg';
+import fotoBessMobile from '@/assets/imagens/bess-armazenamento-de-energia-secao-2.jpg';
+import fotoMonitoramento from '@/assets/imagens/monitoramento-como-funciona-recorte.jpg';
+import fotoCarregadores from '@/assets/imagens/carregadores-para-veiculos-eletricos-frame-47.jpg';
+
+export type VarianteComoFunciona = 'energia-solar-residencial' | 'bess-armazenamento-de-energia' | 'carregadores-para-veiculos-eletricos' | 'monitoramento-de-energia';
+interface Props { variante?: VarianteComoFunciona; secao?: SecaoFigma }
+const { variante, secao } = Astro.props;
+
+interface Variante {
+  comoFunciona: string[];
+  descricao: string[];
+  foto: ImageMetadata;
+  fotoMobile?: ImageMetadata;
+  fotoAlt: string;
+  v: Record<string, string>;
+  /** geometria do grupo da foto e da coluna de texto */
+  g: Record<string, string>;
+}
+const variantes: Record<VarianteComoFunciona, Variante> = {
+  'energia-solar-residencial': {
+    comoFunciona: ['Os painéis solares captam a energia do sol e o sistema a transforma em eletricidade para utilização no imóvel ou empreendimento. Cada projeto é dimensionado considerando o perfil de consumo, as características do local e as necessidades específicas de cada cliente.'],
+    descricao: [
+      'A Energia Solar é indicada para residências, empresas e propriedades do agronegócio que buscam reduzir a dependência da energia fornecida pela concessionária, aumentar a eficiência energética e diminuir os gastos mensais com eletricidade.',
+      'A Romasol desenvolve cada projeto de forma personalizada, considerando consumo, estrutura, área disponível e requisitos técnicos para entregar uma solução segura, eficiente e adequada a cada aplicação.',
+    ],
+    foto: fotoResidencial,
+    fotoAlt: 'Usina de painéis solares ao pôr do sol',
+    v: {
+      topo: fluido(38, 73), base: fluido(38.9, 73), tTopo: fluido(42, 22),
+      pTopo: fluido(13.8, 28.88), p1W: fluido(364, 623), p2W: fluido(371, 618), dTopo: fluido(58.46, 49.25),
+    },
+    g: {
+      gWm: '79.04%', gAm: '379.38 / 400', gWd: '607', gAd: '607 / 760', gMl: '31',
+      fW: '96.7%', fAm: '366.88 / 376.7', fAd: '587 / 715.74',
+      bW: '33.45%', bH: '31.91%', bTop: '68.09%', bCor: 'var(--cor-azul-marinho)',
+      xWm: '77.29%', xMl: '135', xWd: '623',
+    },
+  },
+  'bess-armazenamento-de-energia': {
+    comoFunciona: [
+      'O BESS armazena energia em baterias para que ela possa ser utilizada posteriormente.',
+      'Dependendo da configuração do projeto, essa energia pode ser aproveitada em horários estratégicos, períodos sem geração solar ou situações de interrupção da rede.',
+    ],
+    descricao: [
+      'O BESS é uma solução de armazenamento indicada para projetos que precisam gerenciar melhor quando e como a energia será utilizada.',
+      'A capacidade do sistema é definida conforme o consumo, a estrutura e as necessidades da operação.',
+    ],
+    foto: fotoBess,
+    fotoMobile: fotoBessMobile,
+    fotoAlt: 'Contêineres de baterias de um sistema BESS',
+    v: {
+      topo: fluido(34, 73), base: fluido(53.3, 114), tTopo: fluido(50, 22),
+      pTopo: fluido(23.8, 28.88), p1W: fluido(329.38, 527), p2W: fluido(329.38, 527), dTopo: fluido(61.37, 83.75),
+    },
+    g: {
+      gWm: '81.25%', gAm: '390 / 401', gWd: '624', gAd: '624 / 813', gMl: '-2',
+      fW: '94%', fAm: '367 / 384', fAd: '586.5 / 765.48',
+      bW: '34.36%', bH: '31.91%', bTop: '68.09%', bCor: 'var(--cor-azul)',
+      xWm: '68.62%', xMl: '151', xWd: '527',
+    },
+  },
+  'carregadores-para-veiculos-eletricos': {
+    comoFunciona: [
+      'O carregador é instalado em um ponto preparado para fornecer energia ao veículo elétrico de forma adequada às características do equipamento e da instalação.',
+      'A solução pode ser dimensionada conforme o local, o veículo e a necessidade de carregamento.',
+    ],
+    descricao: ['Os carregadores podem atender desde aplicações residenciais até estruturas empresariais e comerciais que desejam disponibilizar pontos de recarga.'],
+    foto: fotoCarregadores,
+    fotoAlt: 'Pessoa conectando o carregador a um carro elétrico',
+    v: {
+      topo: fluido(52, 73), base: fluido(57.93, 55), tTopo: fluido(33.32, 22),
+      tFs: fluido(27.48, 40), tLh: fluido(30.99, 45.12), pFs: fluido(17.86, 26), pLh: fluido(23.18, 33.75),
+      pTopo: fluido(19.84, 28.88), p1W: fluido(362, 527), p2W: fluido(362, 527), dTopo: fluido(34.37, 50),
+    },
+    g: {
+      gWm: '75.42%', gAm: '362 / 380.56', gWd: '624', gAd: '624 / 656', gMl: '-2',
+      fW: '94%', fAm: '340.25 / 358.32', fAd: '586.5 / 617.66',
+      bW: '34.36%', bH: '31.91%', bTop: '68.09%', bCor: 'var(--cor-azul)',
+      xWm: '75.42%', xMl: '151', xWd: '527',
+    },
+  },
+  'monitoramento-de-energia': {
+    comoFunciona: [
+      'O monitoramento de energia reúne dados da instalação para acompanhar a geração, o consumo e o desempenho da produção de energia.',
+      'Essas informações permitem visualizar o funcionamento dos equipamentos ao longo do tempo e identificar possíveis variações na geração.',
+    ],
+    descricao: [
+      'O Monitoramento de Energia é indicado para quem deseja ter mais controle e visibilidade sobre sua instalação fotovoltaica.',
+      'Por meio dos dados disponíveis, o cliente pode acompanhar a produção de energia, analisar o desempenho dos equipamentos e entender melhor o comportamento da geração ao longo do tempo.',
+    ],
+    foto: fotoMonitoramento,
+    fotoMobile: fotoResidencial,
+    fotoAlt: 'Equipamentos de monitoramento de uma instalação fotovoltaica',
+    v: {
+      topo: fluido(38, 73), base: fluido(39.28, 114), tTopo: fluido(42, 22),
+      pTopo: fluido(13.8, 28.88), p1W: fluido(364, 586), p2W: fluido(371, 527), dTopo: fluido(32.28, 83.75),
+    },
+    g: {
+      gWm: '79.04%', gAm: '379.38 / 400', gWd: '624', gAd: '624 / 813', gMl: '-2',
+      fW: '96.7%', fWd: '94%', fAm: '366.88 / 376.7', fAd: '586.5 / 765.48',
+      bW: '33.45%', bWd: '34.36%', bH: '31.91%', bTop: '68.09%', bCor: 'var(--cor-azul-marinho)',
+      xWm: '77.29%', xMl: '151', xWd: '586',
+    },
+  },
+};
+const cfg = variante && variantes[variante];
+
+const comum = { fR: fluido(20, 32), tFs: fluido(25, 40), tLh: fluido(28.2, 45.12), pFs: fluido(16.25, 26), pLh: fluido(21.09, 33.75) };
+const estilo = cfg && varsCss({ ...comum, ...cfg.v, ...cfg.g });
+
+// As fotos crescem com a tela no mobile; no desktop acompanham a coluna do container.
+const percentualMobile = cfg && parseFloat(cfg.g.gWm) * parseFloat(cfg.g.fW) / 100;
+const larguraDesktop = cfg && Number(cfg.g.gWd) * parseFloat(cfg.g.fWd ?? cfg.g.fW) / 100;
+const sizesMobile = `${percentualMobile}vw`;
+const sizesDesktop = tamanhoColuna(larguraDesktop || 587);
+const sizes = `(min-width: 1024px) ${sizesDesktop}, ${sizesMobile}`;
+const art = cfg?.fotoMobile && {
+  mobile: await getImage({ ...opcoesImagem(cfg.fotoMobile, [384, 768, 1536]), quality: 75 }),
+  desktop: await getImage({ ...opcoesImagem(cfg.foto, [600, 1200]), quality: 75 }),
+};
+---
+{!cfg ? secao && <Pendente secao={secao} /> : (
+<section class="cf" style={estilo} aria-labelledby="cf-titulo">
+  <div class="cf__conteudo">
+    <div class="cf__foto">
+      <span class="cf__bloco" aria-hidden="true"></span>
+      {art ? (
+        <picture>
+          <source media="(max-width: 1023.98px)" type="image/webp" srcset={art.mobile.srcSet.attribute} sizes={sizesMobile} />
+          <img src={art.desktop.src} srcset={art.desktop.srcSet.attribute} sizes={sizesDesktop} alt={cfg.fotoAlt} width={art.desktop.attributes.width} height={art.desktop.attributes.height} loading="lazy" decoding="async" />
+        </picture>
+      ) : (
+        <Imagem src={cfg.foto} alt={cfg.fotoAlt} widths={[384, 768, 1200, 1536]} sizes={sizes} />
+      )}
+    </div>
+    <div class="cf__texto">
+      <h2 id="cf-titulo">Como <strong>funciona?</strong></h2>
+      <div class="cf__p1">{cfg.comoFunciona.map((t) => <p>{t}</p>)}</div>
+      <h2 class="cf__descricao">Descrição</h2>
+      <div class="cf__p2">{cfg.descricao.map((t) => <p>{t}</p>)}</div>
+    </div>
+  </div>
+</section>
+)}
+
+<style>
+  .cf { padding: var(--topo) 0 var(--base); background: var(--cor-cinza-fundo); color: var(--cor-azul-marinho); }
+  .cf__conteudo { display: flex; flex-direction: column; align-items: center; }
+
+  .cf__foto { position: relative; width: var(--gWm); aspect-ratio: var(--gAm); }
+  .cf__bloco { position: absolute; left: 0; top: var(--bTop); width: var(--bW); height: var(--bH); border-radius: var(--fR); background: var(--bCor); }
+  .cf__foto :global(img) { position: relative; display: block; width: var(--fW); height: auto; aspect-ratio: var(--fAm); margin-left: auto; border-radius: var(--fR); object-fit: cover; }
+
+  .cf__texto { width: var(--xWm); margin-top: var(--tTopo); text-align: center; }
+  .cf__texto h2 { font: 400 var(--tFs)/var(--tLh) var(--fonte-principal); }
+  .cf__texto h2 strong, .cf__texto .cf__descricao { font-weight: 900; color: var(--cor-azul); }
+  .cf__p1, .cf__p2 { margin: var(--pTopo) auto 0; font: 400 var(--pFs)/var(--pLh) var(--fonte-principal); }
+  .cf__p1 { width: var(--p1W); max-width: 100%; }
+  .cf__p2 { width: var(--p2W); max-width: 100%; }
+  .cf__p1 p + p, .cf__p2 p + p { margin-top: var(--pLh); } /* linha em branco entre os parágrafos */
+  .cf__texto .cf__descricao { margin-top: var(--dTopo); }
+
+  @media (min-width: 1024px) {
+    .cf__conteudo { flex-direction: row; align-items: flex-start; max-width: calc(var(--conteudo) + 2 * var(--margem)); margin-inline: auto; padding-inline: var(--margem); }
+    .cf__foto { flex: none; width: calc(var(--gWd) / 1440 * 100%); aspect-ratio: var(--gAd); margin: 0 0 0 calc(var(--gMl) / 1440 * 100%); }
+    .cf__foto :global(img) { width: var(--fWd, var(--fW)); aspect-ratio: var(--fAd); }
+    .cf__bloco { width: var(--bWd, var(--bW)); }
+    .cf__texto { flex: 1; width: auto; max-width: calc(var(--xWd) / 1440 * 100%); margin: var(--tTopo) 0 0 calc(var(--xMl) / 1440 * 100%); text-align: left; }
+    .cf__p1, .cf__p2 { margin-left: 0; }
+  }
+</style>

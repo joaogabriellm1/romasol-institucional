@@ -1,0 +1,14 @@
+# Cabeçalhos HTTP (Cloudflare Pages e Netlify leem este arquivo; em outro host, configure o equivalente).
+# Arquivos com hash no nome (/_astro) nunca mudam: cache de 1 ano. Fontes também.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/admin/*
+  X-Robots-Tag: noindex

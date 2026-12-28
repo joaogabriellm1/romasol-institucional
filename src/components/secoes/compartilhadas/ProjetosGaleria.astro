@@ -1,0 +1,106 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import Botao from '@/components/ui/Botao.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { tamanhoColuna } from '@/lib/imagens';
+import { getProjetos } from '@/lib/conteudo';
+
+interface Props { variante: 'home' | 'projetos' }
+const { variante } = Astro.props;
+const todosProjetos = await getProjetos();
+const projetos = variante === 'home' ? todosProjetos.slice(0, 4) : todosProjetos;
+const impar = projetos.length % 2 === 1;
+
+const comum = {
+  cH: fluido(177.72, 406.48), cHGrande: fluido(230, 520), cR: fluido(8.9, 20.3),
+  pad: fluido(11.81, 27), padB: fluido(14.44, 29.02), nFs: fluido(17.77, 40.65), nLh: fluido(26.66, 60.97), pFs: fluido(8.89, 20.32), pLh: fluido(13.33, 30.49),
+  bxy: fluido(11.85, 27.1), bH: fluido(11.85, 27.1), bPad: fluido(6.42, 14.7), bFs: fluido(5.92, 13.55), bLh: fluido(8.89, 20.32),
+};
+const variantes: Record<Props['variante'], { titulo: [string, string]; subtitulo?: string; botao: boolean; classe: string; v: Record<string, string> }> = {
+  home: {
+    titulo: ['Veja algumas soluções ', 'desenvolvidas pela Romasol'], botao: true, classe: 'gal--home',
+    v: { tTopo: fluido(38, 116), tFs: fluido(24.13, 40), tLh: '1.35', tW: '77.92%', gTopo: fluido(34.1, 44), bTopo: fluido(35, 62.7), base: fluido(38, 85), gap: fluido(10.3, 20.32) },
+  },
+  projetos: {
+    titulo: ['Cada projeto começa com ', 'uma necessidade diferente'], botao: false, classe: 'gal--projetos',
+    subtitulo: 'Uma residência, uma empresa e uma propriedade rural não consomem energia da mesma forma.',
+    v: {
+      tTopo: fluido(43, 111), tFs: fluido(25, 40), tLh: fluido(30, 45.12), tW: 'calc(326em / 25)',
+      sTopo: fluido(18, 35.88), sFs: fluido(16, 26), sLh: fluido(18, 33.75), sW: fluido(268, 800),
+      gTopo: fluido(31, 95.5), base: fluido(43, 133.72), gap: fluido(9.7, 20.32),
+    },
+  },
+};
+const cfg = variantes[variante];
+const estilo = varsCss({ ...comum, ...cfg.v });
+---
+<section class:list={['gal', cfg.classe]} style={estilo} aria-labelledby="gal-titulo">
+  <h2 class="gal__titulo" id="gal-titulo">{cfg.titulo[0]}<strong>{cfg.titulo[1]}</strong></h2>
+  {cfg.subtitulo && <p class="gal__sub">{cfg.subtitulo}</p>}
+  <ul class="gal__grade">
+    {projetos.map((p, i) => {
+      const destaque = impar && i === 0;
+      const idxPar = impar ? i - 1 : i;
+      const largo = !destaque && (idxPar % 4 === 0 || idxPar % 4 === 3);
+      const sizes = destaque
+        ? `(min-width: 1024px) ${tamanhoColuna(1443)}, 78.125vw`
+        : `(min-width: 1024px) calc((${tamanhoColuna(1443)} - ${cfg.v.gap}) * ${largo ? .60286 : .39714}), 78.125vw`;
+      const widths = destaque ? [384, 768, 1440, 2048] : [384, 768, 1720];
+      return (
+        <li class:list={['proj', { 'proj--destaque': destaque, 'proj--largo': largo }]}>
+          <Imagem class="proj__img" src={p.data.imagem} alt={p.data.imagemAlt} widths={widths} sizes={sizes} style={`--ajuste-m:${p.data.ajusteMobile}`} />
+          <span class="proj__tipo">{p.data.tipo}</span>
+          <div class="proj__texto">
+            <h3>{p.data.nome}</h3>
+            <p>{p.data.potencia}</p>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+  {cfg.botao && <Botao class="gal__botao" href="/projetos" texto="Ver todos os projetos" variante="azul"
+    largura={[255.05, 406]} altura={[49, 78]} fonte={[14.33, 22.82]} alturaLinha={[16, 25.47]}
+    circulo={[19.93, 31.72]} seta={[9.16, 14.58]} gap={[5.4, 8.6]} blur={[62.72, 99.84]} />}
+</section>
+
+<style>
+  .gal { display: flex; flex-direction: column; align-items: center; padding: var(--tTopo) 0 var(--base); background: var(--cor-cinza-fundo); }
+  .gal--projetos { background: var(--cor-branco); }
+  .gal__titulo { width: var(--tW); font: 400 var(--tFs)/var(--tLh) var(--fonte-principal); color: var(--cor-azul-marinho); text-align: center; }
+  .gal__titulo strong { font-weight: 900; color: var(--cor-azul); }
+  .gal__sub { width: var(--sW); max-width: calc(100% - 2 * var(--margem)); margin-top: var(--sTopo); font: 400 var(--sFs)/var(--sLh) var(--fonte-principal); color: var(--cor-azul-marinho); text-align: center; }
+
+  .gal__grade { display: flex; flex-direction: column; gap: var(--gap); width: calc(375 / 480 * 100%); margin-top: var(--gTopo); padding: 0; list-style: none; }
+  .proj { position: relative; height: var(--cH); border-radius: var(--cR); overflow: hidden; color: var(--cor-branco); }
+  .proj--destaque { height: var(--cHGrande); }
+  .proj :global(.proj__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: var(--ajuste-m); }
+  .proj::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #00000099 0%, #00000000 100%); }
+  .proj__tipo {
+    position: absolute; left: var(--bxy); top: var(--bxy); z-index: 1; display: grid; place-items: center;
+    height: var(--bH); padding: 0 var(--bPad); border-radius: var(--cR); background: var(--cor-azul-marinho);
+    font: 500 var(--bFs)/var(--bLh) var(--fonte-principal);
+  }
+  .proj__texto { position: absolute; left: var(--pad); bottom: var(--padB); z-index: 1; }
+  .proj__texto h3 { font: 900 var(--nFs)/var(--nLh) var(--fonte-principal); }
+  .proj__texto p { font: 500 var(--pFs)/var(--pLh) var(--fonte-principal); }
+
+  .gal :global(.gal__botao) { margin-top: var(--bTopo); }
+
+  @media (min-width: 1024px) {
+    .gal__titulo { width: auto; }
+    .gal__grade { flex-flow: row wrap; width: calc(1443 / 1440 * (100% - 2 * var(--margem))); max-width: 1443px; }
+    .proj { width: calc((100% - var(--gap)) * 0.39714); }
+    .proj--largo { width: calc((100% - var(--gap)) * 0.60286); }
+    .proj--destaque { width: 100%; }
+    .proj :global(.proj__img) { object-fit: cover; }
+  }
+  .proj { transition: translate var(--dur) var(--ease-suave), box-shadow var(--dur) var(--ease-suave); }
+  .proj:hover { translate: 0 -6px; box-shadow: 0 26px 40px -22px #000000A6; }
+  .proj :global(.proj__img) { transition: scale 1.2s var(--ease-suave); }
+  .proj:hover :global(.proj__img) { scale: 1.07; }
+  .proj::after { transition: opacity var(--dur) ease; }
+  .proj:hover::after { opacity: .85; }
+  .proj__texto { transition: translate var(--dur) var(--ease-suave); }
+  .proj:hover .proj__texto { translate: 0 -4px; }
+</style>

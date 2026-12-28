@@ -1,0 +1,90 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import type { StatsContent } from "../../content";
+import { getImage } from "../../lib/assets";
+import Container from "../layout/Container.astro";
+
+interface Props {
+  content: StatsContent;
+}
+
+const { content } = Astro.props;
+---
+
+<section id={content.id} class="z-20 bg-white py-20 sm:py-24 lg:py-32">
+  <Container class="mx-auto w-17/20 max-w-7xl">
+    <!-- <RichHeading
+      segments={content.heading}
+      class="mx-auto max-w-3xl font-extrabold text-primary-dark text-3xl sm:text-4xl lg:text-5xl text-center text-balance leading-tight tracking-tight"
+    /> -->
+
+    <div class="gap-4 lg:gap-5 grid sm:grid-cols-2 lg:grid-cols-12">
+      {
+        content.items.map((item) => (
+          <article
+            class:list={[
+              "group relative isolate min-h-64 overflow-hidden rounded-3xl shadow-card sm:min-h-72 lg:min-h-80",
+              item.className,
+            ]}
+          >
+            <Imagem
+              src={getImage(item.image)}
+              alt=""
+              widths={[384, 768, 1536]}
+              sizes={item.sizes}
+              quality={70}
+              class="-z-20 absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500 pointer-events-none select-none"
+            />
+            <div class="-z-10 absolute inset-0 stat-card-overlay" />
+            <div
+              class="z-0 absolute inset-0 pointer-events-none stat-card-light"
+              aria-hidden="true"
+            />
+            <div class="z-10 relative flex flex-col justify-center items-center p-8 h-full min-h-64 sm:min-h-72 lg:min-h-80 text-white text-center group-focus-within:scale-110 group-hover:scale-110 transition-transform duration-500">
+              <strong
+                class="font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight"
+                data-stat-counter={item.value.replace(/\D/g, "")}
+              >
+                {item.value}
+              </strong>
+              <span class="mt-2 font-extrabold text-lg sm:text-xl">
+                {item.label}
+              </span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Container>
+</section>
+
+<script>
+  import "../../scripts/stat-counter";
+</script>
+
+<style>
+  .stat-card-overlay {
+    background-image: linear-gradient(
+      to bottom,
+      rgb(from var(--color-primary) r g b / 0.85),
+      rgb(from var(--color-primary-dark) r g b / 0.85) 65%
+    );
+    background-position: center bottom;
+    background-size: 100% 200%;
+    transition: background-position 500ms ease;
+  }
+
+  .group:hover .stat-card-overlay,
+  .group:focus-within .stat-card-overlay {
+    background-position: center top;
+  }
+
+  .stat-card-light {
+    background-image: radial-gradient(
+      circle at 100% 100%,
+      rgb(from var(--color-primary) r g b / 0.9) 0%,
+      rgb(from var(--color-primary) r g b / 0.45) 28%,
+      transparent 62%
+    );
+  }
+</style>

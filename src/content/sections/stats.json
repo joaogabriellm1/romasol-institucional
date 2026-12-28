@@ -1,0 +1,37 @@
+{
+  "id": "solucoes",
+  "heading": [
+    { "text": "Experiência que acompanha o seu projeto " },
+    { "text": "por muitos anos", "accent": true }
+  ],
+  "items": [
+    {
+      "value": "+100",
+      "label": "Cidades atendidas",
+      "image": "stat-card-01.jpg",
+      "className": "lg:col-span-7",
+      "sizes": "(min-width: 1024px) calc((min(1280px, 85vw) - 220px) * 7 / 12 + 120px), (min-width: 640px) calc((85vw - 16px) / 2), 85vw"
+    },
+    {
+      "value": "+4.000",
+      "label": "Clientes atendidos",
+      "image": "stat-card-02.jpg",
+      "className": "lg:col-span-5",
+      "sizes": "(min-width: 1024px) calc((min(1280px, 85vw) - 220px) * 5 / 12 + 80px), (min-width: 640px) calc((85vw - 16px) / 2), 85vw"
+    },
+    {
+      "value": "+6.000",
+      "label": "kWp instalados",
+      "image": "stat-card-03.jpg",
+      "className": "lg:col-span-5",
+      "sizes": "(min-width: 1024px) calc((min(1280px, 85vw) - 220px) * 5 / 12 + 80px), (min-width: 640px) calc((85vw - 16px) / 2), 85vw"
+    },
+    {
+      "value": "+25",
+      "label": "Anos de experiência",
+      "image": "stat-card-04.jpg",
+      "className": "lg:col-span-7",
+      "sizes": "(min-width: 1024px) calc((min(1280px, 85vw) - 220px) * 7 / 12 + 120px), (min-width: 640px) calc((85vw - 16px) / 2), 85vw"
+    }
+  ]
+}

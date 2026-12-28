@@ -1,0 +1,14 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import ProjetosGaleria from '@/components/secoes/compartilhadas/ProjetosGaleria.astro';
+import Depoimentos from '@/components/secoes/compartilhadas/Depoimentos.astro';
+---
+<BaseLayout
+  titulo="Projetos"
+  descricao="Conheça projetos de energia solar e mobilidade elétrica realizados pela Romasol em residências, empresas e propriedades rurais."
+>
+  <HeroPagina variante="projetos" />
+  <ProjetosGaleria variante="projetos" />
+  <Depoimentos variante="projetos" />
+</BaseLayout>

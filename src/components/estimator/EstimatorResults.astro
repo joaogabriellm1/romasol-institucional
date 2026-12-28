@@ -1,0 +1,64 @@
+---
+import { Icon } from "astro-icon/components";
+import type { EstimatorContent } from "../../content";
+import Button from "../ui/Button.astro";
+
+interface Props {
+  content: EstimatorContent;
+}
+
+const { content } = Astro.props;
+const { result, modal } = content;
+---
+
+<div class="hidden text-center" data-estimator-results>
+  <div class="relative sm:grid sm:grid-cols-2 mt-8 rounded-2xl overflow-hidden text-center">
+    <div>
+      <p class="font-bold text-primary-dark text-sm">{result.currentLabel}</p>
+      <p class="mt-3 font-extrabold text-primary-dark text-4xl tracking-tight" data-estimator-current-value>
+      </p>
+    </div>
+    <div>
+      <p class="font-bold text-primary-dark text-sm text-center">{result.monthlyLabel}</p>
+      <p class="mt-3 font-extrabold text-primary text-4xl tracking-tight" data-estimator-monthly-result aria-live="polite">
+      </p>
+    </div>
+  </div>
+
+  <p class="relative mt-8 text-primary-dark text-sm sm:text-base text-center" data-estimator-project-total>
+  </p>
+  <p class="relative mt-2 text-primary-dark/70 text-xs text-center leading-5">
+    {content.calculation.serviceArea.otherCitiesNotice}
+  </p>
+  <p class="relative mt-2 text-primary-dark text-xs text-center leading-5" data-estimator-annual-result>
+  </p>
+
+  <div class="relative justify-items-start place-content-center gap-8 grid sm:grid-cols-[repeat(2,max-content)] mt-7">
+    {
+      result.details.map((detail) => (
+        <article class="flex justify-start items-center gap-4">
+          <div class="place-items-center grid bg-surface-muted mx-auto rounded-full size-12 text-primary">
+            <Icon name={detail.icon} class="size-6" aria-hidden="true" />
+          </div>
+          <div class="space-y-2 text-left">
+            <h3 class="mt-4 font-bold text-primary-dark text-sm">{detail.label}</h3>
+            <p
+              class="mt-2 font-extrabold text-primary-dark text-base"
+              data-estimator-result-key={"resultKey" in detail ? detail.resultKey : undefined}
+            >
+              {"value" in detail ? detail.value : undefined}
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <Button
+    class="relative mt-7 font-extrabold text-sm active:scale-[0.98]"
+    href={modal.contactHref}
+    data-estimator-contact
+  >
+    {modal.contactLabel}
+  </Button>
+</div>

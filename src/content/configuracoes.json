@@ -1,0 +1,23 @@
+{
+  "descricao": "Romasol Engenharia: projetos de energia solar, armazenamento de energia e mobilidade elétrica para residências, empresas e propriedades rurais em Uberlândia e região.",
+  "whatsapp": {
+    "numero": "5534997783777",
+    "mensagem": "Olá! Vim pelo site da Romasol e gostaria de um orçamento."
+  },
+  "telefone": "(34) 3227-3777",
+  "email": "",
+  "endereco": {
+    "logradouro": "Avenida Fernando Vilela, 940",
+    "bairro": "Martins",
+    "cidade": "Uberlândia",
+    "uf": "MG",
+    "cep": "38400-456",
+    "mapa": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3774.44229942062!2d-48.286826723555535!3d-18.911806882259363!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94a44f0aed8173f5%3A0x912466f0493bf984!2sRomasol%20Engenharia%20Uberl%C3%A2ndia!5e0!3m2!1spt-BR!2sbr!4v1793293679340!5m2!1spt-BR!2sbr"
+  },
+  "redes": {
+    "instagram": "https://www.instagram.com/gruporomasol/",
+    "linkedin": "https://www.linkedin.com/company/romasol-engenharia/",
+    "youtube": "https://www.youtube.com/@gruporomasol",
+    "facebook": "https://www.facebook.com/romasolengenharia/"
+  }
+}

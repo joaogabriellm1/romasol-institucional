@@ -1,0 +1,24 @@
+---
+/**
+ * Gera só as páginas de produto ainda não implementadas (src/data/paginas.json). As prontas têm arquivo próprio
+ * nesta pasta e ficam em PRODUTOS_PRONTOS; as de PRODUTOS_FORA_DO_SITE não são geradas.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import dados from '@/data/paginas.json';
+import { componentesProduto } from '@/components/secoes/produtos/registro';
+import { PRODUTOS_FORA_DO_SITE, PRODUTOS_PRONTOS } from '@/config/site';
+
+export function getStaticPaths() {
+  return dados.produtos
+    .filter((p) => !PRODUTOS_PRONTOS.includes(p.slug) && !PRODUTOS_FORA_DO_SITE.includes(p.slug))
+    .map((produto) => ({ params: { slug: produto.slug }, props: { produto } }));
+}
+
+const { produto } = Astro.props;
+---
+<BaseLayout titulo={produto.nome}>
+  {produto.secoes.map((secao) => {
+    const Componente = componentesProduto[secao.componente as keyof typeof componentesProduto];
+    return <Componente secao={secao} produto={{ slug: produto.slug, nome: produto.nome }} />;
+  })}
+</BaseLayout>

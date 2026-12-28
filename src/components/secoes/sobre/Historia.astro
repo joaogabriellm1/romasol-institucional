@@ -1,0 +1,85 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import Vetor from '@/components/ui/Vetor.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { tamanhoColuna } from '@/lib/imagens';
+import foto from '@/assets/imagens/home-sobre.jpg';
+
+const pilares = [
+  { titulo: 'Missão', vetorM: 'vector-4ac1263b.svg', vetorD: 'vector-0cf13cd7.svg',
+    texto: 'Desenvolver soluções de energia que ajudem pessoas e empresas a reduzir custos, utilizar recursos de forma mais eficiente e avançar para um futuro mais sustentável.',
+    v: { iy: fluido(0, 0), iw: fluido(39.85, 49.57), ih: fluido(39.85, 49.56), ig: fluido(18.2, 22.63) } },
+  { titulo: 'Visão', vetorM: 'vector-af88ee1e.svg', vetorD: 'vector-f311e4ff.svg',
+    texto: 'Ser reconhecida como uma empresa de referência em energia solar e mobilidade elétrica, acompanhando a evolução da tecnologia e as novas necessidades do mercado.',
+    v: { iy: fluido(0, 6.19), iw: fluido(49.85, 62), ih: fluido(29.87, 37.15), ig: fluido(23.2, 28.85) } },
+  { titulo: 'Valores', vetorM: 'vector-3f70d716.svg', vetorD: 'vector-0a27e367.svg',
+    texto: 'Excelência, Inovação, Transparência, Compromisso com o cliente, Sustentabilidade',
+    v: { iy: fluido(0, 5.19), iw: fluido(35.38, 44), ih: fluido(31.36, 39), ig: fluido(22.51, 28) } },
+];
+const v = {
+  topo: fluido(30, 93), base: fluido(53.08, 85), fR: fluido(18.4, 32),
+  tTopo: fluido(27.24, 38), tW: fluido(345.45, 628), tFs: fluido(25, 40), tLh: fluido(27, 45.12),
+  pTopo: fluido(27.37, 61.64), pW: fluido(357, 649), pFs: fluido(16, 24), pLh: fluido(20, 32),
+  gTopo: fluido(58.63, 192.81), gGap: fluido(47.4, 45),
+  nFs: fluido(25.73, 32), nLh: fluido(26.85, 33.39), xTopo: fluido(12.55, 15.61), xFs: fluido(17.9, 22.26), xLh: fluido(23.32, 29),
+};
+---
+<section class="his" style={varsCss(v)} aria-labelledby="his-titulo">
+  <div class="his__linha">
+    <div class="his__foto">
+      <span class="his__bloco" aria-hidden="true"></span>
+      <Imagem src={foto} alt="Fachada da sede da Romasol" widths={[384, 768, 1536]} sizes={`(min-width: 1024px) ${tamanhoColuna(620 * .9432)}, ${357 / 480 * 94.32}vw`} />
+    </div>
+    <div class="his__texto">
+      <h2 id="his-titulo">Há mais de uma década ajudando pessoas e empresas a <strong>produzir a própria energia</strong></h2>
+      <p>A trajetória da Romasol no setor de energia solar começou em 2015, com o objetivo de oferecer mais do que a instalação de painéis fotovoltaicos.</p>
+      <p>Desde o início, o trabalho foi desenvolvido para reunir atendimento, análise técnica, projeto, instalação e acompanhamento. Cada solução é pensada de acordo com o consumo, a estrutura e as necessidades do cliente.</p>
+      <p>Ao longo dessa história, a Romasol ampliou sua atuação para atender residências, empresas, indústrias e propriedades rurais, além de incorporar soluções de armazenamento e mobilidade elétrica.</p>
+    </div>
+  </div>
+  <ul class="his__pilares">
+    {pilares.map((p) => (
+      <li style={varsCss(p.v)}>
+        <Vetor class="his__icone his__icone--m" arquivo={p.vetorM} />
+        <Vetor class="his__icone his__icone--d" arquivo={p.vetorD} />
+        <h3>{p.titulo}</h3>
+        <p>{p.texto}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .his { padding: var(--topo) 0 var(--base); background: var(--cor-cinza-fundo); color: var(--cor-azul-marinho); }
+  .his__linha { display: flex; flex-direction: column; width: calc(357 / 480 * 100%); margin-inline: auto; }
+
+  .his__foto { position: relative; width: 100%; aspect-ratio: 620 / 663; }
+  .his__bloco { position: absolute; left: 65.52%; top: 68.19%; width: 34.48%; height: 31.81%; border-radius: var(--fR); background: var(--cor-azul); }
+  .his__foto :global(img) { position: relative; display: block; width: 94.32%; height: auto; aspect-ratio: 584.79 / 622.22; border-radius: var(--fR); object-fit: cover; }
+
+  .his__texto { margin-top: var(--tTopo); }
+  .his__texto h2 { max-width: var(--tW); font: 400 var(--tFs)/var(--tLh) var(--fonte-principal); }
+  .his__texto h2 strong { font-weight: 900; color: var(--cor-azul); }
+  .his__texto p { max-width: var(--pW); font: 400 var(--pFs)/var(--pLh) var(--fonte-principal); }
+  .his__texto h2 + p { margin-top: var(--pTopo); }
+  .his__texto p + p { margin-top: var(--pLh); }
+
+  .his__pilares { display: flex; flex-direction: column; gap: var(--gGap); width: calc(357 / 480 * 100%); margin: var(--gTopo) auto 0; padding: 0; list-style: none; text-align: center; }
+  .his__pilares li { display: flex; flex-direction: column; align-items: center; }
+  .his__pilares :global(.his__icone) { width: var(--iw); height: var(--ih); margin-top: var(--iy); color: var(--cor-azul); }
+  .his__pilares :global(.his__icone svg) { width: 100%; height: 100%; }
+  .his__pilares :global(.his__icone--d) { display: none; }
+  .his__pilares h3 { margin-top: var(--ig); font: 900 var(--nFs)/var(--nLh) var(--fonte-principal); color: var(--cor-azul); }
+  .his__pilares p { width: calc(443em / 22.26); max-width: 100%; margin-top: var(--xTopo); font: 400 var(--xFs)/var(--xLh) var(--fonte-principal); }
+
+  @media (min-width: 1024px) {
+    .his__linha { flex-direction: row-reverse; justify-content: space-between; align-items: flex-start; width: auto; max-width: calc(var(--conteudo) + 2 * var(--margem)); padding-inline: var(--margem); }
+    .his__foto { flex: none; width: calc(620 / 1440 * 100%); margin-right: calc(5 / 1440 * 100%); }
+    .his__texto { flex: 1; max-width: calc(649 / 1440 * 100%); margin-top: var(--tTopo); }
+    .his__pilares { flex-direction: row; align-items: flex-start; justify-content: center; width: calc(1419 / 1440 * (100% - 2 * var(--margem))); max-width: 1419px; }
+    .his__pilares li { flex: 1 1 0; min-width: 0; }
+    .his__pilares :global(.his__icone--m) { display: none; }
+    .his__pilares :global(.his__icone--d) { display: inline-flex; }
+  }
+</style>

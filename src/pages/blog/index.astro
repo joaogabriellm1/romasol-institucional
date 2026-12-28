@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroPagina from '@/components/secoes/compartilhadas/HeroPagina.astro';
+import ListaPosts from '@/components/secoes/blog/ListaPosts.astro';
+import Newsletter from '@/components/secoes/blog/Newsletter.astro';
+import { getPosts } from '@/lib/conteudo';
+
+const posts = await getPosts();
+const site = Astro.site!;
+const lista = {
+  '@type': 'Blog',
+  '@id': `${new URL('/blog/', site).href}#blog`,
+  name: 'Blog da Romasol Engenharia',
+  url: new URL('/blog/', site).href,
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.titulo, url: new URL(`/blog/${p.id}/`, site).href, datePublished: p.data.data.toISOString() })),
+};
+---
+<BaseLayout
+  titulo="Blog"
+  descricao="Conteúdos para ajudar você a entender energia solar, armazenamento, economia e mobilidade elétrica."
+  dadosEstruturados={[lista]}
+>
+  <HeroPagina variante="blog" />
+  <ListaPosts posts={posts} />
+  <Newsletter />
+</BaseLayout>

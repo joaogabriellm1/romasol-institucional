@@ -1,0 +1,13 @@
+{
+  "titulo": "QBD2 (Lista de Espera)",
+  "imagem": "/src/assets/modelos/qbd2.png",
+  "imagemAlt": "Motos elétricas QBD2 em várias cores",
+  "etiqueta": "Elétrico",
+  "categoria": "Motos | Linha Horwin",
+  "velocidade": "85km/h",
+  "carga": "282kg",
+  "potencia": "7.000W",
+  "autonomia": "130km",
+  "ordem": 7,
+  "publicado": true
+}

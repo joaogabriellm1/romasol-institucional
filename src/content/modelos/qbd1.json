@@ -1,0 +1,13 @@
+{
+  "titulo": "QBD1 (Lista de Espera)",
+  "imagem": "/src/assets/modelos/qbd1.jpg",
+  "imagemAlt": "Moto elétrica QBD1 azul",
+  "etiqueta": "Elétrico",
+  "categoria": "Motos | Linha Horwin",
+  "velocidade": "90km/h",
+  "carga": "296kg",
+  "potencia": "7.000W",
+  "autonomia": "125km",
+  "ordem": 6,
+  "publicado": true
+}

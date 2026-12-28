@@ -1,0 +1,130 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import foto from '@/assets/imagens/fundo-video.jpg';
+
+const v = {
+  h: fluido(549, 626), fTopo: fluido(-112.25, -93.9), fH: fluido(771, 725.8),
+  cx: fluido(97.5, 250), cy: fluido(76.75, 166), cB: fluido(24, 64), cW: fluido(285, 615), cH: fluido(135.78, 293), cR: fluido(11.1, 24), cP: fluido(20.85, 45), cPt: fluido(20.85, 46.44),
+  tFs: fluido(20.39, 43.19), tLh: fluido(24.1, 51.05), tW: fluido(247, 535),
+  aTopo: fluido(10.19, 23.4), aFs: fluido(7.41, 16), aLh: fluido(11.12, 24), aIc: fluido(9.27, 20), aGap: fluido(3.35, 7.32),
+  px: fluido(211.5, 1229.5), py: fluido(283, 255), pT: fluido(67.75, 116),
+  abaW: fluido(154.1, 268), abaH: fluido(92, 160), abaY: fluido(-49.5, -94), chFs: fluido(22.57, 39.26), chY: fluido(14.15, 16),
+};
+const estilo = varsCss(v);
+const VIDEO_URL = 'https://www.youtube.com/watch?v=MKwTYMrvCHg';
+const EMBED_URL = 'https://www.youtube-nocookie.com/embed/MKwTYMrvCHg?autoplay=1&rel=0';
+---
+<section class="vid" style={estilo} aria-labelledby="vid-titulo" data-video>
+  <div class="vid__foto" aria-hidden="true"><Imagem src={foto} alt="" widths={[640, 1280, 1920]} sizes="100vw" quality={70} /></div>
+
+  <div class="vid__aba" aria-hidden="true">
+    <svg viewBox="0 0 268 160"><path transform="rotate(180 134 80)" fill="#ffffff" d="M114.591 20.07C125.204 9.096 142.796 9.096 153.409 20.07L205.785 74.23C222.356 91.366 210.214 120 186.377 120L81.623 120C57.786 120 45.644 91.366 62.215 74.23L114.591 20.07Z" /></svg>
+    <span>&gt;</span>
+  </div>
+
+  <div class="vid__caixa">
+    <h2 id="vid-titulo">Muito além da economia: porque a Romasol é a escolha certa!</h2>
+    <a class="vid__assistir" href={VIDEO_URL} data-video-abrir>Assistir Vídeo
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M8.335 5L7.16 6.175L10.977 10L7.16 13.825L8.335 15L13.335 10L8.335 5Z" /></svg>
+    </a>
+  </div>
+
+  <a class="vid__play" href={VIDEO_URL} aria-label="Assistir ao vídeo institucional" data-video-abrir>
+    <svg viewBox="0 0 116 116" aria-hidden="true"><path transform="translate(9.67 9.67)" fill="#ffffff" d="M36.613 68.875L68.875 48.333L36.613 27.792L36.613 68.875ZM48.333 96.667C41.728 96.667 35.485 95.398 29.604 92.861C23.724 90.323 18.588 86.859 14.198 82.469C9.808 78.078 6.344 72.943 3.806 67.063C1.269 61.182 0 54.939 0 48.333C0 41.647 1.269 35.364 3.806 29.483C6.344 23.603 9.808 18.488 14.198 14.138C18.588 9.788 23.724 6.344 29.604 3.806C35.485 1.269 41.728 0 48.333 0C55.019 0 61.303 1.269 67.183 3.806C73.064 6.344 78.179 9.788 82.529 14.138C86.879 18.488 90.323 23.603 92.86 29.483C95.398 35.364 96.667 41.647 96.667 48.333C96.667 54.939 95.398 61.182 92.86 67.063C90.323 72.943 86.879 78.078 82.529 82.469C78.179 86.859 73.064 90.323 67.183 92.861C61.303 95.398 55.019 96.667 48.333 96.667Z" /></svg>
+  </a>
+
+  <dialog class="vid__modal" aria-label="Vídeo institucional da Romasol" data-video-modal data-embed={EMBED_URL}>
+    <button class="vid__fechar" type="button" aria-label="Fechar vídeo" data-video-fechar>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z" /></svg>
+    </button>
+    <iframe class="vid__frame" title="Vídeo institucional da Romasol" data-video-frame
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </dialog>
+</section>
+
+<script>
+  for (const secao of document.querySelectorAll<HTMLElement>('[data-video]')) {
+    const modal = secao.querySelector<HTMLDialogElement>('[data-video-modal]')!;
+    const frame = modal.querySelector<HTMLIFrameElement>('[data-video-frame]')!;
+    const fechar = () => modal.close();
+    for (const link of secao.querySelectorAll<HTMLAnchorElement>('[data-video-abrir]')) {
+      link.addEventListener('click', (evento) => {
+        evento.preventDefault();
+        frame.src = modal.dataset.embed!;
+        modal.showModal();
+      });
+    }
+    modal.querySelector('[data-video-fechar]')!.addEventListener('click', fechar);
+    modal.addEventListener('click', (evento) => { if (evento.target === modal) fechar(); });
+    modal.addEventListener('close', () => { frame.src = ''; });
+  }
+</script>
+
+<style>
+  .vid { position: relative; height: var(--h); overflow: hidden; background: var(--cor-ardosia); color: var(--cor-branco); }
+  .vid__foto { position: absolute; left: 0; right: 0; top: var(--fTopo); height: var(--fH); }
+  .vid__foto :global(img) { width: 100%; height: 100%; object-fit: cover; filter: brightness(.45); }
+  .vid__foto::after { content: ''; position: absolute; inset: 0; background: var(--cor-azul-19); }
+
+  .vid__aba { position: absolute; left: calc(50% - var(--abaW) / 2); top: var(--abaY); width: var(--abaW); height: var(--abaH); }
+  .vid__aba svg { width: 100%; height: 100%; display: block; }
+  .vid__aba span { position: absolute; left: 50%; top: calc(-1 * var(--abaY) + var(--chY)); transform: translate(-50%, -50%) rotate(90deg); font: 600 var(--chFs)/1.12 var(--fonte-detalhe); color: var(--cor-azul-marinho); }
+
+  .vid__caixa { position: absolute; left: var(--cx); top: var(--cy); width: var(--cW); height: var(--cH); padding: var(--cPt) var(--cP) 0; border-radius: var(--cR); background: var(--cor-azul-marinho); }
+  .vid__caixa h2 { width: var(--tW); font: 700 var(--tFs)/var(--tLh) var(--fonte-principal); }
+  .vid__assistir { display: inline-flex; align-items: center; gap: var(--aGap); margin-top: var(--aTopo); font: 700 var(--aFs)/var(--aLh) var(--fonte-principal); text-decoration: underline; text-underline-offset: 0.2em; }
+  .vid__assistir svg { width: var(--aIc); height: var(--aIc); }
+
+  .vid__play { position: absolute; left: var(--px); top: var(--py); width: var(--pT); height: var(--pT); border-radius: 50%; opacity: .85; transition: transform .2s ease, opacity .2s ease; }
+  .vid__play:hover { transform: scale(1.06); opacity: 1; }
+  .vid__play svg { width: 100%; height: 100%; display: block; }
+
+  .vid__modal {
+    width: min(94vw, 64rem); max-width: none; margin: auto; padding: 0; border: 0; border-radius: 24px;
+    overflow: hidden; background: var(--cor-azul-marinho); box-shadow: 0 24px 64px #0208543D;
+  }
+  .vid__modal::backdrop { background: var(--cor-azul-marinho-78); backdrop-filter: blur(4px); }
+  .vid__frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  .vid__fechar {
+    position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 50%; background: #FFFFFFF2; color: var(--cor-azul-marinho);
+    transition: background .2s ease;
+  }
+  .vid__fechar:hover { background: var(--cor-branco); }
+  .vid__fechar:focus-visible { outline: 2px solid var(--cor-branco); outline-offset: 2px; }
+  .vid__fechar svg { width: 24px; height: 24px; }
+
+  /* mobile/tablet: caixa e play centralizados na horizontal */
+  @media (max-width: 1023.98px) {
+    .vid__caixa { left: 16px; top: auto; bottom: var(--cB); max-width: calc(100% - 32px); height: auto; padding-bottom: var(--cPt); }
+    .vid__caixa h2 { width: auto; font-size: calc(var(--tFs) * 1.18); line-height: calc(var(--tLh) * 1.18); }
+    .vid__assistir { font-size: calc(var(--aFs) * 1.35); line-height: calc(var(--aLh) * 1.35); }
+    .vid__assistir svg { width: calc(var(--aIc) * 1.35); height: calc(var(--aIc) * 1.35); }
+    .vid__play { --pM: calc(var(--pT) * 1.3); width: var(--pM); height: var(--pM); left: calc(50% - var(--pM) / 2); top: calc(50% - var(--pM) / 2); }
+  }
+  @media (min-width: 1024px) {
+    .vid__caixa { left: calc(var(--margem) + 10px); top: auto; bottom: var(--cB); }
+    .vid__caixa h2 { font-weight: 900; }
+    .vid__play { left: 64.04%; }
+  }
+  .vid__assistir svg { transition: scale var(--dur) var(--ease-mola); }
+  .vid__assistir:hover svg { scale: 1.15; }
+  .vid__assistir { text-decoration-thickness: 1px; transition: text-underline-offset var(--dur) var(--ease-suave), opacity var(--dur-rapida) ease; }
+  .vid__assistir:hover { text-underline-offset: .35em; }
+  /* só transform: o build converte transform + scale numa regra em transform, e a transição precisa casar */
+  .vid__play { transition: transform var(--dur) var(--ease-mola), opacity var(--dur-rapida) ease; }
+  .vid__play:hover { transform: scale(1.1); opacity: 1; }
+  .vid__play::before {
+    content: ''; position: absolute; inset: 9%; border-radius: 50%; border: 2px solid var(--cor-branco);
+    animation: vid-pulso 2.6s var(--ease-suave) infinite; pointer-events: none;
+  }
+  @keyframes vid-pulso { 0% { scale: 1; opacity: .7; } 70%, 100% { scale: 1.45; opacity: 0; } }
+  .vid__modal[open] { animation: vid-abrir .5s var(--ease-suave) both; }
+  .vid__modal[open]::backdrop { animation: mov-surgir .4s ease both; }
+  @keyframes vid-abrir { from { opacity: 0; scale: .94; translate: 0 16px; } to { opacity: 1; scale: 1; translate: none; } }
+  .vid__fechar { transition: background-color var(--dur-rapida) ease, rotate var(--dur) var(--ease-mola); }
+  .vid__fechar:hover { rotate: 90deg; }
+</style>

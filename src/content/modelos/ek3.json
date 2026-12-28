@@ -1,0 +1,13 @@
+{
+  "titulo": "EK3 (Pré-Venda)",
+  "imagem": "/src/assets/modelos/ek3.png",
+  "imagemAlt": "Moto elétrica EK3 vermelha",
+  "etiqueta": "Elétrico",
+  "categoria": "Motos | Linha Horwin",
+  "velocidade": "95km/h",
+  "carga": "284kg",
+  "potencia": "6.200W",
+  "autonomia": "150km",
+  "ordem": 5,
+  "publicado": true
+}

@@ -1,0 +1,12 @@
+{
+  "backgroundImage": "media-background.png",
+  "backgroundAlt": "Equipe da Romasol trabalhando em um projeto",
+  "heading": [
+    { "text": "Muito além da economia: porque a Romasol é a escolha certa!" }
+  ],
+  "buttonLabel": "Assistir vídeo",
+  "buttonAriaLabel": "Assistir ao vídeo da Romasol",
+  "modalTitle": "Vídeo institucional da Romasol",
+  "closeLabel": "Fechar vídeo",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/MKwTYMrvCHg?autoplay=1&rel=0"
+}

@@ -1,0 +1,184 @@
+---
+/**
+ * Gera só as páginas de produto ainda não implementadas (src/data/paginas.json). As prontas têm arquivo próprio
+ * nesta pasta e ficam em PRODUTOS_PRONTOS; as de PRODUTOS_FORA_DO_SITE não são geradas.
+ */
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Imagem from '@/components/ui/Imagem.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GradePosts from '@/components/blog/GradePosts.astro';
+import Compartilhar from '@/components/blog/Compartilhar.astro';
+import Newsletter from '@/components/secoes/blog/Newsletter.astro';
+import Icone from '@/components/ui/Icone.astro';
+import Botao from '@/components/ui/Botao.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import {
+  formatarDataExtenso, formatarHora, getConfiguracoes, getPosts, linkWhatsapp, slugificar, tempoDeLeitura, type Post,
+} from '@/lib/conteudo';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => {
+    // "Leia também": primeiro os da mesma categoria, depois os mais recentes
+    const outros = posts.filter((p) => p.id !== post.id);
+    const relacionados = [
+      ...outros.filter((p) => p.data.categoria === post.data.categoria),
+      ...outros.filter((p) => p.data.categoria !== post.data.categoria),
+    ].slice(0, 3);
+    return { params: { slug: post.id }, props: { post, relacionados } };
+  });
+}
+
+interface Props { post: Post; relacionados: Post[] }
+const { post, relacionados } = Astro.props;
+const { titulo, resumo, data, atualizado, capa, capaAlt, categoria, autor, seoTitulo } = post.data;
+const { Content } = await render(post);
+const { whatsapp } = await getConfiguracoes();
+
+const site = Astro.site!;
+const url = new URL(`/blog/${post.id}/`, site).href;
+const minutos = tempoDeLeitura(post.body ?? '');
+// versão leve da capa para o Google (a original pode ter vários MB)
+const imagemSeo = new URL((await getImage({ src: capa, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src, site).href;
+
+const dadosEstruturados = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#post`,
+    headline: titulo,
+    description: resumo,
+    image: imagemSeo,
+    datePublished: data.toISOString(),
+    dateModified: (atualizado ?? data).toISOString(),
+    author: { '@type': 'Organization', name: autor, url: site.href },
+    publisher: { '@id': `${site.href}#empresa` },
+    mainEntityOfPage: url,
+    articleSection: categoria,
+    inLanguage: 'pt-BR',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: site.href },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog/', site).href },
+      { '@type': 'ListItem', position: 3, name: titulo, item: url },
+    ],
+  },
+];
+
+const v = {
+  hMin: fluido(420, 640), hTopo: fluido(130, 210), hBase: fluido(48, 96),
+  tFs: fluido(30, 50.13), tLh: fluido(34.98, 55.96), meta: fluido(14, 18),
+  corpoTopo: fluido(48, 96), corpoBase: fluido(56, 112),
+  b1x: fluido(344, 1374), b1y: fluido(58, 234), b2x: fluido(-121.25, -487), b2y: fluido(-85.25, -339),
+  b3x: fluido(228.25, 911), b3y: fluido(78.25, 315), bT: fluido(153.25, 613), bB: fluido(42.22, 168.87),
+};
+---
+<BaseLayout
+  titulo={seoTitulo ?? titulo}
+  descricao={resumo}
+  imagem={capa}
+  imagemAlt={capaAlt}
+  tipo="article"
+  publicado={data}
+  atualizado={atualizado}
+  dadosEstruturados={dadosEstruturados}
+>
+  <article style={varsCss(v)}>
+    <header class="topo">
+      <div class="topo__foto" aria-hidden="true">
+        <Imagem src={capa} alt="" widths={[640, 1280, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" />
+      </div>
+      <div class="topo__brilhos" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="topo__texto">
+        <nav aria-label="Você está em">
+          <ol class="topo__trilha">
+            <li><a href="/blog/">Blog</a></li>
+            <li><a href={`/blog/?categoria=${slugificar(categoria)}`}>{categoria}</a></li>
+          </ol>
+        </nav>
+        <h1>{titulo}</h1>
+        <p class="topo__meta">
+          <span><Icone name="clarity--date-solid" size="1.1em" /><time datetime={data.toISOString()}>{formatarDataExtenso(data)}</time></span>
+          <span><Icone name="ant-design--clock-circle-filled" size="1em" />{formatarHora(data)}</span>
+          <span>{minutos} min de leitura</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="corpo">
+      <p class="corpo__resumo">{resumo}</p>
+      <div class="corpo__texto"><Content /></div>
+      {atualizado && <p class="corpo__atualizado">Atualizado em <time datetime={atualizado.toISOString()}>{formatarDataExtenso(atualizado)}</time>.</p>}
+
+      <aside class="cta" aria-label="Fale com a Romasol">
+        <p class="cta__titulo">Quer saber qual solução faz sentido para o seu consumo?</p>
+        <p>A equipe da Romasol analisa suas contas de energia e indica o sistema mais adequado.</p>
+        <Botao href={linkWhatsapp(whatsapp.numero, whatsapp.mensagem)} texto="Falar com a Romasol" variante="branco" peso={700} externo
+          largura={[300, 340]} altura={[56, 64]} fonte={[17, 20]} alturaLinha={[19, 22]}
+          circulo={[24, 28]} seta={[12, 14]} gap={[7, 8]} blur={[60, 80]} />
+      </aside>
+
+      <Compartilhar url={url} titulo={titulo} />
+    </div>
+  </article>
+
+  {relacionados.length > 0 && (
+    <section class="relacionados" aria-labelledby="relacionados-titulo">
+      <h2 id="relacionados-titulo">Leia <strong>também</strong></h2>
+      <GradePosts posts={relacionados} />
+    </section>
+  )}
+  <Newsletter />
+</BaseLayout>
+
+<style>
+  /* ---------- topo ---------- */
+  .topo { position: relative; display: flex; align-items: flex-end; min-height: var(--hMin); padding: var(--hTopo) var(--margem) var(--hBase); overflow: hidden; color: var(--cor-branco); isolation: isolate; }
+  .topo__foto { position: absolute; inset: 0; z-index: -3; }
+  .topo__foto :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .topo__foto::after { content: ''; position: absolute; inset: 0; background: var(--cor-azul-marinho-75); }
+  .topo__brilhos { position: absolute; inset: 0; z-index: -1; opacity: .56; pointer-events: none; }
+  .topo__brilhos span { position: absolute; width: var(--bT); aspect-ratio: 1; border-radius: 50%; background: var(--cor-azul-81); filter: blur(var(--bB)); }
+  .topo__brilhos span:nth-child(1) { left: var(--b1x); top: var(--b1y); }
+  .topo__brilhos span:nth-child(2) { left: var(--b2x); top: var(--b2y); opacity: .7; }
+  .topo__brilhos span:nth-child(3) { left: var(--b3x); top: var(--b3y); }
+
+  .topo__texto { width: 100%; max-width: var(--conteudo); margin-inline: auto; }
+  .topo__trilha { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; font: 700 var(--meta)/1.3 var(--fonte-principal); }
+  .topo__trilha li + li::before { content: '›'; margin-right: 8px; opacity: .7; }
+  .topo__trilha a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #ffffff80; }
+  .topo__trilha a:hover { text-decoration-color: currentColor; }
+  .topo h1 { max-width: 22em; margin-top: 16px; font: 900 var(--tFs)/var(--tLh) var(--fonte-principal); letter-spacing: -0.02em; text-wrap: balance; }
+  .topo__meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; font: 700 var(--meta)/1.3 var(--fonte-principal); }
+  .topo__meta span { display: inline-flex; align-items: center; gap: 8px; }
+
+  /* ---------- texto do post ---------- */
+  .corpo { width: min(800px, 100% - 2 * var(--margem)); margin-inline: auto; padding: var(--corpoTopo) 0 var(--corpoBase); color: var(--cor-azul-marinho); }
+  .corpo__resumo { font: 500 clamp(19px, 1.3vw + 13px, 24px)/1.45 var(--fonte-principal); }
+  .corpo__texto { margin-top: 32px; font: 400 clamp(17px, .4vw + 15px, 19px)/1.7 var(--fonte-principal); color: var(--cor-grafite); }
+  .corpo__texto :global(> * + *) { margin-top: 1.1em; }
+  .corpo__texto :global(h2) { margin-top: 1.8em; font: 900 clamp(24px, 1.2vw + 18px, 32px)/1.2 var(--fonte-principal); color: var(--cor-azul-marinho); }
+  .corpo__texto :global(h3) { margin-top: 1.6em; font: 700 clamp(20px, .8vw + 16px, 24px)/1.3 var(--fonte-principal); color: var(--cor-azul-marinho); }
+  .corpo__texto :global(strong) { font-weight: 700; color: var(--cor-azul-marinho); }
+  .corpo__texto :global(a) { color: var(--cor-azul); text-decoration: underline; text-underline-offset: .15em; }
+  .corpo__texto :global(ul), .corpo__texto :global(ol) { padding-left: 1.3em; }
+  .corpo__texto :global(li + li) { margin-top: .4em; }
+  .corpo__texto :global(li::marker) { color: var(--cor-azul); }
+  .corpo__texto :global(blockquote) { padding: 4px 0 4px 20px; border-left: 4px solid var(--cor-azul); font-style: italic; color: var(--cor-azul-marinho); }
+  .corpo__texto :global(img) { width: 100%; height: auto; border-radius: 20px; }
+  .corpo__texto :global(hr) { border: 0; border-top: 1px solid var(--cor-divisor); margin-block: 2em; }
+  .corpo__atualizado { margin-top: 32px; font: 500 15px/1.4 var(--fonte-principal); color: var(--cor-cinza-texto); }
+
+  .cta { margin-top: 56px; padding: clamp(28px, 3vw, 48px); border-radius: 30px; background: var(--cor-azul-marinho); color: var(--cor-branco); }
+  .cta__titulo { font: 900 clamp(22px, 1.2vw + 16px, 30px)/1.25 var(--fonte-principal); }
+  .cta p + p { margin-top: 10px; font: 400 17px/1.5 var(--fonte-principal); }
+  .cta :global(.botao) { margin-top: 24px; max-width: 100%; }
+
+  /* ---------- leia também ---------- */
+  .relacionados { padding: 0 0 clamp(56px, 3.9vw + 37px, 112px); text-align: center; }
+  .relacionados h2 { margin-bottom: 40px; font: 400 clamp(26.96px, 1vw + 22px, 40px)/1.35 var(--fonte-principal); color: var(--cor-azul-marinho); }
+  .relacionados h2 strong { font-weight: 900; color: var(--cor-azul); }
+</style>

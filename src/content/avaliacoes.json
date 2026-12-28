@@ -1,0 +1,458 @@
+[
+  {
+    "id": "04053d11-5a6f-4355-81c0-29a7ed10a816",
+    "nome": "Carmem Lucia alves da silva",
+    "info": "1 avaliação",
+    "texto": "Pessoal super atencioso,deu suporte no pós vendas, a instalação ficou perfeita, o sistema está funcionando certinho, estou satisfeita com a empresa !podem confiar",
+    "foto": "/src/assets/depoimentos/cliente-01.jpg",
+    "publicado": true
+  },
+  {
+    "id": "a1a90ee2-804b-41dc-b1c7-50776998eafa",
+    "nome": "Leandro",
+    "info": "Local Guide · 41 avaliações",
+    "texto": "Instalei minha usina com a Romasol, e sempre fui muito bem atendido pela equipe tanto de vendas como a de pós-vendas. Por estes dias tive a garantia acionada em um micro inversor e prontamente tive o atendimento dos técnicos e o equipamento substituído. Nunca quebraram nenhuma telha minha. Já indiquei a empresa e continuo indicando. Muito obrigado!!!",
+    "foto": "/src/assets/depoimentos/cliente-02.jpg",
+    "publicado": true
+  },
+  {
+    "id": "82d57031-6e50-4776-a17a-a567892c6da0",
+    "nome": "Thais Oliveira",
+    "info": "7 avaliações",
+    "texto": "Empresa capacitada, pontual com a entrega e projetos, equipe técnica de instalação excelente! Super indico.",
+    "foto": "/src/assets/depoimentos/cliente-03.jpg",
+    "publicado": true
+  },
+  {
+    "id": "1741b19f-509a-4ea8-a04c-81a746a3d824",
+    "nome": "Felipe Honorato",
+    "info": "1 avaliação",
+    "texto": "Até o momento a experiência está sendo positiva. Atendimento excelente, o pós venda muito bom sempre respondem rápido e dispostos em ajudar. Recomento",
+    "foto": "/src/assets/depoimentos/cliente-04.jpg",
+    "publicado": true
+  },
+  {
+    "id": "f18fe455-bf8c-4123-882e-fbc8f1d0621d",
+    "nome": "Ricardo Pacheco Sandim",
+    "info": "Local Guide · 7 avaliações · 7 fotos",
+    "texto": "Fiquei muito satisfeito com o atendimento, pessoal prestativo, conhece a fundo sobre energia solar, atendendo com rapidez e qualidade. Recomendo, principalmente quanto a economia que tive na conta de luz, que estou pagando apenas a taxa de uso da rede, diferente de antes com os valores exorbitantes e que ainda variavam sempre para mais com a aplicação de tarifas vermelhas entre outras.",
+    "foto": "/src/assets/depoimentos/cliente-05.jpg",
+    "publicado": true
+  },
+  {
+    "id": "2eeb4ec9-4816-4297-9f00-b358db3551f6",
+    "nome": "Nicolly Ferreira",
+    "info": "1 avaliação",
+    "texto": "A melhor empresa de energia solar, da região, que pude conhecer! Trabalho honesto e comprometido, sempre visando o conforto e segurança para o cliente. Instalação rápida e mão de obra, de primeira! Recomendo a todos que buscam uma satisfação imediata!",
+    "foto": "/src/assets/depoimentos/cliente-06.jpg",
+    "publicado": true
+  },
+  {
+    "id": "c2ea69d6-4aa2-4108-b9e5-d366128e9315",
+    "nome": "Ivône Daniela Batista de Carvalho",
+    "info": "1 avaliação",
+    "texto": "Tive uma ótima experiência na empresa, atendentes atenciosos e serviço de qualidade.",
+    "foto": "/src/assets/depoimentos/cliente-07.jpg",
+    "publicado": true
+  },
+  {
+    "id": "a2fffbea-0f24-49cf-9241-c7bde1f9dde2",
+    "nome": "vania marcia",
+    "info": "1 avaliação",
+    "texto": "Foi perfeita, desde o atendimento inicial até a geração de energia.",
+    "foto": "/src/assets/depoimentos/cliente-08.jpg",
+    "publicado": true
+  },
+  {
+    "id": "70b6b955-b478-4857-85cd-ddd488baa492",
+    "nome": "Olinda Junia",
+    "info": "1 avaliação",
+    "texto": "Excelente atendimento! Estou muito satisfeita. Pedro Neto meu vendedor.",
+    "foto": "/src/assets/depoimentos/cliente-09.jpg",
+    "publicado": true
+  },
+  {
+    "id": "8d7530b5-4537-41aa-863e-5b0a4a64ae1a",
+    "nome": "Thiago Poli",
+    "info": "3 avaliações · 1 foto",
+    "texto": "Muito satisfeito, com o projeto e execução do mesmo, atendimento muito bom e prestativo.",
+    "foto": "/src/assets/depoimentos/cliente-10.jpg",
+    "publicado": true
+  },
+  {
+    "id": "83e43f06-4c98-4614-94c0-e7dc795aa2ad",
+    "nome": "Daniel Lins",
+    "info": "Local Guide · 19 avaliações · 2 fotos",
+    "texto": "A instalação das minhas placas foi um desafio pois no telhado não tinha muito espaço por conta do aquecedor da piscina, no entanto o pessoal da Romasol conseguiu entregar um trabalho de excelência. Indico!",
+    "foto": "/src/assets/depoimentos/cliente-11.jpg",
+    "publicado": true
+  },
+  {
+    "id": "576e89cd-20b6-4b49-bfc9-6cb03d741121",
+    "nome": "Leandro",
+    "info": "Local Guide · 313 avaliações · 232 fotos",
+    "texto": "Bom atendimento e preços competitivos.",
+    "foto": "/src/assets/depoimentos/cliente-12.jpg",
+    "publicado": true
+  },
+  {
+    "id": "e3363189-e72c-4026-8947-736ce90b2bf7",
+    "nome": "elton paulino",
+    "info": "3 avaliações",
+    "texto": "Empresa séria atendimento rápido entregue de materiais no prazo execução do serviço rápido tudo dentro do prazo estabelecido ,pos venda te atende rápido me auxilia muito bem nas minhas dúvidas já são 7 meses que estalaram minhas placas solar até o momento satisfação total com meu equipamento.",
+    "foto": "/src/assets/depoimentos/cliente-13.jpg",
+    "publicado": true
+  },
+  {
+    "id": "b6cc0aa5-d816-41e4-a028-62f97cbb0582",
+    "nome": "CLEDSON Santos",
+    "info": "5 avaliações",
+    "texto": "Atendimento top indico totalmente quanto a equipe de venda eo pessoal da instalação muito satisfeito...",
+    "foto": "/src/assets/depoimentos/cliente-14.jpg",
+    "publicado": true
+  },
+  {
+    "id": "01f5c799-f728-4a59-abbd-e91e56c39c70",
+    "nome": "Leticia Martins Pereira Fernandes",
+    "info": "Local Guide · 8 avaliações · 5 fotos",
+    "texto": "Excelente atendimento do Felipe, é toda empresa",
+    "foto": "/src/assets/depoimentos/cliente-15.jpg",
+    "publicado": true
+  },
+  {
+    "id": "9121d49f-fdd4-4a95-a429-8eeed68c5618",
+    "nome": "SÔ ISAAC BARBEARIA",
+    "info": "Local Guide · 10 avaliações",
+    "texto": "Uma das melhores empresas de energia solar da região equipe especial com preços que excelente e condições de pagamento que cabem no bolso e um pós venda com Aline que te auxilia com retorno imediato um muito obrigado a toda equipe Romasol.",
+    "foto": "/src/assets/depoimentos/cliente-16.jpg",
+    "publicado": true
+  },
+  {
+    "id": "5989e9fc-7da7-424a-ab68-c99db179f461",
+    "nome": "Rodrigo Caldeira dos Santos",
+    "info": "1 avaliação",
+    "texto": "Melhor empresa de energia solar!!!",
+    "foto": "/src/assets/depoimentos/cliente-17.jpg",
+    "publicado": true
+  },
+  {
+    "id": "4a93b52b-cb44-4c86-9494-c295a85d9929",
+    "nome": "ANDERSON DE OLIVEIRA Oliveira",
+    "info": "6 avaliações",
+    "texto": "Empresa de excelência! Ótimo atendimento e rapidez no serviço prestado. Quer colocar energia solar fale com a Aline Valverde lá no atendimento Romasol.",
+    "foto": "/src/assets/depoimentos/cliente-18.jpg",
+    "publicado": true
+  },
+  {
+    "id": "3428371c-1653-422e-8d4e-fbfef098ebc6",
+    "nome": "Andressa Augusta Santos",
+    "info": "2 avaliações",
+    "texto": "Recomendo muito a Romasol, entrega e instalação super rápida! Atendentes muito atenciosos! Sucesso! 💯",
+    "foto": "/src/assets/depoimentos/cliente-19.jpg",
+    "publicado": true
+  },
+  {
+    "id": "6a9ca512-36db-465c-a00d-46ac0e74361d",
+    "nome": "Lucas Eduardo Abreu Malaquias",
+    "info": "6 avaliações",
+    "texto": "Ótimo, atendimento empresa idônea",
+    "foto": "/src/assets/depoimentos/cliente-20.jpg",
+    "publicado": true
+  },
+  {
+    "id": "62667a08-04d6-4293-8b7e-72bda135eec1",
+    "nome": "Gustavo Andrade",
+    "info": "Local Guide · 40 avaliações · 4 fotos",
+    "texto": "A Romasol é uma solução inovadora e sustentável que transforma a energia do sol em energia elétrica limpa e renovável. É uma escolha inteligente para quem busca reduzir sua conte de energia e contribuir para um futuro mais verde,eu recomendo...",
+    "foto": "/src/assets/depoimentos/cliente-21.jpg",
+    "publicado": true
+  },
+  {
+    "id": "a918febb-fbab-4778-ba6c-9ae8a9fe2590",
+    "nome": "Luciana Nobrega",
+    "info": "1 avaliação",
+    "texto": "Empresa top de energia solar, bons funcionários e rápida montagem.",
+    "foto": "/src/assets/depoimentos/cliente-22.jpg",
+    "publicado": true
+  },
+  {
+    "id": "0f1c1c49-7317-4eb9-9ea8-ebe75e99ec06",
+    "nome": "Maria Imaculada",
+    "info": "Local Guide · 11 avaliações",
+    "texto": "O atendimento é excelente. A venda ocorre de forma transparente e é muito importante para a tomada de decisão. O acompanhamento de todo o processo é feito por uma equipe muito profissional e o pós venda é o diferencial. Empresa de confiança!",
+    "foto": "/src/assets/depoimentos/cliente-23.jpg",
+    "publicado": true
+  },
+  {
+    "id": "bd67da1b-ce36-41f8-9af2-9cf570aaef05",
+    "nome": "SÉRGIO SILVEIRA FRANCE",
+    "info": "7 avaliações",
+    "texto": "ACABEI DE FECHAR A COMPRA DE ENERGIA FOTOVOLTAICA PRA MINHA CASA (Cond Barcelona) …. PELOS COMENTÁRIOS QUE LI , A EMPRESA SE MOSTRA SÉRIA E COMPETENTE ….. ATÉ AGORA ESTOU SUPER BEM ATENDIDO … E AGUARDO COM ANSIEDADE A INSTALAÇÃO DE MEUS EQUIPAMENTOS …..\n\nMeses depois , volto aqui p deixar meu depoimento positivo sobre a empresa …..\n\nMe atende super bem !!!!",
+    "foto": "/src/assets/depoimentos/cliente-24.jpg",
+    "publicado": true
+  },
+  {
+    "id": "7d94339e-4584-48a8-8cfb-91781fa99e3c",
+    "nome": "Williker MR",
+    "info": "3 avaliações",
+    "texto": "Excelente empresa, super indico. Qualidade, desempenho, atendimento e profissionalismo impecável. Essa empresa sabe fazer a diferença. Parabéns a todos envolvidos.",
+    "foto": "/src/assets/depoimentos/cliente-25.jpg",
+    "publicado": true
+  },
+  {
+    "id": "154b3032-33d6-43ca-b20a-7d6da3f9f826",
+    "nome": "Monykeflen Rodrigues",
+    "info": "Local Guide · 28 avaliações",
+    "texto": "Empresa maravilhosa, que se empenha em entregar um serviço de marca e qualidade, do pré ao pós venda, trazendo soluções e alegrias no coração de cada cliente 😍",
+    "foto": "/src/assets/depoimentos/cliente-26.jpg",
+    "publicado": true
+  },
+  {
+    "id": "1c44f83d-0c45-40d6-b19b-70a73e7d0318",
+    "nome": "Diemes Machado",
+    "info": "3 avaliações",
+    "texto": "Gostei bastante do atendimento, o pessoal é muito profissional e trabalham com equipamentos de qualidade, a instalação ficou impecável!!!",
+    "foto": "/src/assets/depoimentos/cliente-27.jpg",
+    "publicado": true
+  },
+  {
+    "id": "a9a65915-2411-4326-b57f-742922a48cff",
+    "nome": "victor vieira",
+    "info": "2 avaliações",
+    "texto": "Cumprem o que vendem.Minha sogra havia contratado outra empresa na qual nunca atendeu a geração que foi prometida.Procurei a Emersol pela credibilidade e não me arrependi.E ate hj tudo que preciso eles são super solicitos mesmo depois da venda.Super indico!",
+    "foto": "/src/assets/depoimentos/cliente-28.jpg",
+    "publicado": true
+  },
+  {
+    "id": "3dfd49df-3929-4e3b-a069-c7c02717b69b",
+    "nome": "Giovana Santana",
+    "info": "5 avaliações",
+    "texto": "Empresa 100% comprometida com a satisfação do cliente. Excelente!",
+    "foto": "/src/assets/depoimentos/cliente-29.jpg",
+    "publicado": true
+  },
+  {
+    "id": "97394420-1feb-447d-bd11-4c2be075ebd5",
+    "nome": "Leonardo Riccioppo",
+    "info": "10 avaliações",
+    "texto": "Atendimento excelente e serviço bem prestado. Produtos de alta qualidade e prestação de pós venda",
+    "foto": "/src/assets/depoimentos/cliente-30.jpg",
+    "publicado": true
+  },
+  {
+    "id": "754e65d7-39f3-48f9-b845-51d259c13f3f",
+    "nome": "Daniel Moraes",
+    "info": "1 avaliação",
+    "texto": "Melhor empresa de Uberlândia",
+    "foto": "/src/assets/depoimentos/cliente-31.jpg",
+    "publicado": true
+  },
+  {
+    "id": "353c69ca-1788-4265-805b-a886dc77bced",
+    "nome": "iulliana campos",
+    "info": "4 avaliações",
+    "texto": "Ótimos profissionais!!! Empresa de qualidade e respeito ao consumidor. Preços justo e acessível, recomendo.",
+    "foto": "/src/assets/depoimentos/cliente-32.jpg",
+    "publicado": true
+  },
+  {
+    "id": "16f7da38-9360-42bf-8ab3-eec37a10fd5d",
+    "nome": "Gabriel Prado",
+    "info": "Local Guide · 34 avaliações",
+    "texto": "Excelente empresa de Energia Solar, pessoal muito atencioso e profissional, realizaram o trabalho com muita qualidade.",
+    "foto": "/src/assets/depoimentos/cliente-33.jpg",
+    "publicado": true
+  },
+  {
+    "id": "deae1048-f4ce-4b7b-9e47-7050ca6723a2",
+    "nome": "Guilherme T.",
+    "info": "7 avaliações · 1 foto",
+    "texto": "Os funcionários foram bem transparentes e atenciosos durante todo o processo. Gostei bastante do tratamento.",
+    "foto": "/src/assets/depoimentos/cliente-34.jpg",
+    "publicado": true
+  },
+  {
+    "id": "3c0373b3-600e-47b6-af44-119f707dc1fc",
+    "nome": "Atiele Araújo",
+    "info": "5 avaliações",
+    "texto": "Emersol é uma ótima empresa de energia solar, super indico, tem uma ótima prestação de serviço e ótimo atendimento.",
+    "foto": "/src/assets/depoimentos/cliente-35.jpg",
+    "publicado": true
+  },
+  {
+    "id": "854aeb79-adb3-43af-8f7d-01d5e6ac8081",
+    "nome": "Misael Neto",
+    "info": "5 avaliações",
+    "texto": "Excelência em atendimento, profissionais qualificados e agilidade em prestação do serviço.\nRecomendo",
+    "foto": "/src/assets/depoimentos/cliente-36.jpg",
+    "publicado": true
+  },
+  {
+    "id": "cb7444c6-53f7-4520-a091-63a65ab66098",
+    "nome": "Lucas Lopes",
+    "info": "2 avaliações",
+    "texto": "Excelente nada a mais opinar",
+    "foto": "/src/assets/depoimentos/cliente-37.jpg",
+    "publicado": true
+  },
+  {
+    "id": "3bc82b04-be23-463e-924c-2bc90ea0858d",
+    "nome": "Vanusa Rodrigues",
+    "info": "3 avaliações",
+    "texto": "Muito ótimo eselente pessoas",
+    "foto": "/src/assets/depoimentos/cliente-38.jpg",
+    "publicado": true
+  },
+  {
+    "id": "5cf3c7ca-8e51-4722-9dae-38ba982e0c48",
+    "nome": "Daniela Müller",
+    "info": "2 avaliações",
+    "texto": "Bom atendimento, instalação impecável. Indico a empresa.",
+    "foto": "/src/assets/depoimentos/cliente-39.jpg",
+    "publicado": true
+  },
+  {
+    "id": "c7417b38-855a-486a-a7e2-510966d16b65",
+    "nome": "Sara Borges",
+    "info": "Local Guide · 18 avaliações · 11 fotos",
+    "texto": "Ótimo atendimento, preço e suporte.\nSuper recomendo!",
+    "foto": "/src/assets/depoimentos/cliente-40.jpg",
+    "publicado": true
+  },
+  {
+    "id": "417fddca-ed7c-488d-9653-4e90fa72976e",
+    "nome": "Celio Pereira Silva",
+    "info": "2 avaliações",
+    "texto": "Excelente atendimento e qualidade nas instalações com preço bom.",
+    "foto": "/src/assets/depoimentos/cliente-41.jpg",
+    "publicado": true
+  },
+  {
+    "id": "edbcb149-6715-41f4-8c34-d65e7793993d",
+    "nome": "Silvia Souza",
+    "info": "Local Guide · 25 avaliações · 14 fotos",
+    "texto": "Super indico, excelentes profissionais e serviço de primeira",
+    "foto": "/src/assets/depoimentos/cliente-42.jpg",
+    "publicado": true
+  },
+  {
+    "id": "40f4c7ce-2a8a-430b-b95a-74334e57b471",
+    "nome": "eduardo menezes",
+    "info": "1 avaliação",
+    "texto": "Empresa top. Profissionalismo e eficiência!!",
+    "foto": "/src/assets/depoimentos/cliente-43.jpg",
+    "publicado": true
+  },
+  {
+    "id": "8d297542-65d4-4aca-8d6a-6777bfaa0836",
+    "nome": "Celia Maria",
+    "info": "1 avaliação",
+    "texto": "Ótima empresa, excelente atendimento",
+    "foto": "/src/assets/depoimentos/cliente-44.jpg",
+    "publicado": true
+  },
+  {
+    "id": "7ca67566-fde4-4f93-bdba-f3c0b1fcd5c6",
+    "nome": "PATRÍCIA NAVES GARCIA",
+    "info": "5 avaliações",
+    "texto": "Atendimento excelente.",
+    "foto": "/src/assets/depoimentos/cliente-45.jpg",
+    "publicado": true
+  },
+  {
+    "id": "314c4717-73c7-47f2-8f73-cc422471d531",
+    "nome": "vivian dornelas de souza",
+    "info": "1 avaliação · 1 foto",
+    "texto": "Muito bom atendimento,bom preço,boa proposta de pagamento.",
+    "foto": "/src/assets/depoimentos/cliente-46.jpg",
+    "publicado": true
+  },
+  {
+    "id": "d3acc1e6-634e-414c-a85a-c1db8bcad47a",
+    "nome": "Valdirene Abadia",
+    "info": "3 avaliações",
+    "texto": "Excelente, pessoal super educado e profissional. Vale a pena conferir",
+    "foto": "/src/assets/depoimentos/cliente-47.jpg",
+    "publicado": true
+  },
+  {
+    "id": "0868acbb-29a0-48f4-98a5-2258d599557b",
+    "nome": "Ingrid Gonçalves pereira",
+    "info": "2 avaliações",
+    "texto": "Atendimento de primeira, rapidez e qualidade.",
+    "foto": "/src/assets/depoimentos/cliente-48.jpg",
+    "publicado": true
+  },
+  {
+    "id": "6d430319-43d1-4d4d-be00-a53cefb1ac19",
+    "nome": "rosilda maria Silva",
+    "info": "1 avaliação",
+    "texto": "Empresa maravilhosa que entrega tudo o que fala, gostei do atendimento e dos produtos!!",
+    "foto": "/src/assets/depoimentos/cliente-49.jpg",
+    "publicado": true
+  },
+  {
+    "id": "3784f14d-f497-4f54-b616-7e50e0d62f61",
+    "nome": "Jonatas Felipe",
+    "info": "1 avaliação",
+    "texto": "Experiência muito boa",
+    "foto": "/src/assets/depoimentos/cliente-50.jpg",
+    "publicado": true
+  },
+  {
+    "id": "fd0b4f0f-298d-4adf-892b-d7949d570239",
+    "nome": "Elisangela Cortes",
+    "info": "1 avaliação",
+    "texto": "Excelência e qualidade",
+    "foto": "/src/assets/depoimentos/cliente-51.jpg",
+    "publicado": true
+  },
+  {
+    "id": "66744cd2-068d-4de0-9831-932be88b9fe2",
+    "nome": "Janaina Brasil Rodovalho",
+    "info": "7 avaliações",
+    "texto": "Empresa incrível! São impecáveis em suas entregas e possuem uma equipe ótima!",
+    "foto": "/src/assets/depoimentos/cliente-52.jpg",
+    "publicado": true
+  },
+  {
+    "id": "80b4895d-470d-4356-892c-b6d0ff4e139d",
+    "nome": "Thyxa Gamer",
+    "info": "6 avaliações",
+    "texto": "Ótimos profissionais, destaque para o time de engenharia e pós vendas! Show!",
+    "foto": "/src/assets/depoimentos/cliente-53.jpg",
+    "publicado": true
+  },
+  {
+    "id": "ad1f0a50-972b-45ef-923c-a321be290c93",
+    "nome": "David Luan Carvalho",
+    "info": "1 avaliação · 9 fotos",
+    "texto": "Excelência em qualidade de serviços.",
+    "foto": "/src/assets/depoimentos/cliente-54.jpg",
+    "publicado": true
+  },
+  {
+    "id": "b42f813e-156d-4ad4-a213-4039dae4ea53",
+    "nome": "Vitor Martins",
+    "info": "3 avaliações",
+    "texto": "Melhor empresa de energia solar do triângulo mineiro e região",
+    "foto": "/src/assets/depoimentos/cliente-55.jpg",
+    "publicado": true
+  },
+  {
+    "id": "9367f320-f44d-4aad-b5ed-4f5465731a87",
+    "nome": "Paulo César da Silva César",
+    "info": "3 avaliações",
+    "texto": "Atendimento rápido e honesto",
+    "foto": "/src/assets/depoimentos/cliente-56.jpg",
+    "publicado": true
+  },
+  {
+    "id": "91824c9f-ac0e-4980-b02d-36fcfde57e64",
+    "nome": "Bianca Menezes",
+    "info": "7 avaliações",
+    "texto": "Empresa excelente! Desde a venda 3 o pós venda, sempre com muita qualidade no atendimento e suporte ao cliente!",
+    "foto": "/src/assets/depoimentos/cliente-57.jpg",
+    "publicado": true
+  }
+]

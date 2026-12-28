@@ -1,0 +1,10 @@
+{
+  "ordem": 2,
+  "nome": "Supermercado Tigrão",
+  "tipo": "Rural",
+  "potencia": "27,82 kWp",
+  "imagem": "/src/assets/projetos/supermercado-tigrao.jpg",
+  "imagemAlt": "Sistema solar instalado no Supermercado Tigrão",
+  "ajusteMobile": "cover",
+  "publicado": true
+}

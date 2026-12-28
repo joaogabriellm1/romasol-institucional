@@ -1,0 +1,142 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import Botao from '@/components/ui/Botao.astro';
+import Pendente from '@/components/ui/Pendente.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { tamanhoColuna } from '@/lib/imagens';
+import { getConfiguracoes, linkWhatsapp } from '@/lib/conteudo';
+import type { SecaoFigma } from '@/lib/figma';
+import fotoResidencial from '@/assets/imagens/energia-solar-residencial-apresentacao.jpg';
+import fotoBess from '@/assets/imagens/solucoes-e-produtos-servicos-5.jpg';
+import fotoCarregadores from '@/assets/imagens/carregadores-apresentacao-recorte.jpg';
+import fotoMonitoramento from '@/assets/imagens/monitoramento-apresentacao-recorte.jpg';
+
+export type VarianteApresentacao = 'energia-solar-residencial' | 'bess-armazenamento-de-energia' | 'carregadores-para-veiculos-eletricos' | 'monitoramento-de-energia';
+interface Props { variante?: VarianteApresentacao; secao?: SecaoFigma }
+const { variante, secao } = Astro.props;
+
+type Par = [number, number];
+interface Variante {
+  /** [parte normal, parte em destaque] */
+  titulo: [string, string];
+  texto: string[];
+  foto: ImageMetadata;
+  fotoAlt: string;
+  mensagem: string;
+  botao: { texto: string; largura: Par; altura: Par; fonte: Par; alturaLinha: Par; circulo: Par; seta: Par; gap: Par; borda: Par; blur: Par };
+  /** cor do bloco atrás da foto */
+  bloco: string;
+  v?: Record<string, string>;
+}
+const variantes: Record<VarianteApresentacao, Variante> = {
+  'energia-solar-residencial': {
+    titulo: ['Energia ', 'Solar'],
+    texto: ['Projetos personalizados de energia solar desenvolvidos de acordo com o consumo, a estrutura e as necessidades de residências, empresas e propriedades rurais.'],
+    foto: fotoResidencial,
+    fotoAlt: 'Casa com painéis solares instalados no telhado',
+    mensagem: 'Olá! Vim pelo site e quero falar com um especialista sobre energia solar.',
+    botao: { texto: 'Falar com um especialista', largura: [263.13, 421], altura: [48.75, 78], fonte: [14.26, 22.82], alturaLinha: [15.92, 25.47], circulo: [19.83, 31.72], seta: [9.11, 14.58], gap: [5.36, 8.58], borda: [0.7, 1.1], blur: [62.4, 99.84] },
+    bloco: 'var(--cor-azul-marinho)',
+  },
+  'bess-armazenamento-de-energia': {
+    titulo: ['BESS - ', 'Armazenamento de Energia'],
+    texto: [
+      'Armazene energia para utilizar quando sua operação precisar.',
+      'Sistemas de baterias desenvolvidos para ampliar o controle e a disponibilidade de energia.',
+    ],
+    foto: fotoBess,
+    fotoAlt: 'Sistema de armazenamento de energia em baterias',
+    mensagem: 'Olá! Vim pelo site e quero conhecer o BESS (armazenamento de energia em baterias).',
+    botao: { texto: 'Conhecer o BESS', largura: [291, 421], altura: [53.91, 78], fonte: [15.77, 22.82], alturaLinha: [17.61, 25.47], circulo: [21.93, 31.72], seta: [10.08, 14.58], gap: [5.93, 8.58], borda: [0.8, 1.1], blur: [69.01, 99.84] },
+    bloco: 'var(--cor-azul)',
+    v: {
+      base: fluido(45.09, 59), tTopo: fluido(30.45, 30), tW: fluido(294, 665), tLh: fluido(28, 45.12),
+      pTopo: fluido(10.25, 50.88), pW: fluido(361.25, 607), pFs: fluido(18.27, 26), pLh: fluido(23.72, 33.75), bTopo: fluido(30.75, 62.25),
+    },
+  },
+  'carregadores-para-veiculos-eletricos': {
+    titulo: ['Carregadores para ', 'Veículos Elétricos'],
+    texto: [
+      'Tenha um ponto de carregamento preparado para o seu veículo elétrico.',
+      'Soluções para residências, empresas, condomínios e estabelecimentos comerciais.',
+    ],
+    foto: fotoCarregadores,
+    fotoAlt: 'Carro elétrico conectado a um carregador',
+    mensagem: 'Olá! Vim pelo site e quero conhecer os carregadores para veículos elétricos.',
+    botao: { texto: 'Conhecer os carregadores', largura: [263.13, 421], altura: [48.75, 78], fonte: [14.26, 22.82], alturaLinha: [15.92, 25.47], circulo: [19.83, 31.72], seta: [9.11, 14.58], gap: [5.36, 8.58], borda: [0.7, 1.1], blur: [62.4, 99.84] },
+    bloco: 'var(--cor-azul)',
+    v: {
+      base: fluido(47.95, 59), tTopo: fluido(30.45, 30), tW: fluido(294, 678), tLh: fluido(30, 45.12),
+      pTopo: fluido(23, 50.88), pW: fluido(361.25, 607), pFs: fluido(18.27, 26), pLh: fluido(23.72, 33.75), bTopo: fluido(40, 62.25),
+      fotoR: fluido(8, 32),
+    },
+  },
+  'monitoramento-de-energia': {
+    titulo: ['Monitoramento ', 'de Energia'],
+    texto: [
+      'Acompanhe de perto a geração e o desempenho da sua instalação fotovoltaica.',
+      'Tecnologia para visualizar informações importantes sobre a produção de energia e o funcionamento dos equipamentos.',
+    ],
+    foto: fotoMonitoramento,
+    fotoAlt: 'Painel de monitoramento com dados de geração de energia solar',
+    mensagem: 'Olá! Vim pelo site e quero conhecer o monitoramento de energia.',
+    botao: { texto: 'Conhecer o monitoramento', largura: [263.13, 421], altura: [48.75, 78], fonte: [14.26, 22.82], alturaLinha: [15.92, 25.47], circulo: [19.83, 31.72], seta: [9.11, 14.58], gap: [5.36, 8.58], borda: [0.7, 1.1], blur: [62.4, 99.84] },
+    bloco: 'var(--cor-azul-marinho)',
+    v: {
+      base: fluido(73.25, 59), tTopo: fluido(47.65, 30), tW: fluido(303, 484), tLh: fluido(28.2, 45.12),
+      pTopo: fluido(23.65, 50.88), pW: fluido(361.25, 607), pFs: fluido(18.27, 26), pLh: fluido(23.72, 33.75), bTopo: fluido(31.93, 28.5),
+      fotoR: fluido(8, 32),
+    },
+  },
+};
+const cfg = variante && variantes[variante];
+const { whatsapp } = await getConfiguracoes();
+
+const padrao = {
+  tW: fluido(361.25, 665),
+  topo: fluido(35, 93), base: fluido(30.25, 59), fR: fluido(20, 32),
+  tTopo: fluido(35.75, 30), tFs: fluido(25, 40), tLh: fluido(28.2, 45.12),
+  pTopo: fluido(33.05, 52.88), pW: fluido(361.25, 578), pFs: fluido(18.27, 29.24), pLh: fluido(23.72, 37.95),
+  bTopo: fluido(32.87, 77.2),
+};
+const v = cfg && { ...padrao, ...cfg.v, bloco: cfg.bloco };
+---
+{!cfg ? secao && <Pendente secao={secao} /> : (
+<section class="apr" style={v && varsCss(v)} aria-labelledby="apr-titulo">
+  <div class="apr__conteudo">
+    <div class="apr__foto">
+      <span class="apr__bloco" aria-hidden="true"></span>
+      <Imagem src={cfg.foto} alt={cfg.fotoAlt} widths={[384, 768, 1536]} sizes={`(min-width: 1024px) ${tamanhoColuna(545.08 * .9432)}, ${340.68 / 480 * 94.32}vw`} proporcao={514.13 / 467.37} />
+    </div>
+    <div class="apr__texto">
+      <h2 id="apr-titulo">{cfg.titulo[0]}<strong>{cfg.titulo[1]}</strong></h2>
+      <div class="apr__p">{cfg.texto.map((t) => <p>{t}</p>)}</div>
+      <Botao class="apr__botao" href={linkWhatsapp(whatsapp.numero, cfg.mensagem)} externo variante="azul" contorno peso={700} {...cfg.botao} />
+    </div>
+  </div>
+</section>
+)}
+
+<style>
+  .apr { padding: var(--topo) 0 var(--base); background: var(--cor-branco); color: var(--cor-azul-marinho); }
+  .apr__conteudo { display: flex; flex-direction: column; align-items: center; width: calc(361.25 / 480 * 100%); margin-inline: auto; }
+
+  .apr__foto { position: relative; width: calc(340.68 / 361.25 * 100%); aspect-ratio: 545.08 / 498; margin-left: 3.32%; }
+  .apr__bloco { position: absolute; left: 65.52%; top: 68.19%; width: 34.48%; height: 31.81%; border-radius: var(--fR); background: var(--bloco); }
+  .apr__foto :global(img) { position: relative; display: block; width: 94.32%; height: auto; aspect-ratio: 514.13 / 467.37; border-radius: var(--fotoR, var(--fR)); object-fit: cover; }
+
+  .apr__texto { margin-top: var(--tTopo); text-align: center; }
+  .apr__texto h2 { max-width: var(--tW); margin-inline: auto; font: 400 var(--tFs)/var(--tLh) var(--fonte-principal); }
+  .apr__texto h2 strong { font-weight: 900; color: var(--cor-azul); }
+  .apr__p { width: var(--pW); max-width: 100%; margin: var(--pTopo) auto 0; font: 400 var(--pFs)/var(--pLh) var(--fonte-principal); }
+  .apr__p p + p { margin-top: var(--pLh); } /* linha em branco entre os parágrafos */
+  .apr :global(.apr__botao) { margin-top: var(--bTopo); }
+
+  @media (min-width: 1024px) {
+    .apr__conteudo { flex-direction: row-reverse; justify-content: space-between; align-items: flex-start; width: auto; max-width: calc(var(--conteudo) + 2 * var(--margem)); padding-inline: var(--margem); }
+    .apr__foto { flex: none; width: calc(545.08 / 1440 * 100%); margin: 0 calc(79.92 / 1440 * 100%) 0 0; }
+    .apr__texto { flex: 1; max-width: calc(678 / 1440 * 100%); margin-top: var(--tTopo); text-align: left; } /* largura do título mais longo (Carregadores); o texto tem a sua (pW) */
+    .apr__texto h2, .apr__p { margin-left: 0; }
+  }
+</style>

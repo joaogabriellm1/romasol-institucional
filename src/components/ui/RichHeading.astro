@@ -1,0 +1,27 @@
+---
+interface Segment {
+  text: string;
+  accent?: boolean;
+}
+
+interface Props {
+  level?: "h1" | "h2" | "h3";
+  segments: readonly Segment[];
+  class?: string;
+}
+
+const { level = "h2", segments, class: className } = Astro.props;
+
+const HeadingTag = level;
+---
+
+<HeadingTag data-reveal-title class={className}>
+  {
+    segments.map((segment) => (
+      <span
+        class={segment.accent ? "text-primary decoration-red-500" : undefined}
+        set:html={segment.text}
+      />
+    ))
+  }
+</HeadingTag>

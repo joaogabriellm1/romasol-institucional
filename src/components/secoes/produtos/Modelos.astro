@@ -1,0 +1,203 @@
+---
+/**
+ * Abas por categoria e grade de veículos elétricos (página Bicicletas Elétricas), com os modelos do painel (src/content/modelos).
+ * A posição de cada cartão na alvenaria do desktop é calculada no build para cada aba; o script só troca a aba ativa.
+ */
+import Imagem from '@/components/ui/Imagem.astro';
+import Vetor from '@/components/ui/Vetor.astro';
+import Pendente from '@/components/ui/Pendente.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { tamanhoColuna } from '@/lib/imagens';
+import { getCategoriasModelos, getModelos, slugificar } from '@/lib/conteudo';
+import type { SecaoFigma } from '@/lib/figma';
+
+interface Props {
+  /** página que usa a seção (por enquanto só Bicicletas Elétricas) */
+  variante?: 'bicicletas-eletricas';
+  /** páginas ainda não implementadas */
+  secao?: SecaoFigma;
+  /** passado pela rota dinâmica das páginas pendentes */
+  produto?: { slug: string; nome: string };
+}
+const { variante, secao } = Astro.props;
+
+const [categorias, modelos] = variante ? await Promise.all([getCategoriasModelos(), getModelos()]) : [[], []];
+const ABAS = [
+  ...categorias.map((c) => ({ id: slugificar(c.data.rotulo), rotulo: c.data.rotulo })),
+  { id: 'todos', rotulo: 'Todos' },
+];
+const ABA_INICIAL = ABAS[0]?.id ?? 'todos';
+
+const LARGURA = 461.2;
+const ALTURA_FIXA = 326.86 + 25.44;
+const altura = (m: (typeof modelos)[number]) => (LARGURA * m.data.imagem.height) / m.data.imagem.width + ALTURA_FIXA;
+const posicoes = modelos.map(() => ({} as Record<string, string>));
+const vazias: string[] = [];
+for (const aba of ABAS) {
+  const fim = [0, 0, 0];
+  let total = 0;
+  modelos.forEach((m, i) => {
+    if (aba.id !== 'todos' && slugificar(m.data.categoria) !== aba.id) return;
+    const col = fim.indexOf(Math.min(...fim));
+    const inicio = Math.round(fim[col]);
+    fim[col] += altura(m);
+    Object.assign(posicoes[i], { [`c-${aba.id}`]: String(col + 1), [`r-${aba.id}`]: `${inicio + 1} / ${Math.round(fim[col]) + 1}` });
+    total++;
+  });
+  if (!total) vazias.push(aba.id);
+}
+modelos.forEach((_, i) => {
+  if (posicoes[i][`c-${ABA_INICIAL}`]) {
+    posicoes[i].col = posicoes[i][`c-${ABA_INICIAL}`];
+    posicoes[i].lin = posicoes[i][`r-${ABA_INICIAL}`];
+  }
+});
+
+const v = {
+  cuM: fluido(0.5681, 1),
+  topo: fluido(29, 93), base: fluido(39.7, 93.47),
+  tFs: fluido(30.21, 50.87), tLh: fluido(36.25, 61.05), tLs: fluido(0.38, 0.64),
+  aTopo: fluido(32.25, 62.31), aFs: fluido(14.77, 20.35), aLh: fluido(18.47, 25.44), aLs: fluido(0.09, 0.13), aGap: fluido(55, 75.7),
+  gTopo: fluido(78.04, 73.77),
+};
+---
+{!variante ? secao && <Pendente secao={secao} /> : (
+<section class="mod" style={varsCss(v)} data-filtro={ABA_INICIAL} aria-labelledby="mod-titulo">
+  <h2 id="mod-titulo">Modelos</h2>
+  <div class="mod__abas" role="tablist" aria-label="Categorias de modelos">
+    {ABAS.map((a) => (
+      <button type="button" role="tab" class="mod__aba" data-aba={a.id} aria-selected={a.id === ABA_INICIAL ? 'true' : 'false'} aria-controls="mod-grade">{a.rotulo}</button>
+    ))}
+  </div>
+  <ul class="mod__grade" id="mod-grade" role="tabpanel">
+    {modelos.map((m, i) => {
+      const cat = slugificar(m.data.categoria);
+      return (
+      <li class:list={['modelo', { ativo: ABA_INICIAL === 'todos' || cat === ABA_INICIAL }]} data-cat={cat} style={varsCss(posicoes[i])}>
+        <div class="modelo__foto">
+          <Imagem src={m.data.imagem} alt={m.data.imagemAlt} widths={[320, 640, 960]} sizes={`(min-width: 1024px) ${tamanhoColuna(LARGURA)}, calc(${LARGURA} * ${v.cuM})`} />
+          <span class="modelo__etiqueta">{m.data.etiqueta}</span>
+        </div>
+        <div class="modelo__caixa">
+          <h3>{m.data.titulo}</h3>
+          <ul class="modelo__dados">
+            <li>Velocidade Máxima: {m.data.velocidade}</li>
+            <li>Carga Máxima: {m.data.carga}</li>
+          </ul>
+          {m.data.ficha
+            ? <a class="modelo__downloads" href={m.data.ficha} download>Downloads<span class="sr-only"> (ficha técnica do {m.data.titulo})</span></a>
+            : <p class="modelo__downloads">Downloads</p>}
+          <ul class="modelo__icones">
+            <li><Vetor class="modelo__raio" arquivo="bolt68-layer-vector-97a0ad45.svg" /><span>Potência: {m.data.potencia}</span></li>
+            <li><Vetor class="modelo__relogio" arquivo="clock69-layer-vector-894670f4.svg" /><span>Autonomia: {m.data.autonomia}</span></li>
+          </ul>
+        </div>
+      </li>
+      );
+    })}
+  </ul>
+  {ABAS.map((a) => vazias.includes(a.id) && (
+    <p class:list={['mod__vazio', { ativo: a.id === ABA_INICIAL }]} data-para={a.id}>Em breve, novos modelos nesta categoria. Fale com a Romasol pelo WhatsApp para saber mais.</p>
+  ))}
+</section>
+)}
+
+<script>
+  // troca a aba ativa; a grade de cada aba já vem posicionada do build
+  for (const secao of document.querySelectorAll<HTMLElement>('.mod')) {
+    const abas = [...secao.querySelectorAll<HTMLButtonElement>('.mod__aba')];
+    const itens = [...secao.querySelectorAll<HTMLElement>('.modelo')];
+    const vazios = [...secao.querySelectorAll<HTMLElement>('.mod__vazio')];
+    const ativar = (aba: HTMLButtonElement, foco = false) => {
+      const id = aba.dataset.aba!;
+      secao.dataset.filtro = id;
+      for (const a of abas) {
+        a.setAttribute('aria-selected', String(a === aba));
+        a.tabIndex = a === aba ? 0 : -1;
+      }
+      for (const item of itens) {
+        const visivel = id === 'todos' || item.dataset.cat === id;
+        item.classList.toggle('ativo', visivel);
+        if (visivel) {
+          item.style.setProperty('--col', `var(--c-${id})`);
+          item.style.setProperty('--lin', `var(--r-${id})`);
+        }
+      }
+      for (const v of vazios) {
+        v.classList.toggle('ativo', v.dataset.para === id);
+      }
+      if (foco) aba.focus();
+    };
+    abas.forEach((aba, i) => {
+      aba.tabIndex = aba.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      aba.addEventListener('click', () => ativar(aba));
+      aba.addEventListener('keydown', (e) => {
+        const passo = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (passo) { e.preventDefault(); ativar(abas[(i + passo + abas.length) % abas.length], true); }
+      });
+    });
+  }
+</script>
+
+<style>
+  .mod { --cu: var(--cuM); padding: var(--topo) 0 var(--base); background: var(--cor-branco); text-align: center; }
+  .mod h2 { font: 900 var(--tFs)/var(--tLh) var(--fonte-principal); letter-spacing: var(--tLs); color: var(--cor-texto-escuro); }
+
+  .mod__abas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--aGap); margin-top: var(--aTopo); }
+  .mod__aba { padding: 0; border: 0; background: none; cursor: pointer; font: 400 var(--aFs)/var(--aLh) var(--fonte-dados); letter-spacing: var(--aLs); color: var(--cor-cinza-texto); }
+  .mod__aba[aria-selected='true'] { font-weight: 600; color: var(--cor-texto-escuro); }
+  .mod__aba:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 4px; }
+
+  .mod__grade { display: flex; flex-direction: column; align-items: center; gap: calc(50.88 * var(--cu)); margin: var(--gTopo) 0 0; padding: 0; list-style: none; text-align: left; }
+  .modelo { display: none; flex-direction: column; width: calc(461.2 * var(--cu)); }
+  .modelo.ativo { display: flex; }
+  .mod__vazio { display: none; max-width: 34em; margin: var(--gTopo) auto 0; padding-inline: var(--margem); font: 500 18px/1.5 var(--fonte-principal); color: var(--cor-cinza-texto); }
+  .mod__vazio.ativo { display: block; }
+
+  .modelo__foto { position: relative; }
+  .modelo__foto :global(img) { display: block; width: 100%; height: auto; border-radius: calc(10.2 * var(--cu)); }
+  .modelo__etiqueta {
+    position: absolute; left: calc(15.26 * var(--cu)); top: calc(15.26 * var(--cu));
+    min-width: calc(102.26 * var(--cu)); height: calc(40.7 * var(--cu)); padding: calc(8.9 * var(--cu)) calc(12.72 * var(--cu));
+    border-radius: calc(10.2 * var(--cu)); background: #00000080; color: var(--cor-branco);
+    font: 900 calc(17.81 * var(--cu))/calc(21.62 * var(--cu)) var(--fonte-principal); letter-spacing: calc(0.38 * var(--cu));
+  }
+
+  .modelo__caixa {
+    position: relative; width: calc(445.94 * var(--cu)); min-height: calc(326.86 * var(--cu)); margin: calc(-25.44 * var(--cu)) auto 0;
+    padding: calc(27.98 * var(--cu)) calc(12.72 * var(--cu)) calc(20 * var(--cu));
+    border-radius: calc(10.2 * var(--cu)); background: var(--cor-branco); box-shadow: 0 calc(12.72 * var(--cu)) calc(25.44 * var(--cu)) #08002A14;
+  }
+  .modelo h3 { font: 900 calc(25.44 * var(--cu))/calc(30.52 * var(--cu)) var(--fonte-principal); letter-spacing: calc(0.64 * var(--cu)); color: var(--cor-texto-escuro); }
+  .modelo__dados, .modelo__downloads, .modelo__icones { font-family: var(--fonte-dados); font-weight: 400; letter-spacing: calc(0.13 * var(--cu)); }
+  .modelo__dados { display: flex; flex-direction: column; gap: calc(7.62 * var(--cu)); margin: calc(31.81 * var(--cu)) 0 0; padding: 0 0 0 calc(38.16 * var(--cu)); list-style: none; font-size: calc(20.35 * var(--cu)); line-height: calc(25.44 * var(--cu)); color: var(--cor-cinza-texto); }
+  .modelo__downloads { display: block; width: fit-content; margin-top: calc(38.15 * var(--cu)); font-size: calc(20.35 * var(--cu)); line-height: calc(25.44 * var(--cu)); color: var(--cor-azul-marinho); }
+  a.modelo__downloads { text-decoration: underline; text-underline-offset: 0.15em; }
+  .modelo__icones { display: flex; margin: calc(22.89 * var(--cu)) 0 0; padding: 0; list-style: none; font-size: calc(17.81 * var(--cu)); line-height: calc(26.71 * var(--cu)); color: var(--cor-cinza-texto); }
+  .modelo__icones li { display: flex; align-items: flex-start; width: calc(140.16 * var(--cu)); }
+  .modelo__icones span { display: block; }
+  .modelo__icones li:first-child span { width: calc(114.72 * var(--cu)); margin-left: calc(7.74 * var(--cu)); }
+  .modelo__icones li:last-child span { width: calc(103.28 * var(--cu)); margin-left: calc(6.35 * var(--cu)); }
+  .modelo__icones :global(.modelo__raio) { flex: none; width: calc(16.34 * var(--cu)); margin: calc(2.38 * var(--cu)) 0 0 calc(1.36 * var(--cu)); }
+  .modelo__icones :global(.modelo__relogio) { flex: none; width: calc(19.08 * var(--cu)); margin: calc(5.09 * var(--cu)) 0 0 calc(6.36 * var(--cu)); }
+
+  @media (min-width: 1024px) {
+    .mod { --cu: min(1px, calc((100vw - 2 * var(--margem)) / 1440)); }
+    .mod__abas { justify-content: flex-start; width: calc(1444.34 * var(--cu)); margin-inline: auto; padding-left: calc(89.23 * var(--cu)); }
+    .mod__grade {
+      display: grid; grid-template-columns: repeat(3, calc(461.2 * var(--cu))); grid-auto-rows: var(--cu);
+      justify-content: center; column-gap: calc(30.37 * var(--cu)); row-gap: 0; align-items: start;
+    }
+    .modelo { width: auto; }
+    .modelo.ativo { grid-column: var(--col); grid-row: var(--lin); }
+  }
+  .modelo { transition: translate var(--dur) var(--ease-suave); }
+  .modelo:hover { translate: 0 -6px; }
+  .modelo__caixa { transition: box-shadow var(--dur) var(--ease-suave); }
+  .modelo:hover .modelo__caixa { box-shadow: 0 calc(22 * var(--cu)) calc(40 * var(--cu)) #08002A26; }
+  .mod__aba { position: relative; transition: color var(--dur-rapida) ease; }
+  .mod__aba:hover { color: var(--cor-azul-marinho); }
+  .mod__aba::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: currentColor; scale: 0 1; transform-origin: left; transition: scale var(--dur) var(--ease-suave); }
+  .mod__aba:hover::after { scale: 1 1; }
+</style>

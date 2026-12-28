@@ -1,0 +1,10 @@
+{
+  "ordem": 3,
+  "nome": "Academia Nexus",
+  "tipo": "Empresarial",
+  "potencia": "27,82 kWp",
+  "imagem": "/src/assets/projetos/academia-nexus.jpg",
+  "imagemAlt": "Painéis solares instalados na Academia Nexus",
+  "ajusteMobile": "cover",
+  "publicado": true
+}

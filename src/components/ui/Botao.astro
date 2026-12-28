@@ -1,0 +1,81 @@
+---
+/**
+ * Botão "pílula" com texto e círculo com seta.
+ * Variantes: azul, vidro (sem fundo, só backdrop-blur), branco e saiba-mais (cards de serviço).
+ * Medidas: passe os valores [mobile, desktop]; o componente interpola com fluido().
+ */
+import Seta from './Seta.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+
+type Par = [number, number]; // [mobile, desktop]
+interface Props {
+  href: string;
+  texto: string;
+  variante: 'azul' | 'vidro' | 'branco' | 'saiba-mais';
+  largura: Par; altura: Par; fonte: Par; alturaLinha: Par;
+  /** peso da fonte; [mobile, desktop] quando muda no breakpoint de layout */
+  peso?: number | Par;
+  circulo: Par; seta: Par; gap: Par; borda?: Par; blur?: Par;
+  larguraTotal?: boolean;
+  /** borda branca (com `borda`): botão azul sobre fundo claro nas páginas de produto */
+  contorno?: boolean;
+  /** abre em nova aba (WhatsApp, sites externos) */
+  externo?: boolean;
+  class?: string;
+}
+const p = Astro.props;
+const f = (x: Par) => fluido(x[0], x[1]);
+const vars = {
+  w: p.larguraTotal ? '100%' : f(p.largura), h: f(p.altura), fs: f(p.fonte), lh: f(p.alturaLinha),
+  circ: f(p.circulo), gap: f(p.gap), borda: p.borda ? f(p.borda) : '0px', blur: p.blur ? fluido(p.blur[0] / 2, p.blur[1] / 2) : '0px',
+  peso: String(Array.isArray(p.peso) ? p.peso[0] : (p.peso ?? 900)),
+  pesoD: String(Array.isArray(p.peso) ? p.peso[1] : (p.peso ?? 900)),
+};
+---
+<a class:list={['botao', `botao--${p.variante}`, { 'botao--contorno': p.contorno }, p.class]} href={p.href} style={varsCss(vars)} target={p.externo ? '_blank' : undefined} rel={p.externo ? 'noopener' : undefined}>
+  <span class="botao__texto">{p.texto}</span>
+  <span class="botao__circulo"><Seta largura={f(p.seta)} /></span>
+</a>
+
+<style>
+  .botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--gap);
+    width: var(--w); max-width: 100%; height: var(--h); border-radius: var(--raio-pill);
+    border: var(--borda) solid transparent; flex: none;
+    font-family: var(--fonte-principal); font-weight: var(--peso); font-size: var(--fs); line-height: var(--lh);
+    white-space: nowrap; transition: filter .2s ease, transform .2s ease;
+  }
+  .botao:hover { filter: brightness(1.08); }
+  .botao:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 3px; }
+  .botao__circulo { display: grid; place-items: center; width: var(--circ); height: var(--circ); border-radius: 50%; flex: none; }
+
+  .botao--azul { background: var(--cor-azul); color: var(--cor-branco); }
+  .botao--azul .botao__circulo { background: var(--cor-branco); color: var(--cor-azul); }
+
+  .botao--vidro { background: transparent; border-color: var(--cor-branco); color: var(--cor-branco); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur)); }
+  .botao--vidro .botao__circulo { background: var(--cor-branco); color: var(--cor-azul-marinho); }
+
+  .botao--branco { background: var(--cor-branco); color: var(--cor-azul-marinho); }
+  .botao--branco .botao__circulo { background: var(--cor-azul-marinho); color: var(--cor-branco); }
+
+  @media (min-width: 1024px) { .botao { font-weight: var(--pesoD); } }
+
+  .botao--contorno { border-color: var(--cor-branco); }
+
+  .botao--saiba-mais { background: var(--cor-branco); border-color: var(--cor-azul); color: var(--cor-azul); }
+  .botao--saiba-mais .botao__circulo { background: var(--cor-azul); color: var(--cor-branco); }
+  .botao {
+    transition: translate var(--dur) var(--ease-mola), scale var(--dur) var(--ease-mola), box-shadow var(--dur) var(--ease-suave),
+      background-color var(--dur-rapida) ease, color var(--dur-rapida) ease, border-color var(--dur-rapida) ease, filter var(--dur-rapida) ease;
+  }
+  .botao:hover { filter: none; translate: 0 -3px; box-shadow: 0 14px 30px -12px #020854A6; }
+  .botao:active { translate: 0 -1px; scale: .98; transition-duration: .12s; }
+  .botao__circulo { transition: scale var(--dur) var(--ease-mola), background-color var(--dur-rapida) ease, color var(--dur-rapida) ease; }
+  .botao:hover .botao__circulo { scale: 1.15; }
+  .botao--azul:hover { background: var(--cor-azul-marinho); }
+  .botao--branco:hover { background: var(--cor-azul); color: var(--cor-branco); }
+  .botao--branco:hover .botao__circulo { background: var(--cor-branco); color: var(--cor-azul); }
+  .botao--saiba-mais:hover { background: var(--cor-azul); color: var(--cor-branco); }
+  .botao--saiba-mais:hover .botao__circulo { background: var(--cor-branco); color: var(--cor-azul); }
+</style>

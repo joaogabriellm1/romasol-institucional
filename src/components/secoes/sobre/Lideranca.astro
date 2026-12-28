@@ -1,0 +1,51 @@
+---
+import Imagem from '@/components/ui/Imagem.astro';
+import { fluido } from '@/lib/fluido';
+import { varsCss } from '@/lib/css';
+import { tamanhoColuna } from '@/lib/imagens';
+import foto from '@/assets/imagens/sobre-lideranca-recorte.jpg';
+
+const v = {
+  topo: fluido(31, 62), base: fluido(42.8, 62.78), fR: fluido(18.7, 30.9),
+  tTopo: fluido(31.32, 44), tW: fluido(335, 627), tFs: fluido(25, 40), tLh: fluido(27, 45.12),
+  pTopo: fluido(25, 42.76), pW: fluido(335, 527), pFs: fluido(16, 26), pLh: fluido(18.25, 33.75),
+};
+const estilo = varsCss(v);
+---
+<section class="lid" style={estilo} aria-labelledby="lid-titulo">
+  <div class="lid__conteudo">
+    <div class="lid__foto">
+      <span class="lid__bloco" aria-hidden="true"></span>
+      <Imagem src={foto} alt="Marcos Prado, à frente da Romasol" widths={[384, 768, 1536]} sizes={`(min-width: 1024px) ${tamanhoColuna(573.69 * .9355)}, ${347 / 480 * 93.55}vw`} />
+    </div>
+    <div class="lid__texto">
+      <h2 id="lid-titulo">Experiência e participação direta no <strong>desenvolvimento da empresa</strong></h2>
+      <p><strong>Marcos Prado</strong> está à frente da Romasol e acompanha a trajetória da empresa no mercado de energia solar.</p>
+      <p>Sua atuação está ligada ao crescimento da operação, ao desenvolvimento de novas soluções e à expansão da Romasol para áreas como armazenamento de energia e mobilidade elétrica.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lid { padding: var(--topo) 0 var(--base); background: var(--cor-branco); color: var(--cor-azul-marinho); }
+  .lid__conteudo { display: flex; flex-direction: column; align-items: center; width: calc(347 / 480 * 100%); margin-inline: auto; }
+
+  .lid__foto { position: relative; width: 100%; aspect-ratio: 573.69 / 525.22; }
+  .lid__bloco { position: absolute; left: 0; top: 68.16%; width: 34.2%; height: 31.84%; border-radius: var(--fR); background: var(--cor-azul); }
+  .lid__foto :global(img) { position: relative; display: block; width: 93.55%; height: auto; aspect-ratio: 536.69 / 493.37; margin-left: auto; border-radius: var(--fR); object-fit: fill; }
+
+  .lid__texto { margin-top: var(--tTopo); text-align: center; }
+  .lid__texto h2 { max-width: var(--tW); margin-inline: auto; font: 400 var(--tFs)/var(--tLh) var(--fonte-principal); }
+  .lid__texto h2 strong { font-weight: 900; color: var(--cor-azul); }
+  .lid__texto p { max-width: var(--pW); margin-inline: auto; font: 400 var(--pFs)/var(--pLh) var(--fonte-principal); }
+  .lid__texto p strong { font-weight: 700; }
+  .lid__texto h2 + p { margin-top: var(--pTopo); }
+  .lid__texto p + p { margin-top: var(--pLh); }
+
+  @media (min-width: 1024px) {
+    .lid__conteudo { flex-direction: row; align-items: flex-start; width: auto; max-width: calc(var(--conteudo) + 2 * var(--margem)); padding-inline: var(--margem); }
+    .lid__foto { flex: none; width: calc(573.69 / 1440 * 100%); margin-left: calc(45 / 1440 * 100%); }
+    .lid__texto { flex: 1; max-width: calc(627 / 1440 * 100%); margin-left: calc(136.31 / 1440 * 100%); text-align: left; }
+    .lid__texto h2, .lid__texto p { margin-inline: 0; }
+  }
+</style>
